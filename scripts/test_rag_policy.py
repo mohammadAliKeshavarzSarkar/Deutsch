@@ -10,8 +10,8 @@ from test_rag_hybrid import FixtureEncoder
 class PolicyTests(unittest.TestCase):
     def setUp(self):
         idx=Index()
-        self.a=idx.search("G02")[0]
-        self.b=idx.search("G07")[0]
+        self.a=next(h for h in idx.search("G02",topic="G02") if h["id"]=="grammar:G02")
+        self.b=next(h for h in idx.search("G07",topic="G07") if h["id"]=="grammar:G07")
 
     def test_gate(self):
         self.assertEqual(rank([self.a],[dict(self.b,score=.79)],Policy(.8,.04,.5)),[])
