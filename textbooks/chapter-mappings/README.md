@@ -1,3 +1,5 @@
 # Mapping protocol
 No exact student page assignments verified yet. B01 maps to grammar recovery; B02 to L01–L07/H01–H07/W01–W02/S01–S07; B03 lessons 1–6 to C1 recovery; B05–B08 to academic skills. These are scope mappings, not verified chapter/page mappings.
 For each entry record book ID, ISBN, edition, printed page (not PDF index), chapter, exercise/subitem, skill, prerequisites, estimated minutes, source evidence, answer-key locator and verification status. Verify against actual owned edition and exercise content before assigning. Ask for cover, copyright page, TOC and relevant exercise pages if unavailable.
+
+Runtime assignment contract (scripts/tutor.py): ISBN-13 checksum, edition, edition_confirmed=true, authorized_access=true, page_inspected=true, printed page, exercise, evidence, key_status (unavailable/publisher_verified/independent_reviewed). Scoring additionally requires inspected key and locator. Boolean attestations require actual human/source review; code cannot prove authenticity. Unavailable key permits unscored practice only. Fixtures are synthetic, not real page mappings. Keep personal access evidence private.
