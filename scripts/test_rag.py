@@ -60,6 +60,15 @@ class RagTests(unittest.TestCase):
         self.assertIn("grammar:concept:G12",{h["id"] for h in idx.search("G12",topic="G12")})
         self.assertEqual(idx.search("G12",domain="vocabulary"),[])
 
+    def test_topic_level_ranking_uses_complete_topic_context(self):
+        idx=Index()
+        hits=idx.search_topics("Adjektivdeklination nach Artikeltyp",k=10)
+        self.assertEqual(hits[0]["topic"],"G02")
+        self.assertEqual(len({h["topic"] for h in hits}),len(hits))
+        context=idx.topic_texts["G02"]
+        for label in ("Unterscheidung","Beispiele","Typische Fehler"):
+            self.assertIn(label,context)
+
     def test_abstention(self):
         idx=Index()
         self.assertEqual(idx.search(""),[])

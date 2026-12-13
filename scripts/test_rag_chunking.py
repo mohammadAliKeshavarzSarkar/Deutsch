@@ -4,7 +4,8 @@ from rag_chunking import (
     CHUNKING_VERSION, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS, split_section,
 )
 from rag_chunk_audit import audit_corpus
-from rag_corpus import load_corpus
+from rag_corpus import load_corpus, topic_retrieval_texts
+from rag_search import Index
 from rag_hybrid import token_lengths
 
 
@@ -107,10 +108,21 @@ class ChunkingTests(unittest.TestCase):
         self.assertEqual(len(counts), 33)
         self.assertTrue(all(value == 1 for value in counts.values()))
 
+    def test_topic_retrieval_representation_keeps_sections_and_one_topic_record(self):
+        chunks=load_corpus()
+        texts=topic_retrieval_texts(chunks)
+        self.assertEqual(len(texts),33)
+        for label in ("Unterscheidung","Beispiele","Typische Fehler"):
+            self.assertIn(label,texts["G02"])
+        hits=Index().search_topics("Adjektivdeklination nach Artikeltyp",k=10)
+        self.assertEqual(hits[0]["topic"],"G02")
+        self.assertEqual(len({h["topic"] for h in hits}),len(hits))
+
     def test_chunk_audit(self):
         report = audit_corpus()
         self.assertEqual(report["chunk_count"], 81)
         self.assertEqual(report["topic_count"], 33)
+        self.assertEqual(report["topic_retrieval_count"],33)
         self.assertEqual(report["parent_count"], 45)
         self.assertEqual(report["concept_card_count"], 12)
         self.assertEqual(report["concept_card_chunks"], 48)

@@ -32,10 +32,10 @@ def rank(lexical,dense,policy,*,k=5):
     # band is an additional narrowing rule, never a substitute for it.
     eligible=[h for h in dense if h["score"]>=policy.accept
               and h["score"]>=top-policy.band]
-    lexrank={h["id"]:i for i,h in enumerate(lexical,1)}
+    lexrank={h["topic"]:i for i,h in enumerate(lexical,1)}
     ranked=[]
     for i,h in enumerate(eligible,1):
-        lr=lexrank.get(h["id"])
+        lr=lexrank.get(h["topic"])
         score=1/(60+i)+(policy.lexical_weight/(60+lr) if lr else 0)
         ranked.append(dict(h,score=score,cosine=h["score"],method="gated_hybrid"))
     return sorted(ranked,key=lambda h:(-h["score"],-h["cosine"],h["id"]))[:k]

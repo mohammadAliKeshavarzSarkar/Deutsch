@@ -28,6 +28,15 @@ class HybridTests(unittest.TestCase):
         with self.assertRaises(ValueError): fuse(a,a+a)
         with self.assertRaises(ValueError): fuse(a,[dict(b[0],text="altered")])
 
+    def test_parent_level_semantic_ranking_and_raw_chunk_diagnostics(self):
+        idx=HybridIndex(FixtureEncoder())
+        self.assertEqual(len(idx.topics),33)
+        hits=idx.search("G02",k=20,method="semantic")
+        self.assertEqual(len({h["topic"] for h in hits}),len(hits))
+        raw=idx.search_chunks("G02",k=20,method="semantic")
+        self.assertGreater(len(raw),len(hits))
+        self.assertGreater(len({h["topic"] for h in raw}),0)
+
     def test_semantic_mechanics(self):
         idx=HybridIndex(FixtureEncoder())
         p=idx.search("Kasus",topic="G01",method="semantic")

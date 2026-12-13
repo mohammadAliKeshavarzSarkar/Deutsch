@@ -308,3 +308,30 @@ def load_corpus():
     if set(hint_carriers) != set(all_topics) or any(v != 1 for v in hint_carriers.values()):
         raise ValueError("exactly one search-hint carrier required per topic")
     return tuple(result)
+
+
+
+def topic_retrieval_texts(chunks=None):
+    """Build one complete retrieval representation per topic, without merging evidence."""
+    from collections import defaultdict
+    rows = tuple(load_corpus() if chunks is None else chunks)
+    grouped = defaultdict(list)
+    for chunk in rows:
+        grouped[chunk.topic].append(chunk)
+    result = {}
+    for topic, topic_chunks in grouped.items():
+        base = next((c for c in topic_chunks if c.source_field == "topic_record"), None)
+        if base is None:
+            raise ValueError("topic has no atomic source record: " + topic)
+        parts = [base.retrieval_text]
+        card_chunks = sorted(
+            (c for c in topic_chunks if c.source_field != "topic_record"),
+            key=lambda c: (c.section_index, c.part_index, c.id),
+        )
+        for chunk in card_chunks:
+            if chunk.source_field == "explanation" and chunk.part_index == 1:
+                parts.append(chunk.retrieval_text)
+            else:
+                parts.append(chunk.section_label + ": " + chunk.text)
+        result[topic] = "\n".join(parts)
+    return dict(sorted(result.items()))

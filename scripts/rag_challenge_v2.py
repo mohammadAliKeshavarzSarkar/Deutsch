@@ -298,10 +298,12 @@ CASES=[
     }
 ]
 
-def evaluate(search=None,k=5):
+def evaluate(search=None,k=5,raw_search=None):
     idx=Index()
     if search is None:
-        search=idx.search
+        search=idx.search_topics
+    if raw_search is None:
+        raw_search=idx.search
     known={c.id for c in idx.chunks}
     rows=[]
     for case in CASES:
@@ -312,14 +314,15 @@ def evaluate(search=None,k=5):
         # The corpus has multiple evidence chunks for some topics. Fetch a
         # wider candidate window, then score only the first unique topics.
         candidates=search(case["query"],k=20)
+        raw_candidates=raw_search(case["query"],k=20)
         scored=score_topics(candidates,gold,k=k)
         elapsed=(perf_counter()-start)*1000
         ids=[h["id"] for h in scored["hits"]]
-        candidate_topics={h["topic"] for h in candidates}
-        duplicate_rate=1-len(candidate_topics)/len(candidates) if candidates else 0.0
+        candidate_topics={h["topic"] for h in raw_candidates}
+        duplicate_rate=1-len(candidate_topics)/len(raw_candidates) if raw_candidates else 0.0
         rows.append(dict(id=case["id"],query=case["query"],gold=list(gold),hits=ids,
             retrieved_topics=scored["topics"],recall=scored["recall"],
-            rr=scored["rr"],latency_ms=elapsed,candidate_chunks=len(candidates),
+            rr=scored["rr"],latency_ms=elapsed,candidate_chunks=len(raw_candidates),
             candidate_topics=len(candidate_topics),duplicate_chunk_rate=duplicate_rate))
     positive=[r for r in rows if r["gold"]]
     negative=[r for r in rows if not r["gold"]]

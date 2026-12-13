@@ -31,16 +31,17 @@ def evaluate(k=5):
     for query,relevant in QUERIES:
         gold=set(relevant)
         if not gold or not gold<=known: raise ValueError("invalid judgments")
-        candidates=idx.search(query,k=20)
+        candidates=idx.search_topics(query,k=20)
+        raw_candidates=idx.search(query,k=20)
         scored=score_topics(candidates,relevant,k=k)
         ids=[h["id"] for h in scored["hits"]]
         recalls.append(scored["recall"])
         ranks.append(scored["rr"])
-        candidate_topics={h["topic"] for h in candidates}
-        duplicate_rate=1-len(candidate_topics)/len(candidates) if candidates else 0.0
+        candidate_topics={h["topic"] for h in raw_candidates}
+        duplicate_rate=1-len(candidate_topics)/len(raw_candidates) if raw_candidates else 0.0
         results.append(dict(query=query,relevant=list(relevant),retrieved=ids,
                             retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"],
-                            candidate_chunks=len(candidates),candidate_topics=len(candidate_topics),
+                            candidate_chunks=len(raw_candidates),candidate_topics=len(candidate_topics),
                             duplicate_chunk_rate=duplicate_rate))
     return dict(method="bm25",k=k,corpus_size=len(idx.chunks),queries=len(QUERIES),
                 recall=sum(recalls)/len(recalls),mrr=sum(ranks)/len(ranks),

@@ -6,7 +6,7 @@ import json
 from rag_chunking import (
     CHUNKING_VERSION, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS,
 )
-from rag_corpus import load_corpus
+from rag_corpus import load_corpus, topic_retrieval_texts
 
 
 def _percentile(values, fraction):
@@ -75,6 +75,9 @@ def audit_corpus(model_dir=None):
         chunk.parent_id for chunk in chunks
         if chunk.parent_id.startswith("grammar:concept:")
     }
+    topic_texts = topic_retrieval_texts(chunks)
+    if len(topic_texts) != len(topics):
+        raise ValueError("topic retrieval representation coverage mismatch")
     word_counts = [chunk.word_count for chunk in chunks]
     char_counts = [chunk.char_count for chunk in chunks]
     overlaps = [chunk.overlap_words for chunk in chunks]
@@ -82,6 +85,7 @@ def audit_corpus(model_dir=None):
         chunking_version=CHUNKING_VERSION,
         chunk_count=len(chunks),
         topic_count=len(topics),
+        topic_retrieval_count=len(topic_texts),
         parent_count=len(by_parent),
         concept_card_count=len(concept_parents),
         concept_card_chunks=sum(
@@ -108,8 +112,12 @@ def audit_corpus(model_dir=None):
         counts = encoder.token_counts([
             "passage: " + chunk.retrieval_text for chunk in chunks
         ])
+        topic_counts = encoder.token_counts([
+            "passage: " + text for text in topic_texts.values()
+        ])
         report["e5_tokenization"] = "verified_no_truncation"
         report["e5_token_counts"] = _distribution(counts)
+        report["e5_topic_token_counts"] = _distribution(topic_counts)
         report["e5_max_sequence_tokens"] = 512
     return report
 
