@@ -115,11 +115,12 @@ def run(model_dir):
         return dict(status="no_policy_meets_calibration_floor",production_ready=False,
                     brain_default_enabled=False)
     policy,calibration_score=selected
+    challenge_v1=metrics(prepare(idx,CASES),policy)
     transfer_v1=metrics(prepare(idx,TRANSFER),policy)
     challenge_v2=metrics(prepare(idx,CHALLENGE_V2),policy)
     gate=policy_gate(calibration_score,challenge_v2)
     return dict(**gate,policy=asdict(policy),calibration=calibration_score,
-        transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
+        challenge_v1=challenge_v1,transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
         evaluation_note="challenge-v2 is assistant-authored and frozen before this run; not independently labelled or production evidence")
 
 if __name__=="__main__":
