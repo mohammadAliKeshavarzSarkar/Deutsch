@@ -4,7 +4,7 @@ from collections import Counter
 def recommend(catalogue, evidence, minutes, limit=3):
     """Rank provisional chapter references using reviewed topic evidence.
 
-    Budget uses a conservative 60-minute reservation per candidate.
+    Budget uses the upper duration estimate, or 60 minutes if absent.
     No learner records are written. Results are inspection suggestions only.
     """
     if type(minutes) is not int or minutes < 0 or type(limit) is not int or limit < 0:
@@ -34,9 +34,20 @@ def recommend(catalogue, evidence, minutes, limit=3):
         matched = sorted(m for m in set(chapter["grammar_modules"]) if weights[m] > 0)
         if not matched:
             continue
+        duration = chapter.get("duration_minutes", {"min":60,"max":60})
+        low, high = duration.get("min"), duration.get("max")
+        if type(low) is not int or type(high) is not int or not 0 < low <= high:
+            raise ValueError("invalid duration")
         ranked.append(dict(id=chapter["id"], chapter=chapter["chapter"],
                            matched_modules=matched, priority=max(weights[m] for m in matched),
-                           reserved_minutes=60, status="inspection_only",
+                           reserved_minutes=high, status="inspection_only",
                            runtime_ready=False))
     ranked.sort(key=lambda x: (-x["priority"], x["chapter"]))
-    return ranked[:min(limit, minutes//60)]
+    selected = []
+    for candidate in ranked:
+        if len(selected) >= limit:
+            break
+        if candidate["reserved_minutes"] <= minutes:
+            selected.append(candidate)
+            minutes -= candidate["reserved_minutes"]
+    return selected
