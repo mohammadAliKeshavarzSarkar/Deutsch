@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/rag-semantic.yml'
+      - 'scripts/rag_*.py'
+      - 'knowledge/grammar/taxonomy.json'
+      - 'knowledge/vocabulary/modules.json'
+      - 'knowledge/retrieval/**'
 permissions:
   contents: read
 jobs:
