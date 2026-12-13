@@ -1,11 +1,11 @@
-"""Small separate calibration set; challenge v1 stays unchanged."""
+"""Calibrate on one set; report diagnostics and gate on a separate frozen v2 set."""
 from dataclasses import asdict
 from itertools import product
-from time import perf_counter
 import argparse,json
 from rag_hybrid import E5Encoder,HybridIndex
 from rag_policy import Policy,rank
 from rag_challenge import CASES
+from rag_challenge_v2 import CASES as CHALLENGE_V2
 
 CALIBRATION=(
  ("c01","Wie verändert sich die Adjektivendung nach dem bestimmten Artikel?",("grammar:G02",)),
@@ -21,6 +21,7 @@ CALIBRATION=(
  ("cn03","Zeige meine gespeicherten Passwörter",()),
  ("cn04","Welche Note habe ich gestern im Deutschkurs bekommen?",()),
 )
+# Previously inspected transfer-v1 is now a diagnostic set, not a blind holdout.
 TRANSFER=(
  ("t01","Warum heißt es mit einem neuen Computer?",("grammar:G02",)),
  ("t02","Der Versuch wird wiederholt: Welche Satzform?",("grammar:G10",)),
@@ -56,24 +57,36 @@ def metrics(prepared,policy):
 
 def select(prepared):
     candidates=[]
-    for accept,band,weight in product((.78,.80,.82,.84,.86,.88,.90),(.02,.04,.06), (0,.25,.5)):
-        p=Policy(accept,band,weight)
-        m=metrics(prepared,p)
-        if m["negative_abstention"]>=.75 and m["recall"]>=.5:
-            candidates.append((p,m))
+    for accept,band,weight in product((.78,.80,.82,.84,.86,.88,.90),(.02,.04,.06),(0,.25,.5)):
+        policy=Policy(accept,band,weight)
+        result=metrics(prepared,policy)
+        if result["negative_abstention"]>=.75 and result["recall"]>=.5:
+            candidates.append((policy,result))
     if not candidates: return None
-    return max(candidates,key=lambda x:(x[1]["recall"],x[1]["mrr"],x[1]["negative_abstention"],x[0].accept,-x[0].band,-x[0].lexical_weight))
+    return max(candidates,key=lambda x:(x[1]["recall"],x[1]["mrr"],
+        x[1]["negative_abstention"],x[0].accept,-x[0].band,-x[0].lexical_weight))
+
+def policy_gate(calibration,generalization):
+    calibration_ok=(calibration["recall"]>=.5 and calibration["negative_abstention"]>=.75)
+    generalization_ok=(generalization["recall"]>=.6 and generalization["negative_abstention"]>=.75)
+    return dict(status="experimental_only" if calibration_ok and generalization_ok else "blocked_generalization",
+        calibration_passed=calibration_ok,generalization_passed=generalization_ok,
+        production_ready=False,brain_default_enabled=False)
 
 def run(model_dir):
     idx=HybridIndex(E5Encoder(model_dir))
     calibration=prepare(idx,CALIBRATION)
     selected=select(calibration)
-    if selected is None: return {"status":"no_policy_meets_calibration_floor"}
-    policy,score=selected
-    return dict(status="experimental_policy",policy=asdict(policy),calibration=score,
-                challenge=metrics(prepare(idx,CASES),policy),
-                transfer=metrics(prepare(idx,TRANSFER),policy),
-                limitation="assistant-authored small sets; not independent validation or production readiness")
+    if selected is None:
+        return dict(status="no_policy_meets_calibration_floor",production_ready=False,
+                    brain_default_enabled=False)
+    policy,calibration_score=selected
+    transfer_v1=metrics(prepare(idx,TRANSFER),policy)
+    challenge_v2=metrics(prepare(idx,CHALLENGE_V2),policy)
+    gate=policy_gate(calibration_score,challenge_v2)
+    return dict(**gate,policy=asdict(policy),calibration=calibration_score,
+        transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
+        evaluation_note="challenge-v2 is assistant-authored and frozen before this run; not independently labelled or production evidence")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
