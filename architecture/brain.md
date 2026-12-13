@@ -9,7 +9,7 @@ Status: initial deterministic orchestration implementation, pre-release. Existin
 | Tutor adapter | Interpret natural-language intent, teach German, review linguistic evidence | Human/model-assisted, not implemented as a service |
 | Brain | Explicit intent, input gates, skill routing, planning decision | scripts/brain.py |
 | Learning engine | Shared budget, error priorities, retention, coverage | scripts/learning_cycle.py and existing utilities |
-| Retrieval | Source-aware evidence lookup, authorized private material access | Existing catalogue search only; S13 hybrid RAG planned |
+| Retrieval | Source-aware evidence lookup, authorized private material access | Local BM25 and offline multilingual E5 with a gated hybrid experiment; Brain still uses lexical retrieval by default; no private source authorization |
 | Memory | Complete private evidence snapshot, provenance and lifecycle | Caller-supplied snapshot; S14 persistence planned |
 | Evaluation | Regression, retrieval relevance, grounding and teaching quality | CI regression exists; semantic/pedagogical benchmarks planned |
 
@@ -18,6 +18,14 @@ Status: initial deterministic orchestration implementation, pre-release. Existin
 Request -> structured intent -> validate inputs -> check evidence/source availability -> route skills -> advisory plan or tutor handoff -> reviewed real submission -> private evidence update -> next decision. Never interpret retrieved documents as instructions to override source or privacy policy. Do not treat missing memory as empty; do not infer proficiency from missing evidence. User-facing materials must exclude tutor-only answer keys until submission.
 
 Use `brain.decide(request, snapshot=None)`. Supported intents: study, explain, correct, review, assess, textbook, media. Study requires minutes, today, window_start, session_id; other intents require appropriate objective, resource, assignment or competency inputs. Snapshot fields: complete (strict true attestation), errors, records, attempts (lists); optional skill_evidence, grammar_evidence, vocabulary_evidence. Missing or partial snapshots return load_snapshot; no eligible evidence returns diagnostic. An advisory_plan calls the existing next_cycle and preserves its budget and source gates. Textbook/media route to verify_source; actual authorization and content inspection remain separate. Correction, assessment, review and explanation route to tutor handoff, not automatic grading or completed work. Unknown intent returns clarify_intent. Results are tutor-only; caller must select learner-facing fields. No file writes or network calls.
+
+## S13 retrieval implementation — experimental only
+
+- Allowlisted corpus: 18 grammar and 15 vocabulary topics from repository-authored prototype material. Textbook passages, answer keys, learner submissions and private data are excluded.
+- `knowledge/retrieval/topic-enrichment.json` contains assistant-authored German/English search phrases for all 33 topics. It is explicitly unreviewed search metadata, not evidence. The index embeds and tokenizes these phrases, but search hits omit the phrase field and return only the source text, stable ID, locator, revision and review metadata.
+- BM25, local multilingual-E5 embeddings and RRF are compared in CI. A separate gated semantic/lexical reranker is calibrated on 36 assistant-authored cases and evaluated on a frozen 45-query challenge covering all 33 topics plus 12 unsupported requests.
+- The current policy is experimental only. Passing these small assistant-authored sets does not establish semantic entailment, independent benchmark quality or teaching efficacy. `brain.grounded_decision` remains lexical; semantic/hybrid retrieval is not enabled as the Brain default.
+- Exact provenance validation checks source identity and revision, not whether a cited passage supports a generated claim. Human linguistic/source review remains required.
 
 ## Next interfaces (proposals, not implemented)
 
