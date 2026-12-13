@@ -30,6 +30,15 @@ def validate():
     for i in gm: visit(i,set())
     require({i for x in e for i in x["topics"]}==set(gm),"grammar routing coverage")
     require(all(i in vs for x in e for i in x["vocab"]),"vocabulary routing")
+    catalogue=load("textbooks/chapter-mappings/grammar-catalogue.json")
+    chapters=catalogue["chapters"]
+    require(len(chapters)==88 and {c["chapter"] for c in chapters}==set(range(1,89)),"grammar catalogue chapter coverage")
+    require(all(c["id"]==f'GA-{c["chapter"]:03d}' and c["locators"] for c in chapters),"grammar catalogue identity or locators")
+    require(all(c["grammar_modules"] and len(set(c["grammar_modules"]))==len(c["grammar_modules"]) and set(c["grammar_modules"])<=set(gm) for c in chapters),"grammar catalogue module references")
+    require({m for c in chapters for m in c["grammar_modules"]}==set(gm),"grammar catalogue module coverage")
+    require(all(c["runtime_ready"] is False for c in chapters),"provisional catalogue must not authorize assignments")
+    require(all(c[k] is False for c in chapters for k in ("page_inspected","key_inspected","edition_confirmed","authorized_access")),"provisional catalogue attestation")
+    require(all(c["selection_status"]==("provisional" if c["proposed_exercises"] else "pending") for c in chapters),"grammar catalogue selection status")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
         ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")])]:
