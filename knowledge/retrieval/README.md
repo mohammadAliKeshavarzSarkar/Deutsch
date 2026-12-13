@@ -7,7 +7,8 @@ Status: S13 prototype. Search hints are assistant-authored and require German-la
 - `knowledge/grammar/taxonomy.json`: allowlisted fields are title, rule, example and error category. Prompt and answer fields are deliberately excluded.
 - `knowledge/vocabulary/modules.json`: allowlisted fields are title, example and practice. Learner records and private content are excluded.
 - `topic-enrichment.json`: multilingual German/English query phrases for all 33 current topics. These are discovery hints, not definitions, cited source passages or answer keys.
-- The corpus loader creates `retrieval_text` for BM25 and E5 indexing. Search results intentionally omit this field. Tutors receive the source text, stable ID, locator, revision and review metadata instead.
+- `knowledge/grammar/concept-cards.json`: 12 original grammar explanations with examples, distinctions, common errors and IDS grammis source URLs. These cards are indexed as separate chunks, but remain `needs_human_review` until a qualified reviewer checks the content. They are not yet production teaching material.
+- The current index contains 45 chunks: 33 base grammar/vocabulary topics plus 12 source-linked grammar concept cards. The corpus loader creates `retrieval_text` for BM25 and E5 indexing. Search results intentionally omit this field. Tutors receive the source text, stable ID, locator, revision and review metadata instead.
 - Every chunk records the enrichment file as a supplemental document and hashes both the base source and enrichment file. A changed source invalidates the prior revision.
 - Citation validation checks exact corpus membership and provenance. It does not prove that a passage semantically supports a proposed answer.
 
@@ -26,7 +27,7 @@ Do not index copyrighted textbook passages, answer keys, private learner work, a
 
 ## Promotion gates
 
-Before treating a topic as teaching evidence, add or verify a separate explanatory source with:
+Before treating a topic as fully reviewed teaching evidence, have a qualified reviewer verify the explanatory source and add or verify:
 - precise rule or lexical sense and grammatical properties;
 - examples and counterexamples in original German;
 - relevant distinctions from nearby concepts;
