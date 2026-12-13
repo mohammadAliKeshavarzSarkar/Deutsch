@@ -71,8 +71,10 @@ def select(prepared):
         if result["negative_abstention"]>=.75 and result["recall"]>=.5:
             candidates.append((policy,result))
     if not candidates: return None
+    # When calibration metrics tie, prefer broader candidate recall at the
+    # same per-candidate absolute floor; v2 generalization still blocks release.
     return max(candidates,key=lambda x:(x[1]["recall"],x[1]["mrr"],
-        x[1]["negative_abstention"],x[0].accept,-x[0].band,-x[0].lexical_weight))
+        x[1]["negative_abstention"],-x[0].accept,x[0].band,-x[0].lexical_weight))
 
 def policy_gate(calibration,generalization):
     calibration_ok=(calibration["recall"]>=.5 and calibration["negative_abstention"]>=.75)
