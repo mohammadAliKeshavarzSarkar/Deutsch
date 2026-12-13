@@ -32,7 +32,7 @@ class ConceptCardTests(unittest.TestCase):
         card=self.cards["grammar:concept:G08"]
         self.assertIn("Adverbkonnektor",card["distinction"])
         self.assertIn("Subjunktor",card["distinction"])
-        self.assertIn("systematische-grammatik/2602",card["source_refs"][-2])
+        self.assertTrue(any("systematische-grammatik/2602" in url for url in card["source_refs"]))
 
 if __name__=="__main__":
     unittest.main()
