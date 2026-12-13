@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "authorship": "assistant_authored",
+  "review_status": "needs_human_review",
+  "target_band": "B2-C1_provisional",
+  "source_policy": "Original paraphrase and original examples based on cited IDS grammis entries; no textbook exercises, answer keys or long source quotations.",
+  "cards": [
+    {
+      "id": "grammar:concept:G02",
+      "topic": "G02",
+      "title": "Adjektivdeklination in der Nominalgruppe",
+      "explanation": "Attributive Adjektive passen ihre Endung an Kasus, Genus und Numerus der Nominalgruppe an. Welche Endung erscheint, hängt auch davon ab, welche grammatischen Informationen das vorangehende Artikelwort bereits markiert. Nach einem deutlich flektierten Artikelwort steht gewöhnlich die schwache Adjektivflexion; fehlt ein Artikel oder trägt er die relevante Markierung nicht, übernimmt das Adjektiv mehr Markierungsarbeit und wird stark flektiert. Lehrwerke unterscheiden häufig stark, schwach und gemischt; die Einteilung und Beschreibung der Muster kann je nach Grammatik variieren.",
+      "distinction": "Attributive Adjektive werden flektiert: ein neuer Computer, der neue Computer. Prädikative Adjektive nach sein, werden oder bleiben bleiben unflektiert: Der Computer ist neu. Steigerung (neu, neuer, am neuesten) ist eine andere Flexionsdimension als die Deklination.",
+      "examples": [
+        "mit einem neuen Computer — Dativ Maskulinum; das Artikelwort zeigt den Kasus, das Adjektiv steht schwach auf -en.",
+        "ein neuer Computer / der neue Computer — im ersten Fall trägt das Adjektiv die starke Endung -er, im zweiten folgt die schwache Endung -e."
+      ],
+      "common_errors": [
+        "Die Endung wird isoliert auswendig gelernt, ohne Artikelwort, Kasus, Genus und Numerus gemeinsam zu bestimmen.",
+        "Attributive und prädikative Verwendung werden verwechselt: Die Ergebnisse sind überzeugend, nicht überzeugenden.",
+        "Die Kasusrektion der Präposition oder des Verbs wird vor der Adjektivendung nicht bestimmt."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/systematische-grammatik/276",
+        "https://grammis.ids-mannheim.de/kontrastive-grammatik/3627"
+      ]
+    },
+    {
+      "id": "grammar:concept:G03",
+      "topic": "G03",
+      "title": "Präpositionen und Kasusrektion",
+      "explanation": "Präpositionen sind unflektierbar und bilden mit einer Nominal- oder Pronominalphrase eine Präpositionalphrase. Die Präposition bestimmt den Kasus ihres nominalen Bestandteils. Bei den lokalen Wechselpräpositionen an, auf, hinter, in, neben, über, unter, vor und zwischen steht im typischen räumlichen Gebrauch der Dativ bei einer Ortsangabe und der Akkusativ bei einer Ziel- oder Richtungsangabe. Viele andere Präpositionen regieren einen festen Kasus, unabhängig von der Frage Wo oder Wohin.",
+      "distinction": "Die Wo/Wohin-Regel ist keine allgemeine Kasusregel für alle Präpositionen. Mit regiert den Dativ (mit dem Bus), für den Akkusativ (für den Kurs); trotz und während stehen standardsprachlich häufig mit Genitiv. Bei Wechselpräpositionen ist die räumliche Lesart entscheidend: in der Bibliothek (Ort), in die Bibliothek (Ziel).",
+      "examples": [
+        "Die Studierenden lernen in der Bibliothek. — Dativ: Ort, keine Richtungsänderung.",
+        "Die Studierenden gehen in die Bibliothek. — Akkusativ: Ziel der Bewegung.",
+        "Sie fährt mit dem Bus und lernt für die Prüfung. — feste Rektion: Dativ nach mit, Akkusativ nach für."
+      ],
+      "common_errors": [
+        "Wo und Wohin werden fälschlich auf Präpositionen mit festem Kasus übertragen.",
+        "Die Bedeutung einer Präposition wird mit ihrer Kasusrektion verwechselt; beides muss getrennt gelernt werden.",
+        "Der Kasus wird nach dem Nomen statt nach der Präposition bestimmt."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/systematische-grammatik/210"
+      ]
+    },
+    {
+      "id": "grammar:concept:G04",
+      "topic": "G04",
+      "title": "Verbvalenz und Präpositionalobjekte",
+      "explanation": "Die Valenz eines Vollverbs beschreibt, welche Ergänzungen es in einer bestimmten Bedeutung verlangt und in welcher Form diese Ergänzungen auftreten. Ein Präpositionalobjekt wird durch eine Präposition eingeleitet, die vom Verb ausgewählt wird. Diese Präposition ist in der jeweiligen Verblesart normalerweise nicht frei austauschbar; sie bestimmt zusammen mit dem Verb auch den Kasus der Ergänzung.",
+      "distinction": "Nicht jede Präpositionalphrase ist ein Präpositionalobjekt. Auf den Bus warten enthält die vom Verb warten ausgewählte Ergänzung auf den Bus. Auf dem Bahnsteig warten enthält dagegen eine Ortsangabe, die den Ort des Wartens beschreibt. Ein Verb kann sowohl eine ausgewählte Ergänzung als auch freie Angaben haben.",
+      "examples": [
+        "Die Forschenden warten auf die Ergebnisse. — warten auf + Akkusativ.",
+        "Sie nimmt an der Sitzung teil. — teilnehmen an + Dativ.",
+        "Der Bericht bezieht sich auf die erhobenen Daten. — sich beziehen auf + Akkusativ."
+      ],
+      "common_errors": [
+        "Eine passende Präposition wird nach Gefühl ersetzt, obwohl das Verb eine feste Präposition verlangt.",
+        "Der Kasus nach der Präposition wird nicht mitgelernt.",
+        "Präpositionalobjekte werden mit freien Orts-, Zeit- oder Artangaben verwechselt."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/terminologie/208",
+        "https://grammis.ids-mannheim.de/systematische-grammatik/2877",
+        "https://grammis.ids-mannheim.de/systematische-grammatik/4540"
+      ]
+    },
+    {
+      "id": "grammar:concept:G07",
+      "topic": "G07",
+      "title": "Verbposition und Satzklammer",
+      "explanation": "Die Stellung des finiten Verbs ist ein zentrales Organisationsprinzip des deutschen Satzes. Im Aussagesatz steht das finite Verb normalerweise an zweiter Satzgliedposition; in Entscheidungsfragen und Aufforderungen steht es häufig an erster Position. In eingeleiteten Nebensätzen steht das finite Verb typischerweise am Ende. Bei mehrteiligen Verbformen können finite und infinite Verbteile eine Satzklammer bilden.",
+      "distinction": "Verbzweit bedeutet zweite Satzgliedposition, nicht zweites Wort: Heute untersucht die Gruppe die Proben. Im Hauptsatz steht untersucht an zweiter Position. Im Nebensatz mit weil steht das finite Verb am Ende: ..., weil die Gruppe die Proben untersucht. Nichtfinite Verbteile können im Hauptsatz am rechten Rand der Satzklammer stehen: Die Gruppe hat die Proben untersucht.",
+      "examples": [
+        "Heute untersucht die Gruppe die Proben. — Vorfeld + finites Verb an zweiter Satzgliedposition.",
+        "..., weil die Gruppe die Proben untersucht. — eingeleiteter Verbletztsatz.",
+        "Die Gruppe hat die Proben sorgfältig untersucht. — linke und rechte Satzklammer."
+      ],
+      "common_errors": [
+        "Die zweite Position wird als zweites Wort statt als zweite Satzgliedposition verstanden.",
+        "Nach weil oder dass wird das finite Verb fälschlich auf Position zwei gesetzt.",
+        "Bei mehrteiligen Prädikaten werden finite und infinite Verbteile nicht als zusammengehörige Satzklammer erkannt."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/systematische-grammatik/748",
+        "https://grammis.ids-mannheim.de/progr%40mm/6840"
+      ]
+    },
+    {
+      "id": "grammar:concept:G08",
+      "topic": "G08",
+      "title": "Konnektoren: Bedeutung und Satzbau",
+      "explanation": "Konnektoren verknüpfen Sätze oder Satzteile und markieren semantische Relationen wie Ursache, Folge, Gegensatz, Einräumung oder Bedingung. Die Klasse ist funktional definiert: Ihre Elemente gehören unterschiedlichen Wortarten und syntaktischen Gruppen an. Deshalb müssen Lernende nicht nur die Bedeutung, sondern auch den Satzbau des jeweiligen Konnektors lernen.",
+      "distinction": "Obwohl leitet einen Verbletztsatz ein: Obwohl die Stichprobe klein war, sind die Ergebnisse informativ. Trotzdem ist ein Adverb und steht in einem Verbzweitsatz: Die Stichprobe war klein; trotzdem sind die Ergebnisse informativ. Aber und denn verbinden Hauptsätze, während weil und obwohl Nebensätze einleiten. Gleiche oder ähnliche Bedeutung bedeutet nicht gleiche Syntax.",
+      "examples": [
+        "Obwohl die Stichprobe klein war, sind die Ergebnisse informativ. — konzessiver Nebensatz mit Verb am Ende.",
+        "Die Stichprobe war klein; dennoch sind die Ergebnisse informativ. — Adverbialkonnektor mit Verbzweitstellung.",
+        "Die Ergebnisse sind informativ, weil die Auswertung sorgfältig durchgeführt wurde. — kausaler Nebensatz."
+      ],
+      "common_errors": [
+        "Obwohl wird wie trotzdem verwendet und mit Verbzweitstellung kombiniert.",
+        "Trotzdem wird wie ein Subjunktor behandelt und das finite Verb ans Satzende gestellt.",
+        "Konnektoren werden nur nach Bedeutung gelernt, ohne ihre syntaktische Klasse und Satzposition zu beachten."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/systematische-grammatik/366"
+      ]
+    },
+    {
+      "id": "grammar:concept:G09",
+      "topic": "G09",
+      "title": "Relativsätze und Relativpronomen",
+      "explanation": "Ein Relativsatz ist ein Nebensatz, der eine Nominal- oder Pronominalphrase näher bestimmt oder sich auf einen ganzen Satz beziehen kann. Er wird durch ein Relativ-Element eingeleitet und steht als Verbletztsatz. Bei flektierbaren Relativpronomen richten sich Genus und Numerus nach dem Bezugswort; der Kasus ergibt sich dagegen aus der syntaktischen Funktion des Relativpronomens innerhalb des Relativsatzes.",
+      "distinction": "Das Bezugswort liefert Genus und Numerus, aber nicht automatisch den Kasus. In der Forscher, dem ich geschrieben habe ist dem Dativ, weil schreiben hier eine Dativ-Ergänzung verlangt. Steht eine Präposition vor dem Relativpronomen, bestimmt sie ebenfalls den Kasus: die Studie, auf die wir uns beziehen.",
+      "examples": [
+        "Das ist die Forscherin, die den Bericht verfasst hat. — die ist Nominativ im Relativsatz.",
+        "Das ist die Forscherin, der ich geschrieben habe. — der ist Dativ aufgrund der Ergänzung zu schreiben.",
+        "Das ist die Studie, auf die wir uns beziehen. — auf regiert hier den Akkusativ."
+      ],
+      "common_errors": [
+        "Der Kasus wird allein aus dem Bezugswort übernommen, statt die Funktion im Relativsatz zu prüfen.",
+        "Die Verbendstellung im Relativsatz wird vergessen.",
+        "Das Komma vor dem Relativsatz fehlt."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/terminologie/611",
+        "https://grammis.ids-mannheim.de/systematische-grammatik/1643"
+      ]
+    },
+    {
+      "id": "grammar:concept:G10",
+      "topic": "G10",
+      "title": "Vorgangs-, Zustands- und Rezipientenpassiv",
+      "explanation": "Das Passiv verändert die Perspektive eines Satzes: Der Handlungsträger steht nicht mehr im Mittelpunkt und kann unausgedrückt bleiben. Das Vorgangspassiv wird mit werden und dem Partizip II gebildet. Das Zustandspassiv verwendet sein und das Partizip II. Beim Rezipientenpassiv wird typischerweise eine Person, die im Aktivsatz ein Dativobjekt wäre, zum Subjekt; häufig steht bekommen oder kriegen mit Partizip II.",
+      "distinction": "Das Vorgangspassiv beschreibt den Vorgang: Die Brücke wird repariert. Das Zustandspassiv beschreibt einen daraus resultierenden Zustand: Die Brücke ist repariert. Das Rezipientenpassiv fokussiert die betroffene oder empfangende Person: Der Kunde bekommt den Vertrag erklärt. Das Passiv ist nicht einfach eine andere Zeitform des Aktivs.",
+      "examples": [
+        "Die Techniker reparieren das Gerät. → Das Gerät wird repariert. — Vorgangspassiv.",
+        "Die Tür ist geschlossen. — Zustandspassiv: Das Ergebnis ist relevant.",
+        "Der Kunde bekommt den Vertrag erklärt. — Rezipientenpassiv."
+      ],
+      "common_errors": [
+        "werden-Passiv und sein-Passiv werden gleichgesetzt, obwohl Vorgang und Zustand unterschieden werden.",
+        "Das Partizip II wird falsch gebildet oder nicht mit dem Hilfsverb kombiniert.",
+        "Es wird angenommen, dass in jedem Passivsatz ein von-Ausdruck stehen muss; der Handlungsträger kann unausgedrückt bleiben."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/sgt/2237",
+        "https://grammis.ids-mannheim.de/terms/view/290"
+      ]
+    },
+    {
+      "id": "grammar:concept:G11",
+      "topic": "G11",
+      "title": "Konjunktiv I und indirekte Rede",
+      "explanation": "Der Konjunktiv I ist besonders eng mit der indirekten Redewiedergabe verbunden. Er kennzeichnet, dass eine Aussage als wiedergegebene Äußerung oder Information präsentiert wird; er bedeutet nicht automatisch, dass der Berichtende die Aussage für falsch oder zweifelhaft hält. Wenn eine Konjunktiv-I-Form mit dem Indikativ identisch ist, kann in der indirekten Rede häufig der Konjunktiv II als Ersatzform verwendet werden. In dass-Sätzen ist je nach Kontext auch der Indikativ möglich.",
+      "distinction": "Indirekte Rede und Irrealität sind unterschiedliche Funktionen. Konjunktiv I: Die Forscherin sagt, die Methode sei zuverlässig. Konjunktiv II im Irrealis: Wenn die Methode zuverlässiger wäre, würden wir sie einsetzen. Der Konjunktiv II kann außerdem in bestimmten Fällen die nicht unterscheidbare Konjunktiv-I-Form ersetzen.",
+      "examples": [
+        "Direkte Rede: Die Forscherin sagt: „Die Methode ist zuverlässig.“",
+        "Indirekte Rede: Die Forscherin sagt, die Methode sei zuverlässig.",
+        "Indirekte Rede mit dass: Die Forscherin sagt, dass die Methode zuverlässig sei. Je nach Kontext ist auch der Indikativ möglich."
+      ],
+      "common_errors": [
+        "Konjunktiv I wird pauschal als Ausdruck von Zweifel oder Unwirklichkeit interpretiert.",
+        "Indirekte Rede wird mit einem hypothetischen Irrealis verwechselt.",
+        "Die Form des Konjunktiv I wird nicht mit dem Indikativ verglichen, sodass Synkretismus übersehen wird."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/terms/view/400",
+        "https://grammis.ids-mannheim.de/systematische-grammatik/1004",
+        "https://grammis.ids-mannheim.de/fragen/6829"
+      ]
+    },
+    {
+      "id": "grammar:concept:G12",
+      "topic": "G12",
+      "title": "Nominalisierung und Nominalstil",
+      "explanation": "Nominalisierung ist ein morphologischer oder syntaktischer Prozess, durch den Ausdrücke anderer Wortarten zum Kern einer Nominalgruppe werden. Verben können beispielsweise als abgeleitete Nomen oder als substantivierte Infinitive auftreten; Adjektive können ebenfalls nominalisiert werden. Im Nominalstil werden verbale Strukturen systematisch in nominale Strukturen überführt. Dadurch lassen sich Informationen verdichten, zugleich können Handelnde, zeitliche Abläufe und logische Beziehungen weniger deutlich werden.",
+      "distinction": "Nominalisierung ist nicht einfach das Ersetzen jedes Verbs durch ein Nomen. Die Ergänzungen des ursprünglichen Verbs müssen sinnvoll in die Nominalgruppe überführt werden, häufig als Genitiv- oder Präpositionalattribute. Für wissenschaftliche Texte ist eine ausgewogene Mischung aus verbalen und nominalen Strukturen meist verständlicher als ein durchgehend dichter Nominalstil.",
+      "examples": [
+        "Verbaler Stil: Weil die Nachfrage steigt, erhöhen sich die Preise. — Nominaler Stil: Aufgrund des Anstiegs der Nachfrage erhöhen sich die Preise.",
+        "Die Forschenden bearbeiten den Antrag. — Die Bearbeitung des Antrags erfolgt durch die Forschenden."
+      ],
+      "common_errors": [
+        "Artikel, Großschreibung und Kasus der nominalisierten Form werden nicht angepasst.",
+        "Die Ergänzungen des Verbs werden beim Übergang zur Nominalgruppe unvollständig oder mehrdeutig.",
+        "Zu viele Nominalisierungen verdichten den Text so stark, dass die Aussage schwer lesbar wird."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/vggf/2249?termini=term"
+      ]
+    },
+    {
+      "id": "grammar:concept:G13",
+      "topic": "G13",
+      "title": "Partizipialattribute und Partizipialphrasen",
+      "explanation": "Partizipien können als Verbaladjektive attributiv, prädikativ oder adverbial verwendet werden. Attributiv gebrauchte Partizipien flektieren wie Adjektive. Partizip-I-Formen drücken häufig eine aktive oder andauernde Beziehung aus; Partizip-II-Formen können häufig eine passive oder resultative Lesart haben. Eine Partizipialphrase kann durch Ergänzungen erweitert werden, die sich aus der Valenz des zugrunde liegenden Verbs ergeben. Nicht jedes Partizip II lässt sich uneingeschränkt attributiv verwenden.",
+      "distinction": "Partizip I und Partizip II sind nicht austauschbar: die steigenden Kosten (der Anstieg findet statt) gegenüber die gestiegenen Kosten (der Anstieg ist bereits erfolgt). Bei erweiterten Partizipialattributen muss die Beziehung zum Bezugsnomen klar bleiben. Die Endung richtet sich wie bei Adjektiven nach Kasus, Genus und Numerus.",
+      "examples": [
+        "die steigenden Kosten — Partizip I, aktive/andauernde Lesart.",
+        "die gestern erhobenen Daten — Partizip II, passive Lesart; die Daten wurden gestern erhoben.",
+        "der über die Ergebnisse gut informierte Ausschuss — erweiterte Partizipialphrase."
+      ],
+      "common_errors": [
+        "Partizip I und II werden nur nach ihrer Form statt nach ihrer Bedeutung unterschieden.",
+        "Die Adjektivendung des attributiven Partizips wird vergessen.",
+        "Ein Partizip II wird attributiv verwendet, obwohl Valenz oder Bedeutung des Verbs diese Lesart nicht zulassen."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/sgt/2240",
+        "https://grammis.ids-mannheim.de/terminologie/639",
+        "https://grammis.ids-mannheim.de/terminologie/35"
+      ]
+    },
+    {
+      "id": "grammar:concept:G14",
+      "topic": "G14",
+      "title": "Infinitivkonstruktionen mit und ohne zu",
+      "explanation": "Infinitivkonstruktionen enthalten einen Infinitiv mit oder ohne zu und lassen die Subjektstelle offen. Sie können Ergänzungen oder Angaben realisieren; die Interpretation des nicht ausgedrückten Subjekts ergibt sich aus dem Satzkontext oder einem Bezugsausdruck. Um ... zu drückt gewöhnlich einen Zweck aus. Ohne ... zu und anstatt ... zu markieren unter anderem eine begleitende oder alternative Handlung.",
+      "distinction": "Zu steht nicht bei allen Infinitiven: Modalverben verbinden sich normalerweise mit dem reinen Infinitiv. Um ... zu ist nicht automatisch eine Finalangabe in jeder denkbaren Verwendung; entscheidend ist die Funktion im konkreten Satz. Bei trennbaren Verben steht zu zwischen Präfix und Verbstamm, etwa einzukaufen.",
+      "examples": [
+        "Sie spart Geld, um ein Auto zu kaufen. — Zweck der Handlung.",
+        "Er ging, ohne sich zu verabschieden. — eine begleitende Handlung unterbleibt.",
+        "Statt lange zu diskutieren, prüften sie die Daten. — alternative Handlung."
+      ],
+      "common_errors": [
+        "Um ... zu wird ohne tatsächliche Zweckbeziehung verwendet.",
+        "Die Subjektbeziehung der Infinitivkonstruktion bleibt unklar.",
+        "Bei trennbaren Verben wird zu an die falsche Stelle gesetzt: einzukaufen, nicht zu einkaufen."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/terminologie/909",
+        "https://grammis.ids-mannheim.de/progr%40mm/6852"
+      ]
+    },
+    {
+      "id": "grammar:concept:G15",
+      "topic": "G15",
+      "title": "Nomen-Verb-Verbindungen und Funktionsverbgefüge",
+      "explanation": "Bei festen Nomen-Verb-Verbindungen bilden ein Nomen und ein Verb gemeinsam einen typischen Ausdruck. Bei Funktionsverbgefügen trägt das Nomen einen großen Teil der lexikalischen Bedeutung, während das Verb vor allem grammatische oder perspektivierende Funktionen übernimmt. Solche Verbindungen sind häufig konventionalisiert und kommen besonders in formeller oder fachsprachlicher Kommunikation vor. Nicht jede freie Kombination aus Nomen und Verb ist automatisch ein Funktionsverbgefüge.",
+      "distinction": "Eine Entscheidung treffen entspricht in vielen Kontexten dem einfachen Verb entscheiden, ist aber eine feste Nomen-Verb-Verbindung. Einfluss nehmen und zur Kenntnis nehmen sind weitere konventionalisierte Muster. Die Wahl der Verbindung hängt von Bedeutung, Kollokation und Register ab; eine wörtliche Übersetzung aus einer anderen Sprache führt oft zu unidiomatischen Formen.",
+      "examples": [
+        "Die Kommission trifft eine Entscheidung. — feste Nomen-Verb-Verbindung.",
+        "Die Ergebnisse nehmen Einfluss auf die weitere Planung. — Einfluss nehmen auf + Akkusativ.",
+        "Die Forschenden nehmen die Hinweise zur Kenntnis. — Funktionsverbgefüge."
+      ],
+      "common_errors": [
+        "Das Nomen wird mit einem unpassenden Verb kombiniert, weil eine wörtliche Übersetzung verwendet wird.",
+        "Artikel, Kasus oder Präposition der festen Verbindung werden nicht mitgelernt.",
+        "Funktionsverbgefüge werden übermäßig verwendet, obwohl ein einfaches Verb den Text klarer machen würde."
+      ],
+      "source_refs": [
+        "https://grammis.ids-mannheim.de/systematische-grammatik/514"
+      ]
+    }
+  ]
+}
