@@ -19,6 +19,7 @@ def progress(records, start, end):
     known={t:s for s,ts in TASKS.items() for t in ts}
     seen=set()
     latest={}
+    dates=set()
     for r in records:
         ident=r.get("id")
         if not isinstance(ident,str) or not ident.strip() or ident in seen:
@@ -37,8 +38,10 @@ def progress(records, start, end):
             continue
         key=(mode,task)
         # Multiple same-day attempts require an explicit ordering, not ID inference.
-        if key in latest and latest[key]["date"]==r["date"]:
+        dated_key=(mode,task,day)
+        if dated_key in dates:
             raise ValueError("ambiguous same-day attempts")
+        dates.add(dated_key)
         if key not in latest or day>date.fromisoformat(latest[key]["date"]):
             latest[key]=r
     reports={}
