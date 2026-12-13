@@ -65,6 +65,13 @@ def validate():
     require(source.is_relative_to(ROOT) and source.is_file(),"vocabulary source register")
     raw=source.read_bytes().replace(b"\r\n",b"\n")
     require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==vocabulary_catalogue["source_blob"],"stale vocabulary catalogue")
+    from rag_corpus import load_corpus
+    corpus=load_corpus()
+    concept_cards=[x for x in corpus if x.id.startswith("grammar:concept:")]
+    require(len(concept_cards)==12 and all(x.source_refs and x.review_status=="needs_human_review" for x in concept_cards),"grammar concept-card review/provenance")
+    require(len({x.topic for x in concept_cards})==12,"duplicate concept-card topic")
+    retrieval_hints=load("knowledge/retrieval/topic-enrichment.json")
+    require(len(retrieval_hints["topics"])==len(g)+len(v),"retrieval hint topic coverage")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
         ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")])]:
@@ -72,5 +79,5 @@ def validate():
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         for record in records: validator.validate(record)
-    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=2,vocabulary_packages=len(packages))
+    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=2,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),concept_cards=len(concept_cards))
 if __name__=="__main__": print(validate())
