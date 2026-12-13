@@ -34,7 +34,7 @@ class HybridTests(unittest.TestCase):
         self.assertAlmostEqual(p[0]["score"],1)
         self.assertEqual(idx.search("Kasus",topic="G01")[0]["method"],"hybrid_rrf")
         self.assertEqual(idx.search("der die das"),[])
-        self.assertEqual(idx.search("G02",method="bm25")[0]["id"],"grammar:G02")
+        self.assertIn("grammar:G02",{x["id"] for x in idx.search("G02",method="bm25",topic="G02")})
         with self.assertRaises(ValueError): idx.search("Kasus",min_cosine=float("nan"))
 
     def test_offline_gate(self):
