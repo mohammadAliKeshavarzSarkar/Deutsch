@@ -1,0 +1,5 @@
+# Digitaler TestDaF — Format
+Stand: 2026-12-13. Quelle: https://www.testdaf.de/de/teilnehmende/der-digitale-testdaf/aufbau-des-digitalen-testdaf/
+Reihenfolge: Lesen (7 Aufgaben, 34 Items, ca. 55 Min.), Hören (7, 30, ca. 40 Min.), Schreiben (2, ca. 60 Min.), Sprechen (7, ca. 35 Min.). Summe der Richtzeiten 190 Minuten, nicht garantierte Gesamtdauer. Erprobungsaufgaben können zusätzlich vorkommen und zählen nicht zur Bewertung. Aufgabenfolge fest; kein Zurückspringen zu vorherigen Aufgaben. Computerprüfung im Testzentrum; schriftliche Antworten tippen, mündliche aufnehmen. Hochschulbezogene Themen ohne vorausgesetztes Fachwissen.
+Schreiben: Argumentation mindestens 200 Wörter; Zusammenfassung etwa 100–150 Wörter. Hör-Demo: jeden Text einmal hören. Quelle: https://www.testdaf.de/de/teilnehmende/der-digitale-testdaf/vorbereitung-auf-den-digitalen-testdaf/beispielaufgaben-zum-digitalen-testdaf/
+Prüfungsnahe Simulation: keine Rücksprünge, einmaliges Hören, getrennte Abschnitte; Lernmodus darf Wiederholung und Hilfen enthalten. Vor Prüfung aktuelle Regeln erneut prüfen.
