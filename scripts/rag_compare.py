@@ -1,4 +1,4 @@
-"""Run the same frozen challenge against lexical, semantic and hybrid retrieval.
+"""Run lexical, semantic and RRF comparisons on frozen retrieval challenges.
 
 Requires explicit local model directory; no download or remote inference.
 """
@@ -6,7 +6,8 @@ import argparse
 import json
 from time import perf_counter
 from rag_hybrid import E5Encoder,HybridIndex
-from rag_challenge import evaluate
+from rag_challenge import evaluate as evaluate_v1
+from rag_challenge_v2 import evaluate as evaluate_v2
 
 def compare(model_dir):
     start=perf_counter()
@@ -14,10 +15,14 @@ def compare(model_dir):
     initialization_ms=(perf_counter()-start)*1000
     results={}
     for method in ("bm25","semantic","hybrid"):
-        results[method]=evaluate(lambda query,**kw:idx.search(query,method=method,**kw))
-    return dict(model="local E5-compatible 384-d encoder",initialization_ms=initialization_ms,
+        search=lambda query,**kw: idx.search(query,method=method,**kw)
+        results[method]=dict(challenge_v1=evaluate_v1(search),
+                             challenge_v2=evaluate_v2(search))
+    return dict(model="local multilingual-e5-small, pinned weights",
+                corpus_size=len(idx.chunks),initialization_ms=initialization_ms,
                 min_cosine=0.8,threshold_status="provisional, not calibrated",
-                results=results)
+                results=results,
+                evaluation_note="assistant-authored relevance judgments; not independent validation")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
