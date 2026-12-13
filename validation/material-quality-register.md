@@ -78,3 +78,45 @@ No external empirical data or textbook extracts used. Local artifacts not publis
 ## R2 user feedback and R3 direction — 2026-12-13
 User feedback: "got much better still i think it can get better". R2 is positively received relative to R1, but final acceptance is not granted. No individual quality level is newly approved by this general feedback.
 R3 proposed priorities (assistant assessment, not additional user criticisms): resolve Inter PDF embedding; replace repetitive single-column composition with purposeful editorial grids; develop native explanatory diagrams and varied slide rhythm; deepen semantic contrasts and progressive practice; inspect every page and slide at full size. Preserve R2 instructional coverage and separate solutions. Compare equivalent R2/R3 pages before template approval. No R3 artifact produced yet. MAK remains read-only.
+
+
+## R4 production evidence — 2026-12-13
+Prior assistant delivery record: local 14-page workbook PDF and 14-slide PPTX. Claimed Inter embedding and LibreOffice rendering; page 5/7 headings corrected. Subsequent comparison in the R5 production session confirmed R4 PDF existed; its font embedding was not independently re-audited here. R4 user review was invited; no explicit acceptance recorded.
+
+## R5 production evidence — 2026-12-13
+Produced:
+- `/mnt/data/Deutsch_R5_Workbook.pdf` — 15 A4 pages, ReportLab Platypus.
+- `/mnt/data/Deutsch_R5_Companion.pptx` — 14 slides, 239 native PowerPoint shapes/text objects.
+
+Current MAK read-back performed before R5 work. Paths/revisions consulted:
+- AGENTS.md: 63f70620a337d514b9835237b7b41dbc131dcdac
+- standards/academic-quality.md: 4c0d16d8256376804e2ff4c7ce9861525bf80feb
+- standards/source-integrity.md: 81a652002c361c966995b4104323f449383e7914
+- design/frame-guidebook.md: baa7fe6f7e389ac7c3745e73f7ed3c72068e0504
+- design/iconography.md: 6c79292bba8dba97ea3f7b2bf4388dae4b5aaa91
+- skills/design-learning/SKILL.md: 6bb97e0a6653281d622b58a2184c5caf535e8ef1
+- skills/design-grid-systems/SKILL.md: 143bd1f4cd7442f79d8f58f5b97902ad53ef08bd
+- skills/design-typography/SKILL.md: 4b080f51ac65023a343eaa271479680bd8450757
+- skills/design-visual-hierarchy/SKILL.md: 3f018590c7b87c23ef9087a2ca355d5f3e468ee7
+- skills/design-slide-rhythm/SKILL.md: ef88bf66fd2eec4bade60ba9dd613fd0e72d2637
+- skills/frame-presentations/SKILL.md: 51ed63f78c565eaf324ff13911400ae66d1d97a7
+
+Changes: richer 12-unit lexicon with collocations and semantic contrasts; explicit original/hypothetical reading text; distinct reading, grammar, error diagnosis, writing, speaking and answer-key pages; improved two-column vocabulary cards; native editable PowerPoint learning diagrams and cards; corrected grammar explanation for bei + Dativ (condition/circumstance) and consistent sample transformations.
+
+QA evidence: PDF has 15 A4 pages; all pages rendered to a montage and visually reviewed at overview scale. PPTX converted successfully through LibreOffice to a 14-page PDF; all 14 slides reviewed in a montage. Programmatic shape-bounds check: 239 shapes, zero off-slide objects. PDF text extraction: 13,517 characters. Embedded fonts verified with pdffonts: DejaVu Sans and DejaVu Sans Bold are embedded; Helvetica is not embedded. PowerPoint declares Inter but font availability on recipient machines is unverified.
+
+| Level | R5 finding | Status / next action |
+|---|---|---|
+| Q01 | MAK read-only; German pedagogy and production separation retained | Verified for this iteration |
+| Q02 | Paper/Ink/Signal applied; slide Inter specified | Partial; PDF uses DejaVu Sans fallback, not Inter |
+| Q03 | Two-column vocabulary cards, varied page types, clear hierarchy; workbook still intentionally leaves writing space | Improved; full-size close inspection still needed |
+| Q04 | 12 lexical units, collocations, semantic distinctions, original reading, grammar and argumentation | Improved; independent expert linguistic review pending |
+| Q05 | 15-page workbook, 14-slide companion, separate solution page | Improved; learner usability untested |
+| Q06 | Nominalization, case, concessive clauses and verb position explained | Improved; teacher review pending |
+| Q07 | Meaning, collocations, examples, semantic comparisons and retrieval | Improved; spaced review outcome untested |
+| Q08 | Explicit formative label; no official TDN conversion | Official TestDaF alignment unverified |
+| Q09 | PDF and PPTX render; 0 out-of-bounds slide shapes | Partial; PowerPoint desktop opening and full-size QA pending; PDF font fallback is a regression from claimed R4 Inter embedding |
+| Q10 | No real learner data used | Untested |
+| Q11 | R5 delivered for user review | Pending |
+
+No MAK files changed. No R5 binaries uploaded to GitHub. R5 is a produced revision, not an approved template. The user asked for further improvement; final acceptance is not implied.
