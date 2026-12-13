@@ -8,8 +8,8 @@ from brain import grounded_decision
 class RagTests(unittest.TestCase):
     def test_corpus(self):
         chunks=load_corpus()
-        self.assertEqual(len(chunks),33)
-        self.assertEqual(len({c.id for c in chunks}),33)
+        self.assertEqual(len(chunks),45)
+        self.assertEqual(len({c.id for c in chunks}),45)
         for c in chunks:
             self.assertEqual(c.access,"public")
             self.assertEqual(len(c.revision),64)
@@ -19,6 +19,9 @@ class RagTests(unittest.TestCase):
             self.assertIn("knowledge/retrieval/topic-enrichment.json",c.supplemental_documents)
             self.assertEqual(c.retrieval_hint_status,"assistant_authored_unverified")
             self.assertTrue(c.retrieval_text.startswith(c.topic))
+        cards=[c for c in chunks if c.id.startswith("grammar:concept:")]
+        self.assertEqual(len(cards),12)
+        self.assertTrue(all(c.review_status=="needs_human_review" and c.source_refs and c.origin=="assistant_authored" for c in cards))
         self.assertEqual(chunks,load_corpus())
 
     def test_german_unicode(self):
@@ -33,7 +36,8 @@ class RagTests(unittest.TestCase):
         self.assertNotIn("German adjective endings",hint_hit["text"])
         self.assertEqual(idx.search("eine Entscheidung treffen",domain="vocabulary")[0]["id"],"vocabulary:V05")
         self.assertEqual(idx.search("Präpositionen",domain="vocabulary")[0]["id"],"vocabulary:V04")
-        self.assertEqual(idx.search("G12",topic="G12")[0]["id"],"grammar:G12")
+        self.assertIn("grammar:G12",{h["id"] for h in idx.search("G12",topic="G12")})
+        self.assertIn("grammar:concept:G12",{h["id"] for h in idx.search("G12",topic="G12")})
         self.assertEqual(idx.search("G12",domain="vocabulary"),[])
 
     def test_abstention(self):
@@ -58,7 +62,8 @@ class RagTests(unittest.TestCase):
 
     def test_brain(self):
         p=grounded_decision(dict(intent="explain",objective="G12"))
-        self.assertEqual(p["references"][0]["id"],"grammar:G12")
+        self.assertIn("grammar:G12",{h["id"] for h in p["references"]})
+        self.assertIn("grammar:concept:G12",{h["id"] for h in p["references"]})
         self.assertEqual(p["context_status"],"prototype_reference_only")
         self.assertEqual(p["references"][0]["evidence_role"],"reference_data_only")
         self.assertIs(p["source_access_verified"],False)
