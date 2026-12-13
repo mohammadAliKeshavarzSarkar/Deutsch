@@ -51,3 +51,22 @@ def textbook_plan(minutes, skill_evidence, topic_evidence, catalogue, limit=3):
                 grammar_reserved_minutes=reserved,
                 grammar_remaining_minutes=allocation["grammar"]-reserved,
                 textbook_assignments=[])
+
+
+def combined_textbook_plan(minutes, skill_evidence, grammar_evidence,
+                           vocabulary_evidence, grammar_catalogue,
+                           vocabulary_catalogue, limit=3):
+    """Share one adaptive budget; candidates are inspection reservations only."""
+    from vocabulary_retrieval import recommend
+    plan = textbook_plan(minutes, skill_evidence, grammar_evidence,
+                         grammar_catalogue, limit)
+    budget = plan["allocation"]["vocabulary"]
+    candidates = recommend(vocabulary_catalogue, vocabulary_evidence, budget, limit)
+    reserved = sum(c["reserved_minutes"] for c in candidates)
+    plan.update(vocabulary_candidates=candidates,
+                vocabulary_reserved_minutes=reserved,
+                vocabulary_remaining_minutes=budget-reserved)
+    plan["remaining_allocation"] = plan["allocation"].copy()
+    plan["remaining_allocation"]["grammar"] = plan["grammar_remaining_minutes"]
+    plan["remaining_allocation"]["vocabulary"] = budget-reserved
+    return plan
