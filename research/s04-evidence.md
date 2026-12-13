@@ -1,0 +1,2 @@
+# S04 evidence
+Ten sources reviewed at documentation level; see source register. Three original illustrative entries exercise noun, verb and adjective structure. No source-level lexical benchmark, live API integration or corpus ingestion yet. DWDS reuse rights and corpus-specific LCC/UD rights remain gated. Schema validation and linguistic review are separate; no claim of dictionary-scale accuracy.
