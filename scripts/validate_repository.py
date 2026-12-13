@@ -39,6 +39,10 @@ def validate():
     require(all(c["runtime_ready"] is False for c in chapters),"provisional catalogue must not authorize assignments")
     require(all(c[k] is False for c in chapters for k in ("page_inspected","key_inspected","edition_confirmed","authorized_access")),"provisional catalogue attestation")
     require(all(c["selection_status"]==("provisional" if c["proposed_exercises"] else "pending") for c in chapters),"grammar catalogue selection status")
+    for c in chapters:
+        duration=c["duration_estimate_minutes"]
+        low,high=duration["min"],duration["max"]
+        require(type(low) is int and type(high) is int and 0<low<=high<=60,"grammar duration estimate")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
         ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")])]:
