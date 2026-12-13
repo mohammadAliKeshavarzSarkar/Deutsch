@@ -17,7 +17,8 @@
     "code": "Rektion",
     "topics": [
       "G03",
-      "G04"
+      "G04",
+      "G18"
     ],
     "vocab": [
       "V04"
@@ -75,6 +76,78 @@
       "V01",
       "V02",
       "V15"
+    ]
+  },
+  {
+    "code": "Modalität",
+    "topics": [
+      "G05"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Tempus",
+    "topics": [
+      "G06"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Relativpronomen",
+    "topics": [
+      "G09"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Passiv",
+    "topics": [
+      "G10"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Modus",
+    "topics": [
+      "G11"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Nominalstil",
+    "topics": [
+      "G12"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Attribut",
+    "topics": [
+      "G13"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Infinitiv",
+    "topics": [
+      "G14"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Kongruenz",
+    "topics": [
+      "G18"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Valenz",
+    "topics": [
+      "G04"
+    ],
+    "vocab": [
+      "V04"
     ]
   }
 ]
