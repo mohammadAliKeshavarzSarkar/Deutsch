@@ -1,6 +1,7 @@
 """Small hand-labelled development benchmark, not an independent test set."""
 import json
 from rag_search import Index
+from rag_metrics import score_topics
 
 # Judgments inspected against the current titles/rules/examples. Relevant IDs
 # are deliberately conservative; related but different concepts may also help.
@@ -30,12 +31,13 @@ def evaluate(k=5):
     for query,relevant in QUERIES:
         gold=set(relevant)
         if not gold or not gold<=known: raise ValueError("invalid judgments")
-        ids=[h["id"] for h in idx.search(query,k=k)]
-        recall=len(gold.intersection(ids))/len(gold)
-        rr=next((1/i for i,x in enumerate(ids,1) if x in gold),0)
-        recalls.append(recall)
-        ranks.append(rr)
-        results.append(dict(query=query,relevant=list(relevant),retrieved=ids,recall=recall,rr=rr))
+        candidates=idx.search(query,k=min(20,k*3))
+        scored=score_topics(candidates,relevant,k=k)
+        ids=[h["id"] for h in scored["hits"]]
+        recalls.append(scored["recall"])
+        ranks.append(scored["rr"])
+        results.append(dict(query=query,relevant=list(relevant),retrieved=ids,
+                            retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"]))
     return dict(method="bm25",k=k,corpus_size=len(idx.chunks),queries=len(QUERIES),
                 recall=sum(recalls)/len(recalls),mrr=sum(ranks)/len(ranks),
                 cases=results,scope="hand-labelled development set")
