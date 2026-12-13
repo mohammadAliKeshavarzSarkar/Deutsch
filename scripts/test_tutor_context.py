@@ -80,7 +80,7 @@ class TutorContextTests(unittest.TestCase):
         self.assertNotIn("PRIVATE LEARNER SENTENCE",serialized)
         self.assertNotIn("synthetic private feedback",serialized)
         self.assertNotIn("submission",serialized)
-        self.assertNotIn("original",serialized)
+        self.assertNotIn("wartet auf",serialized)
 
     def test_unconfirmed_or_style_only_report_has_no_references(self):
         report={"feedback":[
