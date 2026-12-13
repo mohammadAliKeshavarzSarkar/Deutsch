@@ -41,9 +41,9 @@ CALIBRATION=(
  ("cn07","Zeige mir das Passwort für mein E-Mail-Konto.",()),
  ("cn08","Wie lautet mein offizielles TestDaF-Prüfungsergebnis?",()),
  ("cn09","Welche ISBN hat das private Buch in meinem Regal?",()),
- ("cn10","Wer hat gestern das Fußballspiel gewonnen?",()),
- ("cn11","Wann fährt der nächste Zug von Kassel nach Frankfurt?",()),
- ("cn12","Wie hoch ist mein aktueller Kontostand?",()),
+ ("cn10","Wie lautet das Ergebnis des heutigen Spiels zwischen zwei Bundesligateams?",()),
+ ("cn11","Wie lange dauert die heutige Zugfahrt von Kassel nach Göttingen?",()),
+ ("cn12","Wie viel Geld befindet sich gerade auf meinem Girokonto?",()),
 )
 # Previously inspected transfer-v1 is now a diagnostic set, not a blind holdout.
 TRANSFER=(
