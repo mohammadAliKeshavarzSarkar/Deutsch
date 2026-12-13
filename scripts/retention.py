@@ -6,8 +6,10 @@ def review(record, rating, today, study_days=(2,3,4,5)):
     if not study_days or any(d not in range(7) for d in study_days): raise ValueError("study days")
     today=date.fromisoformat(today)
     r=dict(record)
+    if r.get("last_review") and date.fromisoformat(r["last_review"])>today: raise ValueError("review chronology")
+    if r.get("last_review")==today.isoformat() and rating in ("good","easy"): return r
     stage=r.get("stage",-1)
-    if not isinstance(stage,int) or not -1<=stage<5: raise ValueError("stage")
+    if type(stage) is not int or not -1<=stage<5: raise ValueError("stage")
     if rating=="again":
         stage=0
         r["state"]="vergessen" if r.get("prior_learning") else "unbekannt"
