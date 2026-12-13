@@ -1,4 +1,4 @@
-"""Local deterministic BM25 baseline (not semantic embeddings)."""
+"""Local deterministic BM25 retrieval over evidence plus isolated search hints."""
 from collections import Counter
 from dataclasses import asdict
 from math import log
@@ -10,14 +10,14 @@ STOP=set("der die das den dem des ein eine einer einem einen eines und oder in i
 
 def tokens(text):
     if not isinstance(text,str): raise ValueError("text")
-    return [t for t in re.findall(r"[^\W_]+",unicodedata.normalize("NFC",text).casefold())
+    return [t for t in re.findall(r"[^\\W_]+",unicodedata.normalize("NFC",text).casefold())
             if t not in STOP]
 
 class Index:
     def __init__(self):
-        # No caller-supplied files or arbitrary chunks; only repository allowlist.
+        # The corpus loader has a fixed repository allowlist; hints are search-only.
         self.chunks=load_corpus()
-        self.freq=[Counter(tokens(" ".join((c.topic,c.title,c.title,c.text)))) for c in self.chunks]
+        self.freq=[Counter(tokens(c.retrieval_text)) for c in self.chunks]
         self.lengths=[sum(f.values()) for f in self.freq]
         self.avg=sum(self.lengths)/len(self.lengths)
         self.df=Counter(t for f in self.freq for t in f)
@@ -37,19 +37,32 @@ class Index:
                       for t in sorted(terms) if f[t])
             if score>0:
                 hit=asdict(c)
+                # Search aliases never enter the evidence payload sent to a tutor.
+                hit.pop("retrieval_text")
                 hit.update(score=score,method="bm25",evidence_role="reference_data_only")
                 hits.append(hit)
         return sorted(hits,key=lambda h:(-h["score"],h["id"]))[:k]
 
 def citation_gate(hits,cited_ids):
-    """Check citation membership and exact provenance, not semantic entailment."""
+    """Verify exact repository evidence identity; not semantic entailment."""
     original={c.id:asdict(c) for c in load_corpus()}
-    available={}
+    dynamic={"score","method","evidence_role","cosine"}
     for h in hits:
+        if not isinstance(h,dict):
+            raise ValueError("evidence object required")
         ident=h.get("id")
-        if ident not in original or any(h.get(k)!=v for k,v in original[ident].items()):
+        if ident not in original:
+            raise ValueError("unrecognized evidence")
+        expected=original[ident]
+        allowed=(set(expected)-{"retrieval_text"})|dynamic
+        if set(h)-allowed:
+            raise ValueError("unrecognized evidence metadata")
+        if any(h.get(k)!=v for k,v in expected.items() if k!="retrieval_text"):
             raise ValueError("unrecognized or altered evidence")
-        available[ident]=h
-    if isinstance(cited_ids,str): raise ValueError("citation list required")
+        if h.get("evidence_role")!="reference_data_only":
+            raise ValueError("evidence role")
+    if isinstance(cited_ids,(str,bytes)):
+        raise ValueError("citation list required")
     ids=list(cited_ids)
+    available={h["id"] for h in hits}
     return bool(ids) and all(isinstance(i,str) and i in available for i in ids)
