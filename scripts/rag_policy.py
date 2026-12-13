@@ -28,7 +28,10 @@ def rank(lexical,dense,policy,*,k=5):
     if not dense or dense[0]["score"]<policy.accept:
         return []
     top=dense[0]["score"]
-    eligible=[h for h in dense if h["score"]>=top-policy.band]
+    # Apply the absolute acceptance threshold to every candidate; the relative
+    # band is an additional narrowing rule, never a substitute for it.
+    eligible=[h for h in dense if h["score"]>=policy.accept
+              and h["score"]>=top-policy.band]
     lexrank={h["id"]:i for i,h in enumerate(lexical,1)}
     ranked=[]
     for i,h in enumerate(eligible,1):
