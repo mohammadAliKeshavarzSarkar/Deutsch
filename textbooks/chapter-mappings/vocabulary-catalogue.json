@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "book": "Uni? Sicher! Deutsch 3",
+  "isbn": null,
+  "source_register": "textbooks/chapter-mappings/uni-sicher-3.md",
+  "source_blob": "49e431b1cacfa4c658f28b8a96a9f568bec964a4",
+  "module_mapping_status": "editorial topic alignment only; no mastery evidence",
+  "packages": [
+    {
+      "id": "US-12-A",
+      "topic": "1.2",
+      "printed_exercises": "30 ex3–4; 31 ex5a–b",
+      "objective": "University compounds, roles, paraphrase",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-12-B",
+      "topic": "1.2",
+      "printed_exercises": "32 ex7–8; 33 ex11",
+      "objective": "Definitions, collocations, nominalization",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V05"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-12-C",
+      "topic": "1.2",
+      "printed_exercises": "32–33 ex9; 33 ex10",
+      "objective": "Advice and productive recall",
+      "duration_estimate_minutes": {
+        "min": 25,
+        "max": 35
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-13-A",
+      "topic": "1.3",
+      "printed_exercises": "41 ex2–3; 42 ex4",
+      "objective": "Research terminology, collocations and nominalization",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V03"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-13-B",
+      "topic": "1.3",
+      "printed_exercises": "42 ex5,7; 43 ex8–9",
+      "objective": "Semantic distinctions, prepositions and lexical selection",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V04"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-13-C",
+      "topic": "1.3",
+      "printed_exercises": "40–41 ex1a–b; 43 ex10",
+      "objective": "Scientific biographies and independent production",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 50
+      },
+      "vocabulary_modules": [
+        "V03"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-11-A",
+      "topic": "1.1",
+      "printed_exercises": "15 ex2; 16 ex4; 17 ex7–8",
+      "objective": "Education collocations and productive recall",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V06"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-11-B",
+      "topic": "1.1",
+      "printed_exercises": "16 ex5; 17 ex6; 17–18 ex9",
+      "objective": "Semantic contrasts and paraphrasing",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-11-C",
+      "topic": "1.1",
+      "printed_exercises": "18–19 ex10a–b",
+      "objective": "Classify arguments and formulate positions",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-32-A",
+      "topic": "3.2",
+      "printed_exercises": "110 ex1–3; 111 ex6",
+      "objective": "Employment compounds and collocations",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V06"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-32-B",
+      "topic": "3.2",
+      "printed_exercises": "111 ex4–5; 112 ex8–9",
+      "objective": "Occupational roles, nominalization and antonyms",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-32-C",
+      "topic": "3.2",
+      "printed_exercises": "111 ex7; 112–113 ex10; 113 ex12",
+      "objective": "Recruitment sequence, paraphrase and researched argument",
+      "duration_estimate_minutes": {
+        "min": 45,
+        "max": 60
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-21-A",
+      "topic": "2.1",
+      "printed_exercises": "54 ex1; 55 ex2,4",
+      "objective": "Compounds and descriptive vocabulary",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-21-B",
+      "topic": "2.1",
+      "printed_exercises": "55–56 ex5–7",
+      "objective": "Contextual correction and collocations",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V06"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-21-C",
+      "topic": "2.1",
+      "printed_exercises": "57 ex9–11",
+      "objective": "Productive recall and written argument",
+      "duration_estimate_minutes": {
+        "min": 40,
+        "max": 50
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-22-A",
+      "topic": "2.2",
+      "printed_exercises": "64 ex1–2,4",
+      "objective": "Scientific terminology and word formation",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-22-B",
+      "topic": "2.2",
+      "printed_exercises": "64 ex3; 65 ex5–6",
+      "objective": "Describing biological processes",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V03"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-22-C",
+      "topic": "2.2",
+      "printed_exercises": "65 ex7–8",
+      "objective": "Error correction and ethical argument",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-23-A",
+      "topic": "2.3",
+      "printed_exercises": "72–73 ex1–3",
+      "objective": "Health vocabulary and prepositions",
+      "duration_estimate_minutes": {
+        "min": 25,
+        "max": 35
+      },
+      "vocabulary_modules": [
+        "V04"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-23-B",
+      "topic": "2.3",
+      "printed_exercises": "73–74 ex4–6",
+      "objective": "Paraphrasing and lexical precision",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-23-C",
+      "topic": "2.3",
+      "printed_exercises": "74–75 ex7–8",
+      "objective": "Graphic interpretation and definitions",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-24-A",
+      "topic": "2.4",
+      "printed_exercises": "80 ex1–2; 81 ex3",
+      "objective": "Sport vocabulary and collocations",
+      "duration_estimate_minutes": {
+        "min": 25,
+        "max": 35
+      },
+      "vocabulary_modules": [
+        "V06"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-24-B",
+      "topic": "2.4",
+      "printed_exercises": "82 ex5–7; 83 ex8",
+      "objective": "Verb formation and lexical precision",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-24-C",
+      "topic": "2.4",
+      "printed_exercises": "81 ex4a–b; 83 ex9–10",
+      "objective": "Semantic networks and written production",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-25-A",
+      "topic": "2.5",
+      "printed_exercises": "89 ex1–2; 90 ex3–4",
+      "objective": "Cognition and scientific vocabulary",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V03"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-25-B",
+      "topic": "2.5",
+      "printed_exercises": "90–91 ex5–7",
+      "objective": "Synonyms, antonyms and word formation",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-25-C",
+      "topic": "2.5",
+      "printed_exercises": "91–92 ex8–10",
+      "objective": "Paraphrasing and academic biography",
+      "duration_estimate_minutes": {
+        "min": 40,
+        "max": 50
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-31-A",
+      "topic": "3.1",
+      "printed_exercises": "100 ex2–4",
+      "objective": "Interpersonal vocabulary and expressions",
+      "duration_estimate_minutes": {
+        "min": 25,
+        "max": 35
+      },
+      "vocabulary_modules": [
+        "V11"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-31-B",
+      "topic": "3.1",
+      "printed_exercises": "101 ex5–8",
+      "objective": "Semantic distinctions and nominalization",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-31-C",
+      "topic": "3.1",
+      "printed_exercises": "102–103 ex9–10",
+      "objective": "Social topics and contextual recall",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V11"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-33-A",
+      "topic": "3.3",
+      "printed_exercises": "119 ex1–2; 121 ex5",
+      "objective": "Financial terminology",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V11"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-33-B",
+      "topic": "3.3",
+      "printed_exercises": "120 ex3a–b,4",
+      "objective": "Advice and paraphrasing",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-33-C",
+      "topic": "3.3",
+      "printed_exercises": "121 ex6; 122 ex7–10",
+      "objective": "Collocations and quantitative descriptions",
+      "duration_estimate_minutes": {
+        "min": 40,
+        "max": 50
+      },
+      "vocabulary_modules": [
+        "V06"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-34-A",
+      "topic": "3.4",
+      "printed_exercises": "127–128 ex2–4",
+      "objective": "Time expressions and nominalization",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-34-B",
+      "topic": "3.4",
+      "printed_exercises": "128–129 ex5–7",
+      "objective": "Temporal cohesion and prepositions",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V04"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-34-C",
+      "topic": "3.4",
+      "printed_exercises": "129–130 ex8–10",
+      "objective": "Paraphrasing and antonyms",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-35-A",
+      "topic": "3.5",
+      "printed_exercises": "136 ex4; 137 ex6",
+      "objective": "Leisure vocabulary and collocations",
+      "duration_estimate_minutes": {
+        "min": 20,
+        "max": 30
+      },
+      "vocabulary_modules": [
+        "V06"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-35-B",
+      "topic": "3.5",
+      "printed_exercises": "136 ex5",
+      "objective": "Graphic interpretation and comparison",
+      "duration_estimate_minutes": {
+        "min": 25,
+        "max": 35
+      },
+      "vocabulary_modules": [
+        "V09"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-35-C",
+      "topic": "3.5",
+      "printed_exercises": "137 ex7–8",
+      "objective": "Productive recall and grammar",
+      "duration_estimate_minutes": {
+        "min": 25,
+        "max": 35
+      },
+      "vocabulary_modules": [
+        "V11"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-41-A",
+      "topic": "4.1",
+      "printed_exercises": "147 ex2–3; 148 ex4–5",
+      "objective": "Society and demographic terminology",
+      "duration_estimate_minutes": {
+        "min": 30,
+        "max": 40
+      },
+      "vocabulary_modules": [
+        "V11"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-41-B",
+      "topic": "4.1",
+      "printed_exercises": "148 ex6; 149 ex7–9",
+      "objective": "Paraphrasing and compound nouns",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V08"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    },
+    {
+      "id": "US-41-C",
+      "topic": "4.1",
+      "printed_exercises": "150 ex10–11,12a",
+      "objective": "Migration vocabulary and argumentation",
+      "duration_estimate_minutes": {
+        "min": 35,
+        "max": 45
+      },
+      "vocabulary_modules": [
+        "V07"
+      ],
+      "runtime_ready": false,
+      "edition_confirmed": false,
+      "authorized_access": false,
+      "key_inspected": false
+    }
+  ]
+}
