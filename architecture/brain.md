@@ -10,7 +10,7 @@ Status: initial deterministic orchestration implementation, pre-release. Existin
 | Brain | Explicit intent, input gates, skill routing, planning decision | scripts/brain.py |
 | Learning engine | Shared budget, error priorities, retention, coverage | scripts/learning_cycle.py and existing utilities |
 | Retrieval | Source-aware evidence lookup, authorized private material access | Local BM25 and offline multilingual E5 with a gated hybrid experiment; Brain still uses lexical retrieval by default; no private source authorization |
-| Memory | Complete private evidence snapshot, provenance and lifecycle | Caller-supplied snapshot; S14 persistence planned |
+| Memory | Complete private evidence snapshot, provenance and lifecycle | S14 encrypted local-file adapter and strict schema prototype; caller supplies key and snapshot; no automatic UI integration |
 | Evaluation | Regression, retrieval relevance, grounding and teaching quality | CI regression exists; semantic/pedagogical benchmarks planned |
 
 ## Decision lifecycle
