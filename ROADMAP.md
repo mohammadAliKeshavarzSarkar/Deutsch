@@ -7,7 +7,7 @@ Retain S01–S11 and their unresolved educational acceptance gates. S11 cross-pl
 | Sprint | Objective | State |
 | --- | --- | --- |
 | S12 | Deutsch Brain, explicit intent and evidence routing | Brain v0 validated: 107 tests on Windows and Ubuntu |
-| S13 | Hybrid RAG, provenance, source authorization, retrieval benchmark | BM25, offline E5, RRF, provenance, 33-topic search hints and 45-query challenge implemented; gated policy experimental only (validation/s13-calibration.md); Brain default remains lexical; independent review and deeper source-backed knowledge expansion pending |
+| S13 | Hybrid RAG, provenance, source authorization, retrieval benchmark | BM25, offline E5, RRF, provenance, 33-topic search hints, 12 source-linked grammar concept cards and 45-query challenge implemented; gated policy experimental only (validation/s13-calibration.md); Brain default remains lexical; independent review and deeper source-backed knowledge expansion pending |
 | S14 | Private persistent learner memory and lifecycle | Planned |
 | S15 | German knowledge depth and source audit | Planned |
 | S16 | Tutor orchestration, grounded lesson and feedback generation | Planned |
