@@ -43,6 +43,10 @@ def validate():
         duration=c["duration_estimate_minutes"]
         low,high=duration["min"],duration["max"]
         require(type(low) is int and type(high) is int and 0<low<=high<=60,"grammar duration estimate")
+    for chapter in chapters:
+        duration=chapter["duration_estimate_minutes"]
+        low, high=duration["min"], duration["max"]
+        require(type(low) is int and type(high) is int and 0<low<=high,"grammar catalogue duration")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
         ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")])]:
