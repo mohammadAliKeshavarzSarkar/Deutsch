@@ -38,30 +38,37 @@ Zusammenfassung: Eine verpflichtende Befragung von 800 Studierenden zeigte eine 
 Markieren Sie die drei inhaltlich falschen Stellen.
 
 ## H01 — Übersicht vervollständigen
+Demo-Format: Audio; fünf Tabellenfelder, höchstens zwei Wörter je Feld; 15 s Vorschau, 20 s Kontrolle; Reihenfolge der Felder kann vom Hörverlauf abweichen.
 Notieren Sie aus einem geprüften Vortrag Thema und zwei Hauptpunkte.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## H02 — Notizen zu Begriffspaar
+Demo-Format: Audio; vier Felder: je Position/Forderung und Begründung zu zwei Beteiligten; 180 s Kontrolle.
 Notieren Sie zwei verglichene Begriffe und je ein Merkmal.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## H03 — Zusammenfassungsfehler
+Demo-Format: Audio; Zusammenfassung erst nach Ende anzeigen; zwei falsche Sätze markieren; 150 s Bearbeitung danach.
 Vergleichen Sie eine nach Inhaltsprüfung erstellte Zusammenfassung mit dem Hörtext.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## H04 — Aussagen Sprecherinnen/Sprechern zuordnen
+Demo-Format: Video; sechs Aussagen einer von zwei Personen, beiden oder keiner zuordnen; 45 s Vorschau und 45 s Kontrolle.
 Ordnen Sie Positionen den tatsächlich gehörten Sprecherinnen und Sprechern zu.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## H05 — Vortragsgliederung ergänzen
+Demo-Format: Video; vier Gliederungsfelder in Stichpunkten ergänzen; 10 s Vorschau, 180 s Kontrolle.
 Ergänzen Sie die Gliederung eines geprüften Vortrags.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## H06 — Auswahlfragen
+Demo-Format: Audio; fünf Fragen mit je vier Optionen, genau eine richtig; 90 s Vorschau und 90 s Kontrolle.
 Beantworten Sie eine nach Inhaltsprüfung erstellte Auswahlfrage.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## H07 — Hörtext mit Schrifttext vergleichen
+Demo-Format: Audio; gleichzeitig mitlesen und vier abweichende Wörter markieren; 20 s Kontrolle.
 Markieren Sie Abweichungen in einem nach Inhaltsprüfung erstellten Schrifttext.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
