@@ -1,6 +1,6 @@
 import unittest
 from rag_policy import Policy,rank,search
-from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate
+from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare
 from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_challenge import CASES
 from rag_search import Index
@@ -39,6 +39,13 @@ class PolicyTests(unittest.TestCase):
         queries=[r[1] for r in legacy]+[r["query"] for r in CHALLENGE_V2]
         self.assertEqual(len(set(ids)),len(ids))
         self.assertEqual(len(set(queries)),len(queries))
+
+    def test_prepare_accepts_v2_case_objects(self):
+        idx=HybridIndex(FixtureEncoder())
+        prepared=prepare(idx,CHALLENGE_V2[:2])
+        self.assertEqual(len(prepared),2)
+        self.assertEqual(prepared[0][0],CHALLENGE_V2[0]["id"])
+        self.assertEqual(prepared[0][2],tuple(CHALLENGE_V2[0]["gold"]))
 
     def test_selection(self):
         prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.89)]),
