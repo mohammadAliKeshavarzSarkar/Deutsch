@@ -26,5 +26,7 @@ class ChallengeV2Tests(unittest.TestCase):
         self.assertEqual(result["benchmark"],"challenge-v2")
         self.assertEqual(result["topic_coverage"],33)
         self.assertEqual(len(result["cases"]),45)
+        self.assertTrue(all(len(x["retrieved_topics"])==len(set(x["retrieved_topics"])) for x in result["cases"]))
+        self.assertTrue(all(len(x["hits"])<=5 for x in result["cases"]))
         for key in ("recall","mrr","negative_abstention"):
             self.assertTrue(0<=result[key]<=1)
