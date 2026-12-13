@@ -48,6 +48,21 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(set(ids)),len(ids))
         self.assertEqual(len(set(queries)),len(queries))
 
+    def test_policy_metrics_deduplicate_multiple_chunks_per_topic(self):
+        idx=Index()
+        g02=[h for h in idx.search("G02",topic="G02")]
+        self.assertEqual({h["topic"] for h in g02},{"G02"})
+        self.assertGreaterEqual(len(g02),2)
+        g07=idx.search("G07",topic="G07")
+        prepared=[("positive","query",( "grammar:G02",),[],
+                   [dict(g02[0],score=.95),dict(g02[1],score=.94),dict(g07[0],score=.93)]),
+                  ("negative","unsupported",(),[],[])]
+        result=metrics(prepared,Policy(.8,.5,0))
+        positive=result["cases"][0]
+        self.assertEqual(positive["retrieved_topics"],["G02","G07"])
+        self.assertEqual(positive["recall"],1.0)
+        self.assertEqual(result["negative_abstention"],1.0)
+
     def test_prepare_accepts_v2_case_objects(self):
         idx=HybridIndex(FixtureEncoder())
         prepared=prepare(idx,CHALLENGE_V2[:2])
