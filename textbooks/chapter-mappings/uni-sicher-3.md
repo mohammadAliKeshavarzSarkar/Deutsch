@@ -62,3 +62,21 @@ Direct inspection printed/PDF15–19,104,110–113. Education vocabulary pp8–1
 | US-32-C | 111 ex7; 112–113 ex10; 113 ex12 | Recruitment sequence, paraphrase and researched argument | 45–60 |
 
 For ex12 use current reliable sources, distinguish source claims from personal opinion. All six packages provisional; no publisher-key scoring. Original transfer: compare two approaches to professional development in a short argument using independently recalled collocations. Durations editorial.
+
+## Nutrition, body and health packages
+
+Direct inspection PDF/printed54–57,63–65,72–75. Printed pagination matches these inspected pages.
+
+| ID | Printed exercises | Objective | Estimated minutes |
+|---|---|---|---|
+| US-21-A | 54 ex1; 55 ex2,4 | Compounds and descriptive vocabulary | 30–40 |
+| US-21-B | 55–56 ex5–7 | Contextual correction and collocations | 35–45 |
+| US-21-C | 57 ex9–11 | Productive recall and written argument | 40–50 |
+| US-22-A | 64 ex1–2,4 | Scientific terminology and word formation | 30–40 |
+| US-22-B | 64 ex3; 65 ex5–6 | Describing biological processes | 30–40 |
+| US-22-C | 65 ex7–8 | Error correction and ethical argument | 30–40 |
+| US-23-A | 72–73 ex1–3 | Health vocabulary and prepositions | 25–35 |
+| US-23-B | 73–74 ex4–6 | Paraphrasing and lexical precision | 30–40 |
+| US-23-C | 74–75 ex7–8 | Graphic interpretation and definitions | 35–45 |
+
+All provisional. Publisher keys absent. Historical textbook graphic is a language-practice source, not current medical evidence. Open responses require independent review; no medical advice or official TestDaF scoring implied. Durations editorial. Original transfer: explain a technical process using precise verbs, then summarize a separately supplied chart using source attribution and quantitative language.
