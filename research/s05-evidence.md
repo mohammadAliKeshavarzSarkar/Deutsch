@@ -1,0 +1,2 @@
+# S05 evidence
+2026-12-13: Apple episode listings M01/M02, Deutschlandfunk publisher pages M03/M04, YouTube descriptions M05/M06 reviewed. URLs and metadata in catalog. No audio/video playback or full transcript review; no content-specific keys. Two video total runtimes unknown; chapter ranges grounded in descriptions. Six resources and three original open-ended practice prototypes. DW, Quarks and ARD alpha remain discovery candidates. No copyrighted media copied. Validate structural fields and bounds separately from pedagogical effectiveness.
