@@ -17,7 +17,11 @@
     "playback": "untested",
     "status": "metadata-verified",
     "levelBasis": "editorial estimate",
-    "access": "public listing; playback and regional access untested"
+    "access": "public listing; playback and regional access untested",
+    "rights": "link only; no redistribution assumed",
+    "content_verified": false,
+    "key_verified": false,
+    "assessment_ready": false
   },
   {
     "id": "M02",
@@ -37,7 +41,11 @@
     "playback": "untested",
     "status": "metadata-verified",
     "levelBasis": "editorial estimate",
-    "access": "public listing; playback and regional access untested"
+    "access": "public listing; playback and regional access untested",
+    "rights": "link only; no redistribution assumed",
+    "content_verified": false,
+    "key_verified": false,
+    "assessment_ready": false
   },
   {
     "id": "M03",
@@ -57,7 +65,11 @@
     "playback": "untested",
     "status": "metadata-verified",
     "levelBasis": "editorial estimate",
-    "access": "public listing; playback and regional access untested"
+    "access": "public listing; playback and regional access untested",
+    "rights": "link only; no redistribution assumed",
+    "content_verified": false,
+    "key_verified": false,
+    "assessment_ready": false
   },
   {
     "id": "M04",
@@ -77,7 +89,11 @@
     "playback": "untested",
     "status": "metadata-verified",
     "levelBasis": "editorial estimate",
-    "access": "public listing; playback and regional access untested"
+    "access": "public listing; playback and regional access untested",
+    "rights": "link only; no redistribution assumed",
+    "content_verified": false,
+    "key_verified": false,
+    "assessment_ready": false
   },
   {
     "id": "M05",
@@ -97,7 +113,11 @@
     "playback": "untested",
     "status": "metadata-verified",
     "levelBasis": "editorial estimate",
-    "access": "public listing; playback and regional access untested"
+    "access": "public listing; playback and regional access untested",
+    "rights": "link only; no redistribution assumed",
+    "content_verified": false,
+    "key_verified": false,
+    "assessment_ready": false
   },
   {
     "id": "M06",
@@ -118,6 +138,10 @@
     "playback": "untested",
     "status": "metadata-verified",
     "levelBasis": "editorial estimate",
-    "access": "public listing; playback and regional access untested"
+    "access": "public listing; playback and regional access untested",
+    "rights": "link only; no redistribution assumed",
+    "content_verified": false,
+    "key_verified": false,
+    "assessment_ready": false
   }
 ]
