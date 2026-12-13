@@ -1,0 +1,24 @@
+import unittest
+from textbook_retrieval import recommend
+
+class RetrievalTests(unittest.TestCase):
+    def setUp(self):
+        self.catalogue={"chapters":[
+            dict(id="GA-001",chapter=1,grammar_modules=["G07"],proposed_exercises="2"),
+            dict(id="GA-002",chapter=2,grammar_modules=["G07","G08"],proposed_exercises="3"),
+            dict(id="GA-003",chapter=3,grammar_modules=["G08"],proposed_exercises=None)]}
+    def test_reviewed_priority(self):
+        r=recommend(self.catalogue,{"G08":{"reviewed":True,"overdue":2}},60)
+        self.assertEqual([x["id"] for x in r],["GA-002"])
+        self.assertIs(r[0]["runtime_ready"],False)
+    def test_unreviewed(self):
+        self.assertEqual(recommend(self.catalogue,{"G07":{"reviewed":False,"overdue":5}},120),[])
+    def test_budget_and_tie(self):
+        e={"G07":{"reviewed":True,"recurring_errors":2}}
+        self.assertEqual(recommend(self.catalogue,e,59),[])
+        self.assertEqual([x["id"] for x in recommend(self.catalogue,e,120)],["GA-001","GA-002"])
+    def test_invalid(self):
+        with self.assertRaises(ValueError):
+            recommend(self.catalogue,{"G07":{"reviewed":True,"overdue":True}},60)
+        with self.assertRaises(ValueError):
+            recommend(self.catalogue,{"unknown":{}},60)
