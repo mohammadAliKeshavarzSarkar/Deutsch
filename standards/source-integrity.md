@@ -1,0 +1,2 @@
+# Source integrity
+Prefer official exam and publisher sources, then primary research and documented linguistic datasets. Record title, edition/version, URL, access date, scope, license and limitations. Verify exact pages and exercise numbers before assignment. If inaccessible mark unverified. No fabricated keys, citations, transcripts or episode metadata. No synthetic speech for listening. Do not publish copyrighted books, private answers, credentials or personal records. Import datasets only after license and attribution review.
