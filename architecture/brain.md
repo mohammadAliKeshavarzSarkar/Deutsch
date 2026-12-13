@@ -21,7 +21,7 @@ Use `brain.decide(request, snapshot=None)`. Supported intents: study, explain, c
 
 ## S13 retrieval implementation — experimental only
 
-- Allowlisted corpus: 18 grammar and 15 vocabulary topics from repository-authored prototype material. Textbook passages, answer keys, learner submissions and private data are excluded.
+- Allowlisted corpus: 18 grammar and 15 vocabulary base topics plus 12 source-linked assistant-authored grammar concept cards (45 chunks total). Concept cards remain marked needs_human_review. Textbook passages, answer keys, learner submissions and private data are excluded.
 - `knowledge/retrieval/topic-enrichment.json` contains assistant-authored German/English search phrases for all 33 topics. It is explicitly unreviewed search metadata, not evidence. The index embeds and tokenizes these phrases, but search hits omit the phrase field and return only the source text, stable ID, locator, revision and review metadata.
 - BM25, local multilingual-E5 embeddings and RRF are compared in CI. A separate gated semantic/lexical reranker is calibrated on 36 assistant-authored cases and evaluated on a frozen 45-query challenge covering all 33 topics plus 12 unsupported requests.
 - The current policy is experimental only. Passing these small assistant-authored sets does not establish semantic entailment, independent benchmark quality or teaching efficacy. `brain.grounded_decision` remains lexical; semantic/hybrid retrieval is not enabled as the Brain default.
