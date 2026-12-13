@@ -12,7 +12,8 @@ class ConceptCardTests(unittest.TestCase):
 
     def test_twelve_cards_are_review_gated(self):
         self.assertEqual(len(self.cards),12)
-        self.assertTrue(all(c["review_status"]=="needs_human_review" for c in self.cards.values()))
+        self.assertEqual(self.data["review_status"],"needs_human_review")
+        self.assertEqual(self.data["authorship"],"assistant_authored")
         self.assertTrue(all(c["source_refs"] for c in self.cards.values()))
 
     def test_source_links_are_unique_and_on_ids_domain(self):
