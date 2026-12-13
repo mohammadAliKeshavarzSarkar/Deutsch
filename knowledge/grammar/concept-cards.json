@@ -22,7 +22,8 @@
       ],
       "source_refs": [
         "https://grammis.ids-mannheim.de/systematische-grammatik/276",
-        "https://grammis.ids-mannheim.de/kontrastive-grammatik/3627"
+        "https://grammis.ids-mannheim.de/kontrastive-grammatik/3627",
+        "https://grammis.ids-mannheim.de/progr%40mm/4067"
       ]
     },
     {
@@ -42,7 +43,8 @@
         "Der Kasus wird nach dem Nomen statt nach der Präposition bestimmt."
       ],
       "source_refs": [
-        "https://grammis.ids-mannheim.de/systematische-grammatik/210"
+        "https://grammis.ids-mannheim.de/systematische-grammatik/210",
+        "https://grammis.ids-mannheim.de/sgt/2262?termini=term"
       ]
     },
     {
@@ -64,7 +66,8 @@
       "source_refs": [
         "https://grammis.ids-mannheim.de/terminologie/208",
         "https://grammis.ids-mannheim.de/systematische-grammatik/2877",
-        "https://grammis.ids-mannheim.de/systematische-grammatik/4540"
+        "https://grammis.ids-mannheim.de/systematische-grammatik/4540",
+        "https://grammis.ids-mannheim.de/progr%40mm/6876"
       ]
     },
     {
@@ -93,7 +96,7 @@
       "topic": "G08",
       "title": "Konnektoren: Bedeutung und Satzbau",
       "explanation": "Konnektoren verknüpfen Sätze oder Satzteile und markieren semantische Relationen wie Ursache, Folge, Gegensatz, Einräumung oder Bedingung. Die Klasse ist funktional definiert: Ihre Elemente gehören unterschiedlichen Wortarten und syntaktischen Gruppen an. Deshalb müssen Lernende nicht nur die Bedeutung, sondern auch den Satzbau des jeweiligen Konnektors lernen.",
-      "distinction": "Obwohl leitet einen Verbletztsatz ein: Obwohl die Stichprobe klein war, sind die Ergebnisse informativ. Trotzdem ist ein Adverb und steht in einem Verbzweitsatz: Die Stichprobe war klein; trotzdem sind die Ergebnisse informativ. Aber und denn verbinden Hauptsätze, während weil und obwohl Nebensätze einleiten. Gleiche oder ähnliche Bedeutung bedeutet nicht gleiche Syntax.",
+      "distinction": "Obwohl leitet in der Standardsprache typischerweise einen Verbletztsatz ein: Obwohl die Stichprobe klein war, sind die Ergebnisse informativ. In der Konstruktion Die Stichprobe war klein; trotzdem sind die Ergebnisse informativ fungiert trotzdem als nicht-nacherstfähiger Adverbkonnektor und der Folgesatz hat Verbzweitstellung. Trotzdem kann in bestimmten Verwendungen auch als Subjunktor auftreten; die syntaktische Funktion muss deshalb am konkreten Gebrauch bestimmt werden. Aber und denn verbinden Hauptsätze, während weil und obwohl Nebensätze einleiten.",
       "examples": [
         "Obwohl die Stichprobe klein war, sind die Ergebnisse informativ. — konzessiver Nebensatz mit Verb am Ende.",
         "Die Stichprobe war klein; dennoch sind die Ergebnisse informativ. — Adverbialkonnektor mit Verbzweitstellung.",
@@ -101,11 +104,14 @@
       ],
       "common_errors": [
         "Obwohl wird wie trotzdem verwendet und mit Verbzweitstellung kombiniert.",
-        "Trotzdem wird wie ein Subjunktor behandelt und das finite Verb ans Satzende gestellt.",
+        "Beim adverbialen Konnektor trotzdem wird das finite Verb fälschlich ans Satzende gestellt; mögliche Subjunktor-Verwendungen werden nicht vom Adverbgebrauch unterschieden.",
         "Konnektoren werden nur nach Bedeutung gelernt, ohne ihre syntaktische Klasse und Satzposition zu beachten."
       ],
       "source_refs": [
-        "https://grammis.ids-mannheim.de/systematische-grammatik/366"
+        "https://grammis.ids-mannheim.de/systematische-grammatik/366",
+        "https://grammis.ids-mannheim.de/systematische-grammatik/2109",
+        "https://grammis.ids-mannheim.de/systematische-grammatik/2602",
+        "https://grammis.ids-mannheim.de/praepositionen/299304"
       ]
     },
     {
@@ -169,7 +175,8 @@
       "source_refs": [
         "https://grammis.ids-mannheim.de/terms/view/400",
         "https://grammis.ids-mannheim.de/systematische-grammatik/1004",
-        "https://grammis.ids-mannheim.de/fragen/6829"
+        "https://grammis.ids-mannheim.de/fragen/6829",
+        "https://grammis.ids-mannheim.de/sgt/2233"
       ]
     },
     {
