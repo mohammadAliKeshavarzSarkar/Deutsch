@@ -79,15 +79,20 @@ def metrics(prepared,policy):
         ranked=rank(lex,dense,policy,k=20)
         scored=score_topics(ranked,gold,k=5)
         ids=[h["id"] for h in scored["hits"]]
+        candidate_topics={h["topic"] for h in ranked}
+        duplicate_rate=1-len(candidate_topics)/len(ranked) if ranked else 0.0
         rows.append(dict(id=ident,expected=list(gold),hits=ids,
-             retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"]))
+             retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"],
+             candidate_chunks=len(ranked),candidate_topics=len(candidate_topics),
+             duplicate_chunk_rate=duplicate_rate))
     pos=[r for r in rows if r["expected"]]
     neg=[r for r in rows if not r["expected"]]
     if not pos or not neg:
         raise ValueError("evaluation set requires positive and negative cases")
     return dict(recall=sum(r["recall"] for r in pos)/len(pos),
                 mrr=sum(r["rr"] for r in pos)/len(pos),
-                negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),cases=rows)
+                negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),
+                mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),cases=rows)
 
 def select(prepared):
     candidates=[]

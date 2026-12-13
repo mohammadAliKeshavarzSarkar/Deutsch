@@ -311,13 +311,16 @@ def evaluate(search=None,k=5):
         start=perf_counter()
         # The corpus has multiple evidence chunks for some topics. Fetch a
         # wider candidate window, then score only the first unique topics.
-        candidates=search(case["query"],k=min(20,k*2))
+        candidates=search(case["query"],k=20)
         scored=score_topics(candidates,gold,k=k)
         elapsed=(perf_counter()-start)*1000
         ids=[h["id"] for h in scored["hits"]]
+        candidate_topics={h["topic"] for h in candidates}
+        duplicate_rate=1-len(candidate_topics)/len(candidates) if candidates else 0.0
         rows.append(dict(id=case["id"],query=case["query"],gold=list(gold),hits=ids,
             retrieved_topics=scored["topics"],recall=scored["recall"],
-            rr=scored["rr"],latency_ms=elapsed))
+            rr=scored["rr"],latency_ms=elapsed,candidate_chunks=len(candidates),
+            candidate_topics=len(candidate_topics),duplicate_chunk_rate=duplicate_rate))
     positive=[r for r in rows if r["gold"]]
     negative=[r for r in rows if not r["gold"]]
     return dict(benchmark="challenge-v2",k=k,positive=len(positive),negative=len(negative),
@@ -325,7 +328,8 @@ def evaluate(search=None,k=5):
         recall=sum(r["recall"] for r in positive)/len(positive),
         mrr=sum(r["rr"] for r in positive)/len(positive),
         negative_abstention=sum(not r["retrieved_topics"] for r in negative)/len(negative),
-        mean_query_ms=sum(r["latency_ms"] for r in rows)/len(rows),cases=rows)
+        mean_query_ms=sum(r["latency_ms"] for r in rows)/len(rows),
+        mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),cases=rows)
 
 if __name__=="__main__":
     print(json.dumps(evaluate(),ensure_ascii=False,indent=2))

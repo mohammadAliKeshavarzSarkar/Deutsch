@@ -10,6 +10,14 @@ on:
       - 'knowledge/grammar/concept-cards.json'
       - 'knowledge/vocabulary/modules.json'
       - 'knowledge/retrieval/**'
+  pull_request:
+    paths:
+      - '.github/workflows/rag-semantic.yml'
+      - 'scripts/rag_*.py'
+      - 'knowledge/grammar/taxonomy.json'
+      - 'knowledge/grammar/concept-cards.json'
+      - 'knowledge/vocabulary/modules.json'
+      - 'knowledge/retrieval/**'
 permissions:
   contents: read
 jobs:
@@ -34,6 +42,11 @@ jobs:
       - name: Provision pinned public weights only
         run: |
           python -c "from huggingface_hub import snapshot_download; snapshot_download('intfloat/multilingual-e5-small',revision='fd1525a9fd15316a2d503bf26ab031a61d056e98',allow_patterns=['config.json','model.safetensors','tokenizer.json','tokenizer_config.json','special_tokens_map.json','sentencepiece.bpe.model','README.md'],local_dir='e5-model')"
+      - name: Audit semantic chunk boundaries and E5 token lengths
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/rag_chunk_audit.py --model-dir e5-model
       - name: Compare local inference on original public corpus
         env:
           HF_HUB_OFFLINE: '1'

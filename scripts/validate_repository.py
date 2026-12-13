@@ -67,10 +67,14 @@ def validate():
     require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==vocabulary_catalogue["source_blob"],"stale vocabulary catalogue")
     from rag_corpus import load_corpus
     corpus=load_corpus()
-    concept_cards=[x for x in corpus if x.id.startswith("grammar:concept:")]
-    require(len(concept_cards)==12 and all(x.source_refs and x.review_status=="needs_human_review" for x in concept_cards),"grammar concept-card review/provenance")
-    require(len({x.topic for x in concept_cards})==12,"duplicate concept-card topic")
-    require(all(len(set(x.source_refs))==len(x.source_refs) for x in concept_cards),"duplicate concept-card source reference")
+    concept_chunks=[x for x in corpus if x.parent_id.startswith("grammar:concept:")]
+    concept_parents={x.parent_id for x in concept_chunks}
+    require(len(concept_parents)==12 and len(concept_chunks)==48 and all(x.source_refs and x.review_status=="needs_human_review" for x in concept_chunks),"grammar concept-card review/provenance")
+    require(all(x.chunk_count==4 for x in concept_chunks),"concept-card section chunk coverage")
+    require(all(len(set(x.source_refs))==len(x.source_refs) for x in concept_chunks),"duplicate concept-card source reference")
+    from rag_chunk_audit import audit_corpus
+    chunk_audit=audit_corpus()
+    require(chunk_audit["chunk_count"]==81 and chunk_audit["topic_count"]==33 and chunk_audit["concept_card_count"]==12,"retrieval chunk audit")
     retrieval_hints=load("knowledge/retrieval/topic-enrichment.json")
     require(len(retrieval_hints["topics"])==len(g)+len(v),"retrieval hint topic coverage")
     for path, records in [
@@ -80,15 +84,10 @@ def validate():
             schema_version=1,snapshot_id="11111111-1111-4111-8111-111111111111",
             revision=1,created_at="2026-12-13T12:00:00Z",updated_at="2026-12-13T12:00:00Z",
             complete=True,errors=[],records=[],attempts=[],skill_evidence={},
-            grammar_evidence={},vocabulary_evidence={})]),
-        ("knowledge/tutor/context-pack.schema.json",[dict(
-            schema_version=1,kind="explanation_context",status="no_match",
-            objective="G02",topics=[],error_codes=[],references=[],
-            teaching_constraints=["reference only","human review required",
-                                  "no mastery inference","cite provenance"])])]:
+            grammar_evidence={},vocabulary_evidence={})])]:
         schema=load(path)
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         for record in records: validator.validate(record)
-    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=4,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),concept_cards=len(concept_cards))
+    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=3,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),retrieval_topics=chunk_audit["topic_count"],concept_cards=len(concept_parents),hint_carriers=chunk_audit["hint_carriers"],chunking_version=chunk_audit["chunking_version"])
 if __name__=="__main__": print(validate())

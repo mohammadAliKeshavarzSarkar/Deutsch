@@ -1,0 +1,125 @@
+import unittest
+
+from rag_chunking import (
+    CHUNKING_VERSION, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS, split_section,
+)
+from rag_chunk_audit import audit_corpus
+from rag_corpus import load_corpus
+from rag_hybrid import token_lengths
+
+
+class FakeTokenizer:
+    def __call__(self, texts, **kwargs):
+        return {"input_ids": [text.split() for text in texts]}
+
+
+class ChunkingTests(unittest.TestCase):
+    def test_short_section_remains_atomic(self):
+        text = "Die Forschenden prüfen die Ergebnisse sorgfältig."
+        parts = split_section(text)
+        self.assertEqual(len(parts), 1)
+        self.assertEqual(parts[0].text, text)
+        self.assertEqual(parts[0].part_index, 1)
+        self.assertEqual(parts[0].part_count, 1)
+        self.assertEqual(parts[0].overlap_words, 0)
+
+    def test_long_section_splits_with_bounded_overlap_and_full_coverage(self):
+        sentences = [
+            f"Teil {i} enthält mehrere Wörter und beschreibt eine Beobachtung."
+            for i in range(1, 15)
+        ]
+        text = " ".join(sentences)
+        words = text.split()
+        parts = split_section(text, max_words=20, overlap_words=4)
+        self.assertGreater(len(parts), 1)
+        self.assertEqual(parts[0].start_word, 0)
+        self.assertEqual(parts[-1].end_word, len(words))
+        for index, part in enumerate(parts):
+            self.assertLessEqual(part.word_count, 20)
+            self.assertEqual(part.text.split(), words[part.start_word:part.end_word])
+            self.assertEqual(part.part_index, index + 1)
+            self.assertEqual(part.part_count, len(parts))
+            if index:
+                self.assertEqual(
+                    part.overlap_words,
+                    parts[index - 1].end_word - part.start_word,
+                )
+                self.assertGreater(part.overlap_words, 0)
+                self.assertLessEqual(part.overlap_words, 4)
+
+    def test_sentence_boundary_is_preferred(self):
+        text = " ".join(
+            f"Satz {i} enthält mehrere Wörter und beschreibt eine Beobachtung."
+            for i in range(1, 8)
+        )
+        parts = split_section(text, max_words=20, overlap_words=4)
+        self.assertTrue(parts[0].text.endswith("Beobachtung."))
+
+    def test_invalid_chunking_parameters(self):
+        for kwargs in (
+            {"max_words": 15, "overlap_words": 2},
+            {"max_words": 20, "overlap_words": 11},
+            {"max_words": True, "overlap_words": 2},
+            {"max_words": 20, "overlap_words": True},
+        ):
+            with self.assertRaises(ValueError):
+                split_section("Ein ausreichend langer Abschnitt.", **kwargs)
+        with self.assertRaises(ValueError):
+            split_section("   ")
+
+    def test_tokenizer_limit_fails_closed(self):
+        tokenizer = FakeTokenizer()
+        self.assertEqual(token_lengths(tokenizer, ["eins zwei drei"], max_tokens=3), [3])
+        with self.assertRaises(ValueError):
+            token_lengths(tokenizer, ["eins zwei drei vier"], max_tokens=3)
+        with self.assertRaises(ValueError):
+            token_lengths(tokenizer, "eins zwei", max_tokens=3)
+
+    def test_corpus_section_metadata_and_legacy_explanation_ids(self):
+        chunks = load_corpus()
+        self.assertEqual(len(chunks), 81)
+        self.assertEqual(len({chunk.id for chunk in chunks}), 81)
+        concept_chunks = [
+            chunk for chunk in chunks
+            if chunk.parent_id.startswith("grammar:concept:")
+        ]
+        self.assertEqual(len(concept_chunks), 48)
+        parents = {chunk.parent_id for chunk in concept_chunks}
+        self.assertEqual(len(parents), 12)
+        expected_fields = {"explanation", "distinction", "examples", "common_errors"}
+        for parent in parents:
+            rows = [chunk for chunk in concept_chunks if chunk.parent_id == parent]
+            self.assertEqual({chunk.source_field for chunk in rows}, expected_fields)
+            self.assertEqual({chunk.chunk_count for chunk in rows}, {4})
+            self.assertEqual(sorted(chunk.chunk_index for chunk in rows), [1, 2, 3, 4])
+            explanation = next(chunk for chunk in rows if chunk.source_field == "explanation")
+            self.assertEqual(explanation.id, parent)
+            self.assertEqual(explanation.chunking_version, CHUNKING_VERSION)
+            self.assertTrue(all(chunk.source_refs for chunk in rows))
+            self.assertTrue(all(chunk.review_status == "needs_human_review" for chunk in rows))
+
+    def test_hint_metadata_is_attached_once_per_topic(self):
+        chunks = load_corpus()
+        counts = {}
+        for chunk in chunks:
+            if chunk.retrieval_hint_status == "assistant_authored_unverified":
+                counts[chunk.topic] = counts.get(chunk.topic, 0) + 1
+        self.assertEqual(len(counts), 33)
+        self.assertTrue(all(value == 1 for value in counts.values()))
+
+    def test_chunk_audit(self):
+        report = audit_corpus()
+        self.assertEqual(report["chunk_count"], 81)
+        self.assertEqual(report["topic_count"], 33)
+        self.assertEqual(report["parent_count"], 45)
+        self.assertEqual(report["concept_card_count"], 12)
+        self.assertEqual(report["concept_card_chunks"], 48)
+        self.assertEqual(report["hint_carriers"], 33)
+        self.assertEqual(report["overlap"]["chunks_with_overlap"], 0)
+        self.assertEqual(report["e5_tokenization"], "not_measured")
+        self.assertLessEqual(report["word_counts"]["max"], DEFAULT_MAX_WORDS)
+        self.assertLessEqual(report["overlap"]["max_overlap_words"], DEFAULT_OVERLAP_WORDS)
+
+
+if __name__ == "__main__":
+    unittest.main()
