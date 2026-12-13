@@ -43,3 +43,13 @@ G08 previously stated too categorically that `trotzdem` is an adverb. The card n
 3. Expand concept cards to the remaining grammar topics and create source-linked vocabulary entries.
 4. Add contrastive examples, counterexamples and transfer tasks, keeping answers separate from prompts.
 5. Keep retrieval and tutor default behavior unchanged until the expanded corpus and independent evaluation justify a promotion.
+
+
+## Regression evidence
+
+[Deutsch regression run 49152178558](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49152178558) tested revision `50647a27514fd40768aae0b15c32bf96aed7b440`:
+- Ubuntu: 154/154 tests passed; repository validator passed.
+- Windows: 154/154 tests passed; repository validator passed.
+- The concept-card tests enforce the document-level `needs_human_review` gate, unique IDS-domain references and the G03/G04/G08/G11 source distinctions.
+
+These tests verify repository structure and recorded metadata. They do not replace the human linguistic review listed above.
