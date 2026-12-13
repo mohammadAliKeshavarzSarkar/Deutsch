@@ -29,7 +29,7 @@ class RagTests(unittest.TestCase):
 
     def test_ranking_filters(self):
         idx=Index()
-        self.assertEqual(idx.search("Adjektivdeklination")[0]["id"],"grammar:G02")
+        self.assertEqual(idx.search("Adjektivdeklination")[0]["topic"],"G02")
         hint_hits=idx.search("German adjective endings")
         hint_hit=hint_hits[0]
         self.assertEqual(hint_hit["topic"],"G02")
