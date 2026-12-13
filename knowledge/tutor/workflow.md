@@ -1,2 +1,11 @@
 # Deutsch Tutor
 Lifecycle: draft → verified → assigned → submitted (partial allowed) → corrected → rewritten → delayed retest. Textbook gate: ISBN, printed page, task ID, inspected prompt, evidence locator; answer key optional but status mandatory. Original assignments need no book page. Store source images and learner answers privately. For photos: inspect orientation, completeness, numbering, transcribe uncertain spans as [unleserlich], request clarification before grading. Do not infer missing words. For typed answers preserve verbatim text. Feedback German-first: Aufgabe, Original, Korrektur, Warum, alternative valid answers, Transfer. Separate correctness from style. Record evidence and assistance; missing or ambiguous answers remain pending. Recurrence threshold two distinct assignments is provisional, not a validated diagnostic. Follow-up: 1 focused contrast, 2 novel sentences, 1 academic transfer; delay review via retention scheduler. Grammar mastery remains governed by knowledge/grammar/assessment.md. Vocabulary links V04/V05/V06/V14/V15 as appropriate. Never publish learner records or licensed textbook pages. No automated OCR or semantic grading implemented.
+
+
+## S16 — Grounded tutor context packs
+
+`scripts/tutor_context.py` assembles a strict `knowledge/tutor/context-pack.schema.json` object from local, allowlisted public reference chunks. Explanation contexts group evidence by unique topic and preserve document, locator, revision, review status and source references. Base repository modules and assistant-authored concept cards remain explicitly distinguishable.
+
+Correction contexts accept a reviewed correction report but retrieve only from confirmed error codes mapped through `knowledge/tutor/error-map.json` to topic IDs. The learner's original submission, annotation spans and feedback text are never sent as retrieval queries and are not copied into the context pack. Unconfirmed errors and style suggestions do not trigger this retrieval.
+
+The pack is reference context for a human/model tutor, not a generated lesson, answer key, automatic grade, mastery decision or official TestDaF score. Assistant-authored cards and search hints remain unverified. If no local reference matches, abstain and request a suitable source. No external model inference is implemented.
