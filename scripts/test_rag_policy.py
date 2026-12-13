@@ -34,8 +34,9 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError): rank([],[dict(self.a,score=.9,text="altered")],Policy(.8,.04,.5))
 
     def test_calibration_sets(self):
-        ids=[r[0] for group in (CALIBRATION,TRANSFER,CASES,CHALLENGE_V2) for r in group]
-        queries=[r[1] for group in (CALIBRATION,TRANSFER,CASES) for r in group]
+        legacy=[r for group in (CALIBRATION,TRANSFER,CASES) for r in group]
+        ids=[r[0] for r in legacy]+[r["id"] for r in CHALLENGE_V2]
+        queries=[r[1] for r in legacy]+[r["query"] for r in CHALLENGE_V2]
         self.assertEqual(len(set(ids)),len(ids))
         self.assertEqual(len(set(queries)),len(queries))
 
