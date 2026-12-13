@@ -70,6 +70,7 @@ def validate():
     concept_cards=[x for x in corpus if x.id.startswith("grammar:concept:")]
     require(len(concept_cards)==12 and all(x.source_refs and x.review_status=="needs_human_review" for x in concept_cards),"grammar concept-card review/provenance")
     require(len({x.topic for x in concept_cards})==12,"duplicate concept-card topic")
+    require(all(len(set(x.source_refs))==len(x.source_refs) for x in concept_cards),"duplicate concept-card source reference")
     retrieval_hints=load("knowledge/retrieval/topic-enrichment.json")
     require(len(retrieval_hints["topics"])==len(g)+len(v),"retrieval hint topic coverage")
     for path, records in [
