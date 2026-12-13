@@ -38,6 +38,10 @@ def recommend(catalogue, evidence, minutes, limit=3):
         low, high = duration.get("min"), duration.get("max")
         if type(low) is not int or type(high) is not int or not 0 < low <= high:
             raise ValueError("invalid duration")
+        duration = chapter.get("duration_estimate_minutes", {"min":60,"max":60})
+        low, high = duration["min"], duration["max"]
+        if type(low) is not int or type(high) is not int or not 0 < low <= high:
+            raise ValueError("duration estimate")
         ranked.append(dict(id=chapter["id"], chapter=chapter["chapter"],
                            matched_modules=matched, priority=max(weights[m] for m in matched),
                            reserved_minutes=high, status="inspection_only",
