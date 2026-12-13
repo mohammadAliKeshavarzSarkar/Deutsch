@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "authorship": "assistant_authored",
+  "review_status": "needs_human_review",
+  "usage": "Search hints only. These phrases improve candidate discovery; they are not definitions, cited source passages, answer keys, or proof that a retrieved topic answers a question.",
+  "topics": [
+    {
+      "id": "G01",
+      "de": [
+        "Kasusbestimmung",
+        "Nominativ Akkusativ Dativ Genitiv",
+        "Subjekt und Objekt",
+        "Kasus nach Verb und Präposition",
+        "wer wen wem wessen"
+      ],
+      "en": [
+        "German grammatical cases",
+        "case assignment from sentence function and verb government"
+      ]
+    },
+    {
+      "id": "G02",
+      "de": [
+        "Adjektivendungen",
+        "starke schwache gemischte Deklination",
+        "attributive Adjektive nach bestimmtem unbestimmtem oder ohne Artikel",
+        "Adjektivflexion nach Kasus Genus Numerus",
+        "mit einem neuen Computer"
+      ],
+      "en": [
+        "German adjective endings",
+        "strong weak mixed adjective declension"
+      ]
+    },
+    {
+      "id": "G03",
+      "de": [
+        "Präposition mit Dativ Akkusativ Genitiv",
+        "Wechselpräpositionen",
+        "lokale und temporale Präpositionen",
+        "Kasus nach Präposition",
+        "an auf in über unter vor hinter neben zwischen"
+      ],
+      "en": [
+        "German prepositions and case government",
+        "two-way prepositions"
+      ]
+    },
+    {
+      "id": "G04",
+      "de": [
+        "Verbvalenz",
+        "Rektion von Verben",
+        "Präpositionalobjekt",
+        "abhängen von plus Dativ",
+        "sich beziehen auf plus Akkusativ",
+        "teilnehmen an plus Dativ",
+        "warten auf plus Akkusativ"
+      ],
+      "en": [
+        "German verbs with prepositions",
+        "prepositional complements",
+        "verb government"
+      ]
+    },
+    {
+      "id": "G05",
+      "de": [
+        "Modalverben als Vermutung",
+        "subjektive Modalverwendung",
+        "epistemische Modalität",
+        "dürfte könnte müsste",
+        "Wahrscheinlichkeit ausdrücken",
+        "Pflicht Fähigkeit Erlaubnis"
+      ],
+      "en": [
+        "epistemic modal verbs",
+        "expressing probability obligation and possibility"
+      ]
+    },
+    {
+      "id": "G06",
+      "de": [
+        "Zeitformen",
+        "Präsens Präteritum Perfekt Plusquamperfekt Futur",
+        "Vorzeitigkeit",
+        "zeitliche Abfolge",
+        "Vergangenheitsformen",
+        "Tempuswahl"
+      ],
+      "en": [
+        "German tense forms",
+        "past perfect and temporal sequence"
+      ]
+    },
+    {
+      "id": "G07",
+      "de": [
+        "Verbzweitstellung",
+        "Verbletztstellung im Nebensatz",
+        "Verb-Erststellung",
+        "Satzklammer",
+        "Hauptsatz und Nebensatz",
+        "trennbare Verben und Wortstellung",
+        "Position des finiten Verbs"
+      ],
+      "en": [
+        "German word order",
+        "verb second and verb final",
+        "main and subordinate clause word order"
+      ]
+    },
+    {
+      "id": "G08",
+      "de": [
+        "Satzverknüpfungen",
+        "kausale konzessive adversative und temporale Konnektoren",
+        "obwohl trotzdem dennoch deshalb während",
+        "Nebensatzkonnektoren und Konjunktionaladverbien",
+        "Bedeutungsrelationen zwischen Sätzen"
+      ],
+      "en": [
+        "German connectors and conjunctions",
+        "concession contrast cause and consequence"
+      ]
+    },
+    {
+      "id": "G09",
+      "de": [
+        "Relativpronomen",
+        "Relativsatz bilden",
+        "Bezugswort Genus Numerus Kasus",
+        "der die das welcher",
+        "Präposition plus Relativpronomen",
+        "Attributsatz"
+      ],
+      "en": [
+        "German relative clauses",
+        "relative pronoun case"
+      ]
+    },
+    {
+      "id": "G10",
+      "de": [
+        "Vorgangspassiv",
+        "Zustandspassiv",
+        "werden plus Partizip II",
+        "sein plus Partizip II",
+        "Passiversatzformen man sich lassen sein zu",
+        "Agens weglassen"
+      ],
+      "en": [
+        "German passive voice",
+        "process passive and stative passive",
+        "passive alternatives"
+      ]
+    },
+    {
+      "id": "G11",
+      "de": [
+        "indirekte Rede",
+        "Konjunktiv I Formen",
+        "Konjunktiv II Irrealität",
+        "wiedergegebene Aussagen",
+        "Ersatzkonjunktiv",
+        "Bericht über fremde Äußerungen"
+      ],
+      "en": [
+        "German subjunctive I and II",
+        "reported speech",
+        "indirect speech"
+      ]
+    },
+    {
+      "id": "G12",
+      "de": [
+        "Nominalstil",
+        "Nominalisierung von Nebensätzen",
+        "Verbalisierung",
+        "Nominalgruppen",
+        "Verben zu Nomen umformen",
+        "wegen aufgrund infolge plus Genitiv",
+        "Satz in Nominalphrase umformen"
+      ],
+      "en": [
+        "German nominalization",
+        "turning clauses into noun phrases",
+        "nominal style"
+      ]
+    },
+    {
+      "id": "G13",
+      "de": [
+        "Partizip I und Partizip II als Attribut",
+        "Partizipialkonstruktionen",
+        "Relativsatz verkürzen",
+        "erweiterte Attribute",
+        "attributives Partizip mit Adjektivendung",
+        "die gestern erhobenen Daten"
+      ],
+      "en": [
+        "German participial attributes",
+        "reduced relative clauses",
+        "participial phrases"
+      ]
+    },
+    {
+      "id": "G14",
+      "de": [
+        "Infinitiv mit zu",
+        "um zu ohne zu statt zu",
+        "Infinitivgruppe",
+        "Subjektgleichheit",
+        "Subjektbezug der Infinitivkonstruktion",
+        "Finalsatz zu Infinitiv"
+      ],
+      "en": [
+        "German infinitive clauses",
+        "zu infinitive",
+        "um zu constructions"
+      ]
+    },
+    {
+      "id": "G15",
+      "de": [
+        "Funktionsverbgefüge",
+        "feste Nomen-Verb-Verbindungen",
+        "Kollokationen mit Nomen und Verb",
+        "eine Entscheidung treffen",
+        "eine Schlussfolgerung ziehen",
+        "Maßnahmen ergreifen",
+        "zur Verfügung stellen"
+      ],
+      "en": [
+        "German noun verb collocations",
+        "light verb constructions"
+      ]
+    },
+    {
+      "id": "G16",
+      "de": [
+        "wissenschaftlicher Ausdruck",
+        "akademischer Sprachstil",
+        "vorsichtige Formulierungen",
+        "Hedging",
+        "Ergebnisse deuten darauf hin",
+        "Einschränkung von Aussagen",
+        "Präzision Distanz Objektivität",
+        "unter den getesteten Bedingungen"
+      ],
+      "en": [
+        "academic German",
+        "scientific register",
+        "hedging and cautious claims"
+      ]
+    },
+    {
+      "id": "G17",
+      "de": [
+        "Textkohärenz",
+        "Textkohäsion",
+        "Referenzmittel",
+        "Anapher",
+        "Konnektoren und Übergänge",
+        "Informationsstruktur Thema Rhema",
+        "roter Faden im Text"
+      ],
+      "en": [
+        "text cohesion and coherence",
+        "referencing and discourse markers"
+      ]
+    },
+    {
+      "id": "G18",
+      "de": [
+        "Fehleranalyse",
+        "Korrektur eigener Texte",
+        "Selbstkorrektur",
+        "Überarbeitung",
+        "grammatischer Transfer",
+        "Fehlertypen",
+        "sprachliche Revision",
+        "Fehlerkorrektur"
+      ],
+      "en": [
+        "German proofreading and error correction",
+        "language transfer and revision"
+      ]
+    },
+    {
+      "id": "V01",
+      "de": [
+        "Voraussetzung",
+        "Bedingung",
+        "Voraussetzungen erfüllen",
+        "Bedingung für plus Akkusativ",
+        "Grundwortschatz B2",
+        "Studienvoraussetzungen"
+      ],
+      "en": [
+        "B2 core vocabulary",
+        "requirement and prerequisite"
+      ]
+    },
+    {
+      "id": "V02",
+      "de": [
+        "nachvollziehbar",
+        "plausibel",
+        "schlüssig",
+        "verständlich begründet",
+        "präzise C1 Adjektive",
+        "eine nachvollziehbare Begründung"
+      ],
+      "en": [
+        "C1 vocabulary",
+        "plausible and comprehensible"
+      ]
+    },
+    {
+      "id": "V03",
+      "de": [
+        "Erkenntnis",
+        "Befund",
+        "Ergebnis",
+        "Forschungsergebnis",
+        "Daten erheben Erkenntnisse gewinnen",
+        "Wissenschaftswortschatz"
+      ],
+      "en": [
+        "academic and research vocabulary",
+        "finding and insight"
+      ]
+    },
+    {
+      "id": "V04",
+      "de": [
+        "abhängen von plus Dativ",
+        "sich beziehen auf plus Akkusativ",
+        "teilnehmen an plus Dativ",
+        "sich beschäftigen mit plus Dativ",
+        "rechnen mit plus Dativ",
+        "warten auf plus Akkusativ",
+        "Verb Präposition Ergänzung"
+      ],
+      "en": [
+        "German verb preposition combinations",
+        "prepositional verbs"
+      ]
+    },
+    {
+      "id": "V05",
+      "de": [
+        "eine Entscheidung treffen",
+        "eine Schlussfolgerung ziehen",
+        "Verantwortung übernehmen",
+        "Maßnahmen ergreifen",
+        "eine Rolle spielen",
+        "einen Antrag stellen",
+        "Nomen-Verb-Verbindungen"
+      ],
+      "en": [
+        "German noun verb expressions",
+        "collocations"
+      ]
+    },
+    {
+      "id": "V06",
+      "de": [
+        "Daten erheben",
+        "Ergebnisse erzielen",
+        "eine Frage aufwerfen",
+        "einen Beitrag leisten",
+        "einen Zusammenhang herstellen",
+        "typische Wortverbindungen"
+      ],
+      "en": [
+        "German collocations",
+        "natural word combinations"
+      ]
+    },
+    {
+      "id": "V07",
+      "de": [
+        "Synonym",
+        "Antonym",
+        "Gegenwort",
+        "Gegenteil",
+        "Bedeutungsähnlichkeit",
+        "präzise ungenau",
+        "Wörter mit gegenteiliger Bedeutung"
+      ],
+      "en": [
+        "synonyms and antonyms",
+        "opposites and semantic similarity"
+      ]
+    },
+    {
+      "id": "V08",
+      "de": [
+        "Wortbildung",
+        "Wortfamilie",
+        "Ableitung",
+        "Komposition",
+        "Präfix Suffix",
+        "auswerten Auswertung",
+        "Nominalisierung durch ung heit keit"
+      ],
+      "en": [
+        "German word formation",
+        "derivation and compounds"
+      ]
+    },
+    {
+      "id": "V09",
+      "de": [
+        "Redemittel",
+        "Argumentation",
+        "Schlussfolgerung formulieren",
+        "Daraus lässt sich schließen",
+        "Position begründen",
+        "einen Standpunkt vertreten",
+        "wissenschaftliche Formulierungen"
+      ],
+      "en": [
+        "German discourse phrases",
+        "argumentation and conclusion phrases"
+      ]
+    },
+    {
+      "id": "V10",
+      "de": [
+        "Konnektoren",
+        "Satzverknüpfung",
+        "dennoch trotzdem jedoch hingegen",
+        "obwohl während deshalb",
+        "Gegensatz ausdrücken",
+        "Konzession und Kontrast"
+      ],
+      "en": [
+        "German connectors",
+        "contrast and concession words"
+      ]
+    },
+    {
+      "id": "V11",
+      "de": [
+        "Alltagssprache",
+        "einen Termin vereinbaren",
+        "Termin absagen oder verschieben",
+        "Verabredung",
+        "sich treffen",
+        "Alltagsdialog"
+      ],
+      "en": [
+        "everyday German",
+        "making and changing appointments"
+      ]
+    },
+    {
+      "id": "V12",
+      "de": [
+        "Laufzeit",
+        "Rechenzeit",
+        "Speicherbedarf",
+        "Algorithmus",
+        "Komplexität",
+        "Datenmenge",
+        "Informatik und künstliche Intelligenz"
+      ],
+      "en": [
+        "computer science vocabulary",
+        "runtime and computational complexity"
+      ]
+    },
+    {
+      "id": "V13",
+      "de": [
+        "TestDaF Wortschatz",
+        "Aufgabenstellung",
+        "Stellung nehmen",
+        "Grafik beschreiben",
+        "Argumente abwägen",
+        "Text zusammenfassen",
+        "Prüfungssprache"
+      ],
+      "en": [
+        "TestDaF vocabulary",
+        "academic examination task language"
+      ]
+    },
+    {
+      "id": "V14",
+      "de": [
+        "Wiederholung",
+        "Abruftraining",
+        "verzögertes Erinnern",
+        "Wortschatz reaktivieren",
+        "vergessene Wörter",
+        "verteiltes Wiederholen"
+      ],
+      "en": [
+        "vocabulary retrieval practice",
+        "spaced repetition and relearning"
+      ]
+    },
+    {
+      "id": "V15",
+      "de": [
+        "häufige Fehler",
+        "persönliches Fehlerregister",
+        "sich beziehen auf plus Akkusativ",
+        "abhängen von plus Dativ",
+        "Rektionsfehler",
+        "Fehlerwiederholung"
+      ],
+      "en": [
+        "common learner errors",
+        "error patterns and corrective practice"
+      ]
+    }
+  ]
+}
