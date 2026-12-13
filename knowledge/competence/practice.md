@@ -2,13 +2,14 @@
 Verkürzte, nicht kalibrierte Übungen. Lösungen separat in practice-keys.md; erst nach Abgabe öffnen. Hörvorlagen sind gesperrt, bis Medium und Schlüssel geprüft sind.
 
 ## L01 — Lücken im Text
-Die Ergebnisse zweier Studien widersprechen sich. Bevor das Team eine Empfehlung ausspricht, muss es die Ursachen dieser Unterschiede ___ (klären / behaupten / vermeiden). Dabei werden auch die Bedingungen der Datenerhebung ___ (berücksichtigt / vorausgesetzt / widerlegt).
+Die Ergebnisse zweier Studien widersprechen sich. Bevor das Team eine Empfehlung ausspricht, muss es die Ursachen dieser Unterschiede ___ (klären / behaupten / vermeiden / erfinden). Dabei werden auch die Bedingungen der Datenerhebung ___ (berücksichtigt / vorausgesetzt / widerlegt / abgeschafft).
 
 ## L02 — Abschnitte sortieren
 A: Auf dieser Grundlage entwickelte das Team einen Fragebogen.
 B: Zunächst untersuchten die Forschenden, welche Probleme Studierende beim digitalen Lernen hatten.
 C: Die Antworten wurden anschließend nach Themen ausgewertet.
 D: Der Fragebogen wurde an drei Hochschulen verteilt.
+E: Aus den ausgewerteten Antworten leitete das Team Empfehlungen ab.
 Ordnen Sie die Abschnitte logisch.
 
 ## L03 — Auswahlfragen
@@ -17,19 +18,19 @@ Welche Schlussfolgerung ist begründet?
 A: Das Verfahren spart bei jeder Anfrage Zeit.
 B: Der Nutzen hängt von der Art der Anfrage ab.
 C: Komplexe Fälle benötigen keine menschliche Kontrolle.
+D: Die Bearbeitungszeit wurde nicht untersucht.
 
 ## L04 — Sprachhandlungen erkennen
 „Ob diese Ergebnisse auch für größere Hochschulen gelten, lässt sich anhand der kleinen Stichprobe kaum entscheiden.“
 Welche Funktion erfüllt die Aussage? A: Einschränkung der Aussagekraft; B: Beschreibung des Ablaufs; C: Bestätigung einer Hypothese.
 
 ## L05 — Aussagen kategorisieren
-Ein digitales Archiv ermöglicht ortsunabhängigen Zugriff. Die Einführung erfordert jedoch Schulungen. Zu den langfristigen Betriebskosten liegen noch keine Daten vor.
-Kategorien: Nutzen / Aufwand / offen.
-Ordnen Sie zu: 1. Zugang von zu Hause; 2. Schulungsbedarf; 3. langfristige Kosten.
+Archiv A erlaubt externen Zugriff und verschlüsselt gespeicherte Dateien. Archiv B ist nur im Campusnetz erreichbar, verschlüsselt ebenfalls Dateien und bietet automatische Versionsverwaltung.
+Ordnen Sie jede Aussage A, B, beiden oder keinem zu: 1. Zugriff außerhalb des Campus; 2. Verschlüsselung; 3. automatische Versionsverwaltung; 4. kostenlose Nutzung für externe Firmen.
 
 ## L06 — Aussagen zwei Begriffen zuordnen
-Verfahren A verarbeitet Daten lokal und benötigt leistungsfähige Endgeräte. Verfahren B verarbeitet Daten auf einem Server und setzt eine stabile Verbindung voraus. Beide speichern Ergebnisse verschlüsselt.
-Ordnen Sie A, B oder beiden zu: 1. stabile Verbindung erforderlich; 2. leistungsfähiges Endgerät erforderlich; 3. verschlüsselte Speicherung.
+Verfahren A verarbeitet Daten lokal, benötigt leistungsfähige Endgeräte und funktioniert ohne Netzverbindung. Verfahren B verarbeitet Daten auf einem Server, benötigt eine stabile Verbindung und ermöglicht zentrale Aktualisierungen.
+Wählen Sie vier zutreffende Aussagen aus und ordnen Sie sie A oder B zu (je zwei): 1. hohe lokale Rechenleistung nötig; 2. offline nutzbar; 3. zentrale Aktualisierung möglich; 4. stabile Verbindung nötig; 5. garantiert fehlerfrei; 6. benötigt keine Hardware.
 
 ## L07 — Fehlerhafte Zusammenfassung
 Original: Eine freiwillige Befragung von 80 Studierenden ergab, dass die Mehrheit digitale Materialien bevorzugte. Die Forschenden warnen vor einer Verallgemeinerung.
