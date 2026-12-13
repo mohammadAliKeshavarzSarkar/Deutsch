@@ -22,6 +22,11 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual([h["id"] for h in rank([self.a],[dict(self.b,score=.9)],p)],[self.b["id"]])
         self.assertEqual([h["id"] for h in rank([self.a],[dict(self.b,score=.9),dict(self.a,score=.85)],p)],[self.b["id"]])
 
+    def test_absolute_acceptance_applies_to_each_candidate(self):
+        hits=rank([self.a],[dict(self.b,score=.90),dict(self.a,score=.79)],
+                  Policy(.80,.50,.5))
+        self.assertEqual([h["id"] for h in hits],[self.b["id"]])
+
     def test_rerank(self):
         result=rank([self.a],[dict(self.b,score=.9),dict(self.a,score=.89)],Policy(.8,.03,.5))
         self.assertEqual(result[0]["id"],self.a["id"])
