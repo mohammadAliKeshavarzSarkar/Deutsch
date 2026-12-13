@@ -40,7 +40,7 @@ class HybridIndex:
         self.encoder=encoder
         self.lexical=Index()
         self.chunks=self.lexical.chunks
-        self.vectors=_vectors(encoder.encode(["passage: "+c.title+" "+c.text for c in self.chunks]),len(self.chunks))
+        self.vectors=_vectors(encoder.encode(["passage: "+c.retrieval_text for c in self.chunks]),len(self.chunks))
 
     def search(self,query,*,k=5,domain=None,topic=None,method="hybrid",min_cosine=0.8):
         if method not in ("bm25","semantic","hybrid"): raise ValueError("method")
@@ -57,6 +57,7 @@ class HybridIndex:
             cosine=sum(a*b for a,b in zip(q,v))
             if cosine>=min_cosine:
                 h=asdict(c)
+                h.pop("retrieval_text")
                 h.update(score=cosine,method="semantic",evidence_role="reference_data_only")
                 dense.append(h)
         dense.sort(key=lambda h:(-h["score"],h["id"]))
