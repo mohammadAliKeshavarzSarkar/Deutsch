@@ -1,0 +1,2 @@
+# Candidate sources — not audited
+Official TestDaF and Council of Europe CEFR; publisher textbooks and answer keys; Wiktionary, Kaikki, OpenThesaurus, Tatoeba, Leipzig Corpora, DWDS, LanguageTool, UD German-GSD, wordfreq, OdeNet; Apple Podcasts, YouTube, Deutschlandfunk, DW, Easy German, Quarks, Terra X, ARD alpha and university lectures. Record verified URL, version, rights, access date, evidence and limitations before adoption. No bulk imports yet.
