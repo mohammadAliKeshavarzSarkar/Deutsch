@@ -1,2 +1,2 @@
-# Planned modules
-Diagnostics; grammar; vocabulary; retention; reading; listening; writing; speaking; TestDaF; library; textbook-tutor; homework; correction; error-analysis; lexicon; media-research; podcast-tutor; video-tutor; resource-validation; publishing. Each needs SKILL.md, evidence, examples and acceptance tests in its assigned sprint. Only deutsch-learning foundation exists now.
+# Skill foundations
+Implemented: deutsch-learning, deutsch-testdaf, deutsch-textbook-tutor, deutsch-library, deutsch-lexicon, deutsch-podcast-tutor, deutsch-video-tutor, deutsch-resource-validation, deutsch-grammar, deutsch-vocabulary, deutsch-retention, deutsch-homework, deutsch-correction, deutsch-error-analysis, deutsch-reading, deutsch-listening, deutsch-writing, deutsch-speaking, deutsch-diagnostics, deutsch-curriculum, deutsch-publishing. Read each module SKILL.md. Standalone media-research remains planned. Repository instructions are not automatically installed skills.
