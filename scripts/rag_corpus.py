@@ -43,6 +43,8 @@ def _read(root,path):
     return raw,json.loads(raw)
 
 def _validate_hints(data,expected):
+    if not isinstance(data,dict):
+        raise ValueError("retrieval hint document")
     if data.get("schema_version")!=1 or data.get("authorship")!="assistant_authored":
         raise ValueError("retrieval hint metadata")
     if data.get("review_status")!="needs_human_review":
@@ -52,6 +54,8 @@ def _validate_hints(data,expected):
         raise ValueError("retrieval topics")
     by_id={}
     for row in rows:
+        if not isinstance(row,dict):
+            raise ValueError("retrieval topic object")
         ident=row.get("id")
         if not isinstance(ident,str) or ident in by_id:
             raise ValueError("duplicate or invalid retrieval topic")
@@ -90,6 +94,8 @@ def load_corpus():
             topics.append(topic)
         loaded.append((domain,path,fields,raw,rows))
         all_topics.extend(topics)
+    if len(all_topics)!=len(set(all_topics)):
+        raise ValueError("duplicate source topic")
     hint_map=_validate_hints(hints_data,all_topics)
     for domain,path,fields,raw,rows in loaded:
         revision=_revision(((path,raw),(hints_path,hints_raw)))
