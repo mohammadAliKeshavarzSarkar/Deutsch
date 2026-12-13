@@ -1,0 +1,57 @@
+[
+  {
+    "lemma": "Voraussetzung",
+    "pos": "noun",
+    "sense": "Bedingung, die erfüllt sein muss, damit etwas möglich ist.",
+    "grammar": {
+      "article": "die",
+      "plural": "Voraussetzungen"
+    },
+    "collocations": [
+      "eine Voraussetzung erfüllen",
+      "Voraussetzung für + Akkusativ"
+    ],
+    "example": "Eine ausreichende Datenqualität ist eine Voraussetzung für zuverlässige Analysen.",
+    "recall": "Welche Voraussetzung muss für eine zuverlässige Analyse erfüllt sein?",
+    "origin": "original",
+    "verification": "unverified"
+  },
+  {
+    "lemma": "abhängen",
+    "pos": "verb",
+    "sense": "Durch einen anderen Faktor bestimmt werden.",
+    "grammar": {
+      "forms": [
+        "hängt ab",
+        "hing ab",
+        "hat abgehangen"
+      ],
+      "government": "von + Dativ"
+    },
+    "collocations": [
+      "von der Datenqualität abhängen"
+    ],
+    "example": "Die Genauigkeit hängt von der Datenqualität ab.",
+    "recall": "Ergänzen Sie: Die Genauigkeit hängt ___ der Datenqualität ab.",
+    "origin": "original",
+    "verification": "unverified"
+  },
+  {
+    "lemma": "nachvollziehbar",
+    "pos": "adjective",
+    "sense": "So erklärt, dass man die Gründe verstehen kann.",
+    "grammar": {
+      "comparison": [
+        "nachvollziehbarer",
+        "am nachvollziehbarsten"
+      ]
+    },
+    "collocations": [
+      "eine nachvollziehbare Begründung"
+    ],
+    "example": "Die Entscheidung des Modells muss nachvollziehbar sein.",
+    "recall": "Formulieren Sie einen Satz mit einer nachvollziehbaren Begründung.",
+    "origin": "original",
+    "verification": "unverified"
+  }
+]
