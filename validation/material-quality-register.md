@@ -147,3 +147,7 @@ User feedback on R5: spacing, alignment, justified text, and placement remained 
 | Q11 User acceptance | Pending | Await user review; do not approve master template |
 
 No MAK files or architecture were modified. R6 is a layout revision, not a final approved textbook standard.
+
+
+## R7 — Remove decorative page-edge strip (2026-12-13)
+User explicitly rejected the full-height red left-edge line on every page. Required local Deutsch rule: clean uninterrupted margins; no decorative page-edge borders or replacement ornaments. Accent color remains available for functional emphasis. Removed the exact PDF drawing stream on all 15 pages of R6, producing local Deutsch_R7_Workbook.pdf. Rendered before and after using PyMuPDF: identical extracted text on every page, pixel equality outside the leftmost six pixels at 72 dpi, changed edge pixels on every page, and no remaining full-height five-point strip. PPTX unchanged. MAK guidance retrieved again (AGENTS, README, academic/source standards, design-learning and source catalog, grid, typography, hierarchy, FRAME skill and guidebook); tool output was truncated, so full fresh review and revision pinning are not established. No new typography or pedagogy changes; inherited font and spacing limitations remain. Q02/Q03/Q11 pending user acceptance. MAK unchanged.
