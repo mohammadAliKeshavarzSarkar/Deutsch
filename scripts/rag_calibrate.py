@@ -38,9 +38,15 @@ TRANSFER=(
 )
 
 def prepare(index,cases):
-    return [(ident,query,gold,index.search(query,k=20,method="bm25"),
-             index.search(query,k=20,method="semantic",min_cosine=-1))
-            for ident,query,gold in cases]
+    prepared=[]
+    for case in cases:
+        if isinstance(case,dict):
+            ident,query,gold=case["id"],case["query"],tuple(case["gold"])
+        else:
+            ident,query,gold=case
+        prepared.append((ident,query,gold,index.search(query,k=20,method="bm25"),
+                         index.search(query,k=20,method="semantic",min_cosine=-1)))
+    return prepared
 
 def metrics(prepared,policy):
     rows=[]
@@ -51,6 +57,8 @@ def metrics(prepared,policy):
              rr=next((1/i for i,x in enumerate(ids,1) if x in gold),0) if gold else None))
     pos=[r for r in rows if r["expected"]]
     neg=[r for r in rows if not r["expected"]]
+    if not pos or not neg:
+        raise ValueError("evaluation set requires positive and negative cases")
     return dict(recall=sum(r["recall"] for r in pos)/len(pos),
                 mrr=sum(r["rr"] for r in pos)/len(pos),
                 negative_abstention=sum(not r["hits"] for r in neg)/len(neg),cases=rows)
