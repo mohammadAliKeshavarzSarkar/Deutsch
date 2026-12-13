@@ -1,2 +1,10 @@
 # Agent guidance
 Read README, ROADMAP, standards/educational-quality.md, standards/source-integrity.md, then skills/deutsch-learning/SKILL.md and the relevant module in skills/catalog.md. Current user instructions prevail. Teach in German; simplify German before switching languages. Never invent book pages, keys, media or scores. Keep learner records private. Load MAK references for production. Do not modify MAK or automations without separate authorization.
+
+## Mandatory MAK production preflight
+
+Deutsch owns German subject knowledge and pedagogy. MAK University System owns design and artifact production guidance. Before creating or revising any deliverable file (PDF, presentation, document, spreadsheet, visual, or other material), explicitly retrieve the current MAK repository guidance from https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System.
+
+Read MAK AGENTS.md, README.md, standards/academic-quality.md and standards/source-integrity.md; inspect the current skill catalog/tree for relevant roles and workflows. Explicitly load skills/design-learning/SKILL.md and its relevant topic modules and source catalog for design decisions. For presentations load skills/frame-presentations/SKILL.md, design/frame-guidebook.md and design/iconography.md. For charts load data-visualization; for imagery load visual-assets and its production QA. Follow any newer relevant file-specific workflows discovered in MAK. Learning experiments are not approved production standards.
+
+Record the consulted paths and revisions, applicable requirements, production decisions and actual render/QA results. If MAK access or a required skill is unavailable, disclose the blocker before production; do not silently substitute an invented design system. Where MAK has no format-specific workflow, use applicable MAK standards and the available format-specific tooling, explicitly identifying the gap. Current user instructions and platform requirements prevail. Do not modify MAK or claim repository skills are installed tools. Never publish private learner records or unauthorized material.
