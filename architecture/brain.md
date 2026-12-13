@@ -31,6 +31,6 @@ Use `brain.decide(request, snapshot=None)`. Supported intents: study, explain, c
 
 S13 retrieval request: objective, language, modality, source scope, access context, query. Evidence hit: stable source ID, edition/version, locator, passage or permitted summary, provenance, access/rights status, relevance method and score. Do not index or publish private books by default. Separate public reference metadata from private authorized content. Start with a reproducible retrieval benchmark; compare lexical baseline with semantic and hybrid methods before selecting a backend.
 
-S14 memory: private storage adapter supplying dated evidence snapshots, with validation, access controls, export/delete, and explicit unknown state. No private records in Git; no external service selected.
+S14 memory: optional encrypted local-file adapter with strict versioned snapshot schema, caller-managed key, revision checks, encrypted backup/restore and logical delete. Missing, incomplete and complete-empty states remain distinct. No private records in Git; no cloud provider, key-vault integration or multi-device sync selected.
 
 Evaluation: evaluate intent routing, missing evidence, unsupported source, retrieval precision/recall, citation support, linguistic review and pedagogical quality separately. Existing automated tests do not establish learning effectiveness. Keep real learner pilot open.
