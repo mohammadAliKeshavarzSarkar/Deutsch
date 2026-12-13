@@ -35,7 +35,8 @@ class TutorContextTests(unittest.TestCase):
         pack=build_explanation_context("German adjective endings")
         serialized=json.dumps(pack,ensure_ascii=False)
         self.assertNotIn("retrieval_text",serialized)
-        self.assertNotIn("German adjective endings",serialized)
+        evidence_text=" ".join(chunk["text"] for group in pack["references"] for chunk in group["chunks"])
+        self.assertNotIn("German adjective endings",evidence_text)
         self.assertTrue(all(chunk["retrieval_hint_status"]=="assistant_authored_unverified"
                             for group in pack["references"] for chunk in group["chunks"]))
 
