@@ -2,9 +2,11 @@
 Verkürzte, nicht kalibrierte Übungen. Lösungen separat in practice-keys.md; erst nach Abgabe öffnen. Hörvorlagen sind gesperrt, bis Medium und Schlüssel geprüft sind.
 
 ## L01 — Lücken im Text
+Offizielle Demo-Richtzeit: 4 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
 Die Ergebnisse zweier Studien widersprechen sich. Bevor das Team eine Empfehlung ausspricht, muss es die Ursachen dieser Unterschiede ___ (klären / behaupten / vermeiden / erfinden). Dabei werden auch die Bedingungen der Datenerhebung ___ (berücksichtigt / vorausgesetzt / widerlegt / abgeschafft).
 
 ## L02 — Abschnitte sortieren
+Offizielle Demo-Richtzeit: 5 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
 A: Auf dieser Grundlage entwickelte das Team einen Fragebogen.
 B: Zunächst untersuchten die Forschenden, welche Probleme Studierende beim digitalen Lernen hatten.
 C: Die Antworten wurden anschließend nach Themen ausgewertet.
@@ -13,6 +15,7 @@ E: Aus den ausgewerteten Antworten leitete das Team Empfehlungen ab.
 Ordnen Sie die Abschnitte logisch.
 
 ## L03 — Auswahlfragen
+Offizielle Demo-Richtzeit: 15 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
 Ein Pilotprojekt verkürzte die Bearbeitungszeit, allerdings nur bei standardisierten Anfragen. Bei komplexen Fällen mussten Mitarbeitende häufiger eingreifen.
 Welche Schlussfolgerung ist begründet?
 A: Das Verfahren spart bei jeder Anfrage Zeit.
@@ -21,21 +24,42 @@ C: Komplexe Fälle benötigen keine menschliche Kontrolle.
 D: Die Bearbeitungszeit wurde nicht untersucht.
 
 ## L04 — Sprachhandlungen erkennen
-„Ob diese Ergebnisse auch für größere Hochschulen gelten, lässt sich anhand der kleinen Stichprobe kaum entscheiden.“
-Welche Funktion erfüllt die Aussage? A: Einschränkung der Aussagekraft; B: Beschreibung des Ablaufs; C: Bestätigung einer Hypothese.
+Offizielle Demo-Richtzeit: 6 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
+[1] Ob die Ergebnisse auf andere Hochschulen übertragbar sind, bleibt angesichts der kleinen Stichprobe fraglich.
+[2] Erfreulich ist, dass auch Studierende ohne Vorkenntnisse teilnehmen konnten.
+[3] Für das nächste Semester dürfte die Nachfrage weiter steigen.
+[4] Vor einer Ausweitung sollte das Team die Kosten systematisch untersuchen.
+Ordnen Sie jeder markierten Aussage eine Funktion zu: A Empfehlung; B Zweifel; C Prognose; D Zustimmung/Begrüßung; E Bedauern; F Warnung; G Kritik; H Erklärung.
 
 ## L05 — Aussagen kategorisieren
+Offizielle Demo-Richtzeit: 9 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
 Archiv A erlaubt externen Zugriff und verschlüsselt gespeicherte Dateien. Archiv B ist nur im Campusnetz erreichbar, verschlüsselt ebenfalls Dateien und bietet automatische Versionsverwaltung.
 Ordnen Sie jede Aussage A, B, beiden oder keinem zu: 1. Zugriff außerhalb des Campus; 2. Verschlüsselung; 3. automatische Versionsverwaltung; 4. kostenlose Nutzung für externe Firmen.
 
 ## L06 — Aussagen zwei Begriffen zuordnen
+Offizielle Demo-Richtzeit: 7 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
 Verfahren A verarbeitet Daten lokal, benötigt leistungsfähige Endgeräte und funktioniert ohne Netzverbindung. Verfahren B verarbeitet Daten auf einem Server, benötigt eine stabile Verbindung und ermöglicht zentrale Aktualisierungen.
 Wählen Sie vier zutreffende Aussagen aus und ordnen Sie sie A oder B zu (je zwei): 1. hohe lokale Rechenleistung nötig; 2. offline nutzbar; 3. zentrale Aktualisierung möglich; 4. stabile Verbindung nötig; 5. garantiert fehlerfrei; 6. benötigt keine Hardware.
 
 ## L07 — Fehlerhafte Zusammenfassung
-Original: Eine freiwillige Befragung von 80 Studierenden ergab, dass die Mehrheit digitale Materialien bevorzugte. Die Forschenden warnen vor einer Verallgemeinerung.
-Zusammenfassung: Eine verpflichtende Befragung von 800 Studierenden zeigte eine mehrheitliche Präferenz für gedruckte Materialien. Die Forschenden warnen vor einer Verallgemeinerung.
-Markieren Sie die drei inhaltlich falschen Stellen.
+Offizielle Demo-Richtzeit: 7 Minuten für die vollständige Aufgabe; diese Kurzdiagnose ist nicht zeitkalibriert.
+Fiktive Pilotstudie: 80 Studierende nahmen freiwillig teil. Die digitale Lernplattform wurde acht Wochen erprobt. Die Forschenden betonen, dass die Stichprobe keine allgemeinen Aussagen über alle Hochschulen erlaubt.
+
+Anteil der Teilnehmenden mit wöchentlicher Nutzung (fiktive Daten; ein Block = 10 Prozentpunkte):
+```text
+Woche 1 | ████    40 %
+Woche 8 | ███████ 70 %
+```
+
+Zusammenfassung:
+1. Die Untersuchung dauerte acht Wochen.
+2. Die Teilnahme war verpflichtend.
+3. Am Ende nutzten 70 Prozent die Plattform wöchentlich.
+4. Die Nutzungsquote sank während der Untersuchung.
+5. Die Ergebnisse gelten uneingeschränkt für sämtliche Hochschulen.
+6. An der Untersuchung nahmen 80 Personen teil.
+
+Markieren Sie genau drei inhaltlich falsche Sätze anhand von Text und Grafik.
 
 ## H01 — Übersicht vervollständigen
 Demo-Format: Audio; fünf Tabellenfelder, höchstens zwei Wörter je Feld; 15 s Vorschau, 20 s Kontrolle; Reihenfolge der Felder kann vom Hörverlauf abweichen.
@@ -73,10 +97,12 @@ Markieren Sie Abweichungen in einem nach Inhaltsprüfung erstellten Schrifttext.
 Status: NICHT EINSATZBEREIT. Vor Freigabe Medium, Rechte, Zeitmarken, Items und Schlüssel prüfen; einmaliges Abspielen im Prüfungsmodus.
 
 ## W01 — Argumentation
+Demo-Richtzeit: 30 Minuten; am Computer schreiben, Wortzahl kontrollieren.
 In einem Hochschulforum wird über KI diskutiert. Soll KI an Hochschulen eingesetzt werden? Begründen Sie Ihre Position mit Beispielen und berücksichtigen Sie einen Einwand. Schreiben Sie mindestens 200 Wörter.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## W02 — Text und Grafik zusammenfassen
+Demo-Richtzeit: 30 Minuten; am Computer schreiben, Wortzahl kontrollieren.
 Fiktive Befragung, Anteil der Studierenden mit KI-Nutzung (ein Block = 5 Prozentpunkte):
 
 ```text
@@ -84,7 +110,7 @@ Fiktive Befragung, Anteil der Studierenden mit KI-Nutzung (ein Block = 5 Prozent
 2025 | ███████████  55 %
 ```
 
-Text: Befragte nennen Zeitersparnis und Datenschutzbedenken. Fassen Sie beide Quellen sachlich in etwa 100–150 Wörtern zusammen.
+Text: Befragte nennen Zeitersparnis und Datenschutzbedenken. Verfassen Sie für eine Seminararbeit einen Abschnitt zur Frage: Wie entwickelt sich die KI-Nutzung und welche Chancen und Bedenken werden genannt? Verbinden Sie relevante Informationen aus beiden Quellen in eigenen Worten, ohne Textpassagen abzuschreiben. Umfang: etwa 100–150 Wörter.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S01 — Rat erteilen
