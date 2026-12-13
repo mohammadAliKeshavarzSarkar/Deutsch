@@ -33,3 +33,15 @@ class RetrievalTests(unittest.TestCase):
         self.catalogue["chapters"][0]["duration_minutes"]={"min":40,"max":30}
         with self.assertRaises(ValueError):
             recommend(self.catalogue,e,65)
+
+    def test_variable_duration_and_skip(self):
+        self.catalogue["chapters"][0]["duration_estimate_minutes"]={"min":45,"max":60}
+        self.catalogue["chapters"][1]["duration_estimate_minutes"]={"min":25,"max":35}
+        e={"G07":{"reviewed":True,"overdue":2}}
+        r=recommend(self.catalogue,e,40)
+        self.assertEqual([(x["id"],x["reserved_minutes"]) for x in r],[("GA-002",35)])
+        self.assertEqual(len(recommend(self.catalogue,e,95)),2)
+    def test_invalid_duration(self):
+        self.catalogue["chapters"][0]["duration_estimate_minutes"]={"min":True,"max":35}
+        with self.assertRaises(ValueError):
+            recommend(self.catalogue,{"G07":{"reviewed":True,"overdue":2}},60)
