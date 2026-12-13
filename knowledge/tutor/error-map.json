@@ -1,0 +1,80 @@
+[
+  {
+    "code": "Kasus",
+    "topics": [
+      "G01"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Flexion",
+    "topics": [
+      "G02"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Rektion",
+    "topics": [
+      "G03",
+      "G04"
+    ],
+    "vocab": [
+      "V04"
+    ]
+  },
+  {
+    "code": "Wortstellung",
+    "topics": [
+      "G07"
+    ],
+    "vocab": []
+  },
+  {
+    "code": "Konnektor",
+    "topics": [
+      "G08"
+    ],
+    "vocab": [
+      "V10"
+    ]
+  },
+  {
+    "code": "Kollokation",
+    "topics": [
+      "G15"
+    ],
+    "vocab": [
+      "V05",
+      "V06"
+    ]
+  },
+  {
+    "code": "Register",
+    "topics": [
+      "G16"
+    ],
+    "vocab": [
+      "V03",
+      "V09"
+    ]
+  },
+  {
+    "code": "Kohärenz",
+    "topics": [
+      "G17"
+    ],
+    "vocab": [
+      "V10"
+    ]
+  },
+  {
+    "code": "Wortschatz",
+    "topics": [],
+    "vocab": [
+      "V01",
+      "V02",
+      "V15"
+    ]
+  }
+]
