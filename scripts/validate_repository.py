@@ -74,10 +74,15 @@ def validate():
     require(len(retrieval_hints["topics"])==len(g)+len(v),"retrieval hint topic coverage")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
-        ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")])]:
+        ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")]),
+        ("knowledge/retention/snapshot.schema.json",[dict(
+            schema_version=1,snapshot_id="11111111-1111-4111-8111-111111111111",
+            revision=1,created_at="2026-12-13T12:00:00Z",updated_at="2026-12-13T12:00:00Z",
+            complete=True,errors=[],records=[],attempts=[],skill_evidence={},
+            grammar_evidence={},vocabulary_evidence={})])]:
         schema=load(path)
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         for record in records: validator.validate(record)
-    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=2,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),concept_cards=len(concept_cards))
+    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=3,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),concept_cards=len(concept_cards))
 if __name__=="__main__": print(validate())
