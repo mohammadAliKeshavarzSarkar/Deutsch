@@ -98,3 +98,24 @@ Direct inspection printed/PDF80–83,89–93,100–103. Page93 is section divide
 | US-31-C | 102–103 ex9–10 | Social topics and contextual recall | 35–45 |
 
 All provisional, durations editorial, publisher keys absent. Permit fictional examples instead of personal disclosures for relationship exercises. Original transfer: explain how a research team resolves disagreement using independently recalled expressions, then paraphrase two sentences with nominalizations. Do not treat historical or psychological textbook content as current clinical evidence.
+
+## Finance, time, leisure and partial society chapter
+
+Direct inspection PDF/printed119–122,127–130,136–139,147–150. Pages138–139 are advertisement/divider. Only complete visible tasks selected; 12a on p150 is visible, subsequent parts unavailable.
+
+| ID | Printed exercises | Objective | Estimated minutes |
+|---|---|---|---|
+| US-33-A | 119 ex1–2; 121 ex5 | Financial terminology | 30–40 |
+| US-33-B | 120 ex3a–b,4 | Advice and paraphrasing | 35–45 |
+| US-33-C | 121 ex6; 122 ex7–10 | Collocations and quantitative descriptions | 40–50 |
+| US-34-A | 127–128 ex2–4 | Time expressions and nominalization | 30–40 |
+| US-34-B | 128–129 ex5–7 | Temporal cohesion and prepositions | 30–40 |
+| US-34-C | 129–130 ex8–10 | Paraphrasing and antonyms | 35–45 |
+| US-35-A | 136 ex4; 137 ex6 | Leisure vocabulary and collocations | 20–30 |
+| US-35-B | 136 ex5 | Graphic interpretation and comparison | 25–35 |
+| US-35-C | 137 ex7–8 | Productive recall and grammar | 25–35 |
+| US-41-A | 147 ex2–3; 148 ex4–5 | Society and demographic terminology | 30–40 |
+| US-41-B | 148 ex6; 149 ex7–9 | Paraphrasing and compound nouns | 35–45 |
+| US-41-C | 150 ex10–11,12a | Migration vocabulary and argumentation | 35–45 |
+
+All provisional; publisher keys absent; durations editorial. Historical figures and legal statements are language examples, not current facts or financial/legal advice. Use fictional or sourced examples for personal questions. Selected exercise-level packages now cover all 13 complete available topics and the partial 4.1 topic, not every exercise. Missing chapters remain unmapped at exercise level.
