@@ -34,3 +34,8 @@ jobs:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
         run: python scripts/rag_compare.py --model-dir e5-model
+      - name: Calibrate on separate cases and evaluate transfer
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/rag_calibrate.py --model-dir e5-model
