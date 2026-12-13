@@ -120,3 +120,30 @@ QA evidence: PDF has 15 A4 pages; all pages rendered to a montage and visually r
 | Q11 | R5 delivered for user review | Pending |
 
 No MAK files changed. No R5 binaries uploaded to GitHub. R5 is a produced revision, not an approved template. The user asked for further improvement; final acceptance is not implied.
+
+
+## R6 — Layout and alignment revision — 2026-12-13
+User feedback on R5: spacing, alignment, justified text, and placement remained unsatisfactory. R6 addresses layout rather than adding curriculum scope.
+
+### R6 production evidence
+- Created `Deutsch_R6_Workbook.pdf`: 15 pages, rebuilt from R5 text with revised reading-page paragraph measure and full justification on the four long reading paragraphs, aligned numbered gutter, improved callout consistency, additional vocabulary application panels, and a clearer writing grid.
+- Created `Deutsch_R6_Companion.pptx`: 14 editable slides. Normalized text-frame insets, wrapping, vertical alignment for short labels, and Inter font declarations.
+- PDF was rendered to a 15-page overview montage and visually inspected. PowerPoint was exported with LibreOffice to a 14-page PDF and inspected as a slide montage. All slide objects were checked against slide bounds; none were outside the canvas.
+- PDF embeds DejaVu Sans Unicode, not Inter. The PPTX declares Inter but actual rendering depends on the recipient's installed font. This remains a known typography limitation.
+- R6 visual review is an overview-level inspection, not a line-by-line independent linguistic proofread. The source learning content is substantially inherited from R5; no claim of a new independent German content audit is made.
+
+| Quality level | R6 status | Remaining work |
+|---|---|---|
+| Q01 Architecture boundary | MAK unchanged | Continue read-only |
+| Q02 Visual identity | Consistent red/ink/paper system and navigation marker | Refine restrained accent use |
+| Q03 Layout and spacing | Revised reading measure, aligned gutters, application panels and writing grid | Further page-specific balance; user review |
+| Q04 German depth | R5 instructional scope retained | Independent linguistic review |
+| Q05 Textbook experience | Better page navigation and task spaces | Learner pilot |
+| Q06 Grammar | R5 grammar explanations retained | Review semantic equivalence and alternatives |
+| Q07 Vocabulary | 12 lexical units and collocations retained; application panels added | Review examples and retrieval effectiveness |
+| Q08 TestDaF alignment | Formative only; no TDN claims | Official task mapping not validated |
+| Q09 Technical rendering | 15-page PDF and 14-slide PPTX rendered; no slide objects out of bounds | Cross-device/font check |
+| Q10 Learning effectiveness | Untested | Actual learner pilot |
+| Q11 User acceptance | Pending | Await user review; do not approve master template |
+
+No MAK files or architecture were modified. R6 is a layout revision, not a final approved textbook standard.
