@@ -14,3 +14,28 @@ def allocate(minutes,weights):
     order=sorted(weights,key=lambda k:(-(minutes*weights[k]%total),k))
     for k in order[:minutes-sum(out.values())]: out[k]+=1
     return out
+
+
+BASE_WEIGHTS = {"vocabulary":25,"grammar":25,"writing":15,"listening":15,"reading":10,"speaking":10}
+
+def adaptive_allocate(minutes, evidence):
+    """Allocate a weekly budget using reviewed evidence; heuristic, not proficiency."""
+    if type(minutes) is not int or minutes < 0 or set(evidence)-set(BASE_WEIGHTS):
+        raise ValueError("adaptive configuration")
+    weights = BASE_WEIGHTS.copy()
+    for skill, record in evidence.items():
+        if record.get("reviewed") is not True:
+            continue
+        for key in ("recurring_errors","overdue","missing_tasks"):
+            value = record.get(key,0)
+            if type(value) is not int or value < 0:
+                raise ValueError(key)
+            weights[skill] += min(value,5)
+        if "correct" in record or "total" in record:
+            c,t=record.get("correct"),record.get("total")
+            if type(c) is not int or type(t) is not int or not 0<=c<=t or t==0:
+                raise ValueError("performance counts")
+            weights[skill] += (10*(t-c))//t
+    floor = min(15,minutes//len(weights))
+    result = allocate(minutes-floor*len(weights),weights)
+    return {k:v+floor for k,v in result.items()}
