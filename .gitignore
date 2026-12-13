@@ -1,0 +1,6 @@
+private/
+learner-records/
+licensed-textbooks/
+.env
+*.pdf
+*.pptx
