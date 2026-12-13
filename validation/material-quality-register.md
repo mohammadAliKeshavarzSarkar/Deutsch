@@ -74,3 +74,7 @@ Produced local Deutsch_R2_Workbook.pdf (14 pages) and Deutsch_R2_Companion.pptx 
 | Q11 | Pending user review | Do not approve template yet |
 
 No external empirical data or textbook extracts used. Local artifacts not published to GitHub. R2 is a produced pilot, not an accepted final standard.
+
+## R2 user feedback and R3 direction — 2026-12-13
+User feedback: "got much better still i think it can get better". R2 is positively received relative to R1, but final acceptance is not granted. No individual quality level is newly approved by this general feedback.
+R3 proposed priorities (assistant assessment, not additional user criticisms): resolve Inter PDF embedding; replace repetitive single-column composition with purposeful editorial grids; develop native explanatory diagrams and varied slide rhythm; deepen semantic contrasts and progressive practice; inspect every page and slide at full size. Preserve R2 instructional coverage and separate solutions. Compare equivalent R2/R3 pages before template approval. No R3 artifact produced yet. MAK remains read-only.
