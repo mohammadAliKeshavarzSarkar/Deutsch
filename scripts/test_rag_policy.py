@@ -1,0 +1,54 @@
+import unittest
+from rag_policy import Policy,rank,search
+from rag_calibrate import CALIBRATION,TRANSFER,metrics,select
+from rag_challenge import CASES
+from rag_search import Index
+from rag_hybrid import HybridIndex
+from test_rag_hybrid import FixtureEncoder
+
+class PolicyTests(unittest.TestCase):
+    def setUp(self):
+        idx=Index()
+        self.a=idx.search("G02")[0]
+        self.b=idx.search("G07")[0]
+
+    def test_gate(self):
+        self.assertEqual(rank([self.a],[dict(self.b,score=.79)],Policy(.8,.04,.5)),[])
+        self.assertEqual(rank([self.a],[],Policy(.8,.04,.5)),[])
+
+    def test_band_and_lexical_only(self):
+        p=Policy(.8,.03,.5)
+        self.assertEqual([h["id"] for h in rank([self.a],[dict(self.b,score=.9)],p)],[self.b["id"]])
+        self.assertEqual([h["id"] for h in rank([self.a],[dict(self.b,score=.9),dict(self.a,score=.85)],p)],[self.b["id"]])
+
+    def test_rerank(self):
+        result=rank([self.a],[dict(self.b,score=.9),dict(self.a,score=.89)],Policy(.8,.03,.5))
+        self.assertEqual(result[0]["id"],self.a["id"])
+        self.assertEqual(result[0]["cosine"],.89)
+
+    def test_invalid(self):
+        for v in (float("nan"),True,1.1):
+            with self.assertRaises(ValueError): Policy(v,.04,.5)
+        with self.assertRaises(ValueError): rank([],[dict(self.a,score=2)],Policy(.8,.04,.5))
+        with self.assertRaises(ValueError): rank([],[dict(self.a,score=.9,text="altered")],Policy(.8,.04,.5))
+
+    def test_calibration_sets(self):
+        ids=[r[0] for group in (CALIBRATION,TRANSFER,CASES) for r in group]
+        queries=[r[1] for group in (CALIBRATION,TRANSFER,CASES) for r in group]
+        self.assertEqual(len(set(ids)),len(ids))
+        self.assertEqual(len(set(queries)),len(queries))
+
+    def test_selection(self):
+        prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.89)]),
+                  ("n","negative",(),[],[dict(self.b,score=.81)])]
+        selected=select(prepared)
+        self.assertIsNotNone(selected)
+        self.assertEqual(selected[1]["recall"],1)
+        self.assertEqual(selected[1]["negative_abstention"],1)
+        self.assertIsNone(select([prepared[0],("n","negative",(),[],[dict(self.b,score=.95)])]))
+
+    def test_search_interface(self):
+        idx=HybridIndex(FixtureEncoder())
+        p=search(idx,"G02",Policy(.8,.04,.25),topic="G02")
+        self.assertEqual(p[0]["id"],"grammar:G02")
+        self.assertEqual(search(idx,"der die das",Policy(.8,.04,.25)),[])
