@@ -1,0 +1,233 @@
+[
+  {
+    "id": "G01",
+    "title": "Artikel, Genus, Kasus",
+    "requires": [],
+    "rule": "Kasus aus Satzfunktion und Rektion bestimmen",
+    "example": "Das Modell verarbeitet den Datensatz.",
+    "prompt": "Die Methode hilft (der Forscher).",
+    "answer": "dem Forscher",
+    "error": "Kasus"
+  },
+  {
+    "id": "G02",
+    "title": "Adjektivdeklination",
+    "requires": [
+      "G01"
+    ],
+    "rule": "Endung nach Artikeltyp, Kasus, Genus und Numerus wählen",
+    "example": "Mit einem robusten Modell lassen sich Fehler reduzieren.",
+    "prompt": "mit einem zuverlässig__ Verfahren",
+    "answer": "zuverlässigen",
+    "error": "Flexion"
+  },
+  {
+    "id": "G03",
+    "title": "Präpositionen und Rektion",
+    "requires": [
+      "G01"
+    ],
+    "rule": "Kasusbindung und lokale/temporale Bedeutung unterscheiden",
+    "example": "Aufgrund des Fehlers wird der Versuch wiederholt.",
+    "prompt": "mit (die Daten)",
+    "answer": "den Daten",
+    "error": "Rektion"
+  },
+  {
+    "id": "G04",
+    "title": "Verben mit Präpositionen und Valenz",
+    "requires": [
+      "G03",
+      "G07"
+    ],
+    "rule": "Verbgebundene Ergänzungen samt Kasus lernen",
+    "example": "Die Leistung hängt von der Datenqualität ab.",
+    "prompt": "Die Studie bezieht sich ___ die Ergebnisse.",
+    "answer": "auf",
+    "error": "Valenz"
+  },
+  {
+    "id": "G05",
+    "title": "Modalverben und subjektive Bedeutung",
+    "requires": [
+      "G06",
+      "G07"
+    ],
+    "rule": "Fähigkeit, Pflicht und Vermutung unterscheiden",
+    "example": "Das Ergebnis dürfte korrekt sein.",
+    "prompt": "Formulieren Sie eine vorsichtige Vermutung mit dürfte: Das Modell ist stabil.",
+    "answer": "Das Modell dürfte stabil sein.",
+    "error": "Modalität"
+  },
+  {
+    "id": "G06",
+    "title": "Tempus und Zeitverhältnisse",
+    "requires": [],
+    "rule": "Zeitbezug und Vorzeitigkeit ausdrücken",
+    "example": "Nachdem das Team die Daten geprüft hatte, begann es mit der Analyse.",
+    "prompt": "Vorzeitigkeit in der Vergangenheit: Das Team (prüfen) die Daten bereits.",
+    "answer": "hatte die Daten bereits geprüft",
+    "error": "Tempus"
+  },
+  {
+    "id": "G07",
+    "title": "Satzbau und Wortstellung",
+    "requires": [],
+    "rule": "Verbzweitstellung, Satzklammer und Verbletztstellung unterscheiden",
+    "example": "Heute wertet das Team die Daten aus.",
+    "prompt": "Ordnen: heute / das Team / die Daten / prüft",
+    "answer": "Heute prüft das Team die Daten.",
+    "error": "Wortstellung"
+  },
+  {
+    "id": "G08",
+    "title": "Konnektoren",
+    "requires": [
+      "G07"
+    ],
+    "rule": "Bedeutungsrelation und Satzstellung gemeinsam wählen",
+    "example": "Die Daten sind unvollständig. Deshalb wird die Analyse verschoben.",
+    "prompt": "Verbinden mit obwohl: Die Daten sind begrenzt. Das Team analysiert sie.",
+    "answer": "Obwohl die Daten begrenzt sind, analysiert das Team sie.",
+    "error": "Konnektor"
+  },
+  {
+    "id": "G09",
+    "title": "Relativsätze",
+    "requires": [
+      "G01",
+      "G07"
+    ],
+    "rule": "Genus/Numerus vom Bezugswort, Kasus aus Relativsatz bestimmen",
+    "example": "Das Verfahren, mit dem wir arbeiten, ist effizient.",
+    "prompt": "Das Modell, ___ wir testen, ist neu.",
+    "answer": "das",
+    "error": "Relativpronomen"
+  },
+  {
+    "id": "G10",
+    "title": "Passiv und Ersatzformen",
+    "requires": [
+      "G01",
+      "G06",
+      "G07"
+    ],
+    "rule": "Vorgang, Zustand und Alternativen unterscheiden",
+    "example": "Die Daten werden geprüft.",
+    "prompt": "Aktiv ins Vorgangspassiv: Das Team prüft die Daten.",
+    "answer": "Die Daten werden vom Team geprüft.",
+    "error": "Passiv"
+  },
+  {
+    "id": "G11",
+    "title": "Konjunktiv I und II",
+    "requires": [
+      "G05",
+      "G06",
+      "G07"
+    ],
+    "rule": "Indirekte Rede und Irrealität unterscheiden",
+    "example": "Die Autorin erklärt, das Verfahren sei zuverlässig.",
+    "prompt": "Indirekte Rede: Die Autorin sagt: Das Modell ist stabil.",
+    "answer": "Die Autorin sagt, das Modell sei stabil.",
+    "error": "Modus"
+  },
+  {
+    "id": "G12",
+    "title": "Nominalisierung und Verbalisierung",
+    "requires": [
+      "G02",
+      "G03",
+      "G08"
+    ],
+    "rule": "Satzrelationen in Nominalgruppen übertragen, ohne Sinnverlust",
+    "example": "Weil die Daten fehlen, verzögert sich die Analyse. Wegen fehlender Daten verzögert sich die Analyse.",
+    "prompt": "Nominalisieren: Weil das System ausfällt, stoppt der Versuch.",
+    "answer": "Wegen des Systemausfalls stoppt der Versuch.",
+    "error": "Nominalstil"
+  },
+  {
+    "id": "G13",
+    "title": "Partizipialattribute",
+    "requires": [
+      "G02",
+      "G09",
+      "G10"
+    ],
+    "rule": "Aktive und passive Attribute mit korrekter Flexion bilden",
+    "example": "Die gestern erhobenen Daten werden ausgewertet.",
+    "prompt": "Umformen: die Daten, die gestern erhoben wurden",
+    "answer": "die gestern erhobenen Daten",
+    "error": "Attribut"
+  },
+  {
+    "id": "G14",
+    "title": "Infinitivkonstruktionen",
+    "requires": [
+      "G04",
+      "G07",
+      "G08"
+    ],
+    "rule": "zu, um zu, ohne zu und statt zu mit passendem Subjektbezug einsetzen",
+    "example": "Das Team optimiert den Code, um Zeit zu sparen.",
+    "prompt": "Verbinden mit um zu: Das Team testet das Modell. Es will Fehler finden.",
+    "answer": "Das Team testet das Modell, um Fehler zu finden.",
+    "error": "Infinitiv"
+  },
+  {
+    "id": "G15",
+    "title": "Nomen-Verb-Verbindungen",
+    "requires": [
+      "G01",
+      "G04"
+    ],
+    "rule": "Feste Verbindungen samt Artikel und Rektion lernen",
+    "example": "Das Team zieht eine Schlussfolgerung.",
+    "prompt": "Ergänzen: eine Entscheidung ___",
+    "answer": "treffen",
+    "error": "Kollokation"
+  },
+  {
+    "id": "G16",
+    "title": "Wissenschaftlicher Sprachstil",
+    "requires": [
+      "G10",
+      "G11",
+      "G12",
+      "G15"
+    ],
+    "rule": "Präzision, Distanz und angemessene Einschränkung einsetzen",
+    "example": "Die Ergebnisse deuten darauf hin, dass das Verfahren geeignet ist.",
+    "prompt": "Vorsichtiger formulieren: Das beweist, dass das Modell immer funktioniert.",
+    "answer": "Die Ergebnisse deuten darauf hin, dass das Modell unter den getesteten Bedingungen funktioniert.",
+    "error": "Register"
+  },
+  {
+    "id": "G17",
+    "title": "Textkohärenz",
+    "requires": [
+      "G08",
+      "G09",
+      "G16"
+    ],
+    "rule": "Referenzen, Informationsstruktur und logische Übergänge sichern",
+    "example": "Das Modell benötigt viele Daten. Dieser Bedarf begrenzt seinen Einsatz.",
+    "prompt": "Verbinden mit einer eindeutigen Referenz: Das Modell benötigt viel Speicher. Der Speicherbedarf ist ein Nachteil.",
+    "answer": "Das Modell benötigt viel Speicher. Dieser Speicherbedarf ist ein Nachteil.",
+    "error": "Kohärenz"
+  },
+  {
+    "id": "G18",
+    "title": "Fehlerkorrektur und Transfer",
+    "requires": [
+      "G13",
+      "G14",
+      "G17"
+    ],
+    "rule": "Eigene Texte systematisch prüfen und überarbeiten",
+    "example": "Die Ergebnisse hängen von der Stichprobe ab.",
+    "prompt": "Korrigieren: Die Ergebnisse hängt von die Stichprobe ab.",
+    "answer": "Die Ergebnisse hängen von der Stichprobe ab.",
+    "error": "Kongruenz/Rektion"
+  }
+]
