@@ -22,4 +22,14 @@ Observed in a user-supplied scan, 311 PDF positions. Edition ISBN and authorizat
 | 7 | 24 / 23 | 2–6 | 25 / 24 | 269 / 268 |
 | 8 | 26 / 25 | 1–6 | 27 / 26 | 269 / 268 (5b oral, no separate key) |
 
-49 numbered exercises inspected; corresponding key entries inspected except oral subtask 8.5b; worked examples may be omitted in the key. Proposed selections (minutes are estimates): GA-001: ch1 ex2,3,5,8,9 (45–60); GA-002: ch2 ex1,2,4 (35–45); GA-003: ch3 ex1,3,4,6 (30–40); GA-004: ch4 ex2,4,5,6 (35–45). GA-005: ch5 ex1,4,5,6 (30–40); GA-006: ch6 ex2,3,4,5 (25–35); GA-007: ch7 ex3,4,5,6 (30–40); GA-008: ch8 ex2,3,5,6 (35–45). Oral subtask 8.5b requires separate review, not publisher-key scoring. These are provisional, not authorized runtime assignments or scores. Original transfer tasks should use academic German. Inspection date 2026-12-13.
+| 9 | 30 / 29 | 1–5 | 31 / 30 | 269–270 / 268–269 |
+| 10 | 32 / 31 | 1 | 32 / 31 | 270 / 269 |
+| 10 | 32 / 31 | 2–5 | 33 / 32 | 270 / 269 |
+| 11 | 34 / 33 | 1–2 | 34 / 33 | 270 / 269 |
+| 11 | 34 / 33 | 3–5 | 35 / 34 | 270–271 / 269–270 |
+| 12 | 36 / 35 | 1 | 36 / 35 | 271 / 270 |
+| 12 | 36 / 35 | 2–5 | 37 / 36 | 271 / 270 |
+| 13 | 38 / 37 | 1a–b | 38 / 37 | 271 / 270 |
+| 13 | 38 / 37 | 1c, 2–5 | 39 / 38 | 271–272 / 270–271 |
+
+74 numbered exercises inspected; corresponding key entries inspected except oral subtask 8.5b; worked examples may be omitted in the key. Proposed selections (minutes are estimates): GA-001: ch1 ex2,3,5,8,9 (45–60); GA-002: ch2 ex1,2,4 (35–45); GA-003: ch3 ex1,3,4,6 (30–40); GA-004: ch4 ex2,4,5,6 (35–45). GA-005: ch5 ex1,4,5,6 (30–40); GA-006: ch6 ex2,3,4,5 (25–35); GA-007: ch7 ex3,4,5,6 (30–40); GA-008: ch8 ex2,3,5,6 (35–45). Oral subtask 8.5b requires separate review, not publisher-key scoring. GA-009: ch9 ex1–4 (35–45); GA-010: ch10 ex2–5 (40–50); GA-011: ch11 ex1,3,5 (30–40); GA-012: ch12 ex2–5 (40–50); GA-013: ch13 ex1c,2,4,5 (35–45). Partner practice on printed pp28–29 and 40–41 is outside numbered chapter counts. These are provisional, not authorized runtime assignments or scores. Original transfer tasks should use academic German. Inspection date 2026-12-13.
