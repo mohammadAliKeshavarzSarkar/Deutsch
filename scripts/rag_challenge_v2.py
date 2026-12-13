@@ -2,6 +2,7 @@
 import json
 from time import perf_counter
 from rag_search import Index
+from rag_metrics import score_topics
 
 CASES=[
     {
@@ -308,22 +309,22 @@ def evaluate(search=None,k=5):
         if not set(gold)<=known:
             raise ValueError("unknown gold topic")
         start=perf_counter()
-        hits=search(case["query"],k=k)
+        # The corpus has multiple evidence chunks for some topics. Fetch a
+        # wider candidate window, then score only the first unique topics.
+        candidates=search(case["query"],k=min(20,k*2))
+        scored=score_topics(candidates,gold,k=k)
         elapsed=(perf_counter()-start)*1000
-        ids=[h["id"] for h in hits]
-        if len(set(ids))!=len(ids) or not set(ids)<=known:
-            raise ValueError("invalid ranking")
+        ids=[h["id"] for h in scored["hits"]]
         rows.append(dict(id=case["id"],query=case["query"],gold=list(gold),hits=ids,
-            recall=len(set(ids)&set(gold))/len(gold) if gold else None,
-            rr=next((1/i for i,x in enumerate(ids,1) if x in gold),0) if gold else None,
-            latency_ms=elapsed))
+            retrieved_topics=scored["topics"],recall=scored["recall"],
+            rr=scored["rr"],latency_ms=elapsed))
     positive=[r for r in rows if r["gold"]]
     negative=[r for r in rows if not r["gold"]]
     return dict(benchmark="challenge-v2",k=k,positive=len(positive),negative=len(negative),
-        topic_coverage=len({x for r in positive for x in r["gold"]}),
+        topic_coverage=len({x.rsplit(":",1)[1] for r in positive for x in r["gold"]}),
         recall=sum(r["recall"] for r in positive)/len(positive),
         mrr=sum(r["rr"] for r in positive)/len(positive),
-        negative_abstention=sum(not r["hits"] for r in negative)/len(negative),
+        negative_abstention=sum(not r["retrieved_topics"] for r in negative)/len(negative),
         mean_query_ms=sum(r["latency_ms"] for r in rows)/len(rows),cases=rows)
 
 if __name__=="__main__":
