@@ -80,3 +80,21 @@ Direct inspection PDF/printed54–57,63–65,72–75. Printed pagination matches
 | US-23-C | 74–75 ex7–8 | Graphic interpretation and definitions | 35–45 |
 
 All provisional. Publisher keys absent. Historical textbook graphic is a language-practice source, not current medical evidence. Open responses require independent review; no medical advice or official TestDaF scoring implied. Durations editorial. Original transfer: explain a technical process using precise verbs, then summarize a separately supplied chart using source attribution and quantitative language.
+
+## Sport, cognition and relationships
+
+Direct inspection printed/PDF80–83,89–93,100–103. Page93 is section divider. Relationships exercise1 starts before inspected range and is excluded.
+
+| ID | Printed exercises | Objective | Estimated minutes |
+|---|---|---|---|
+| US-24-A | 80 ex1–2; 81 ex3 | Sport vocabulary and collocations | 25–35 |
+| US-24-B | 82 ex5–7; 83 ex8 | Verb formation and lexical precision | 35–45 |
+| US-24-C | 81 ex4a–b; 83 ex9–10 | Semantic networks and written production | 35–45 |
+| US-25-A | 89 ex1–2; 90 ex3–4 | Cognition and scientific vocabulary | 30–40 |
+| US-25-B | 90–91 ex5–7 | Synonyms, antonyms and word formation | 30–40 |
+| US-25-C | 91–92 ex8–10 | Paraphrasing and academic biography | 40–50 |
+| US-31-A | 100 ex2–4 | Interpersonal vocabulary and expressions | 25–35 |
+| US-31-B | 101 ex5–8 | Semantic distinctions and nominalization | 35–45 |
+| US-31-C | 102–103 ex9–10 | Social topics and contextual recall | 35–45 |
+
+All provisional, durations editorial, publisher keys absent. Permit fictional examples instead of personal disclosures for relationship exercises. Original transfer: explain how a research team resolves disagreement using independently recalled expressions, then paraphrase two sentences with nominalizations. Do not treat historical or psychological textbook content as current clinical evidence.
