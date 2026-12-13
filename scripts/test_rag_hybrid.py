@@ -22,8 +22,6 @@ class HybridTests(unittest.TestCase):
         idx=Index()
         a=[h for h in idx.search("G02",topic="G02") if h["id"]=="grammar:G02"]
         b=[h for h in idx.search("G07",topic="G07") if h["id"]=="grammar:G07"]
-        a=a[0]
-        b=b[0]
         self.assertEqual(fuse(a,b+a)[0]["id"],"grammar:G02")
         self.assertEqual(fuse([],[]),[])
         with self.assertRaises(ValueError): fuse(a,a+a)
