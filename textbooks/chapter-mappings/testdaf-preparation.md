@@ -51,3 +51,30 @@ Direct inspection PDF49–75 and 76–83 returned printed94–147 and148–163 r
 | TD-S07 | Critique measures | 157–158 | 159–161 | 30–40 |
 
 Speaking examples require original spoken instructions/speech signals where specified; S04 additionally requires graphic and spoken contribution, S06 spoken arguments. Audio models and track correspondence not verified. Record independent spoken response before consulting model; assess content, coherence and language separately, pronunciation/fluency only from actual audio. Writing models are examples, not unique keys. All durations editorial, all packages provisional. 23/23 task-type page-range mappings now present; not 23 verified assignments. Solutions appendix and model tests require separate audit.
+
+## Solutions appendix and model examinations
+
+Direct inspection PDF84–93,94–103,104–110, together with PDF83 from previous batch. Printed162–215 and back cover. Back cover confirms ISBN 9783126768276, superseding candidate-only ISBN note above.
+
+Solution section locators (not individual answer verification): L01–02 p162; L03 p163; L04–05 p164; L06–07 and H01 p165; H02 p166; H03–04 p167; H05 p168; H06 p169; H07 pp170–171; W01 pp171–172; W02 p173; S01 p174; S02 pp174–175; S03 pp176–177; S04 pp177–178; S05 pp178–179; S06 pp179–181; S07 p181. Open production models are examples, not unique keys.
+
+### Model examination 1 (TD-M01)
+
+Printed182 introduction; 183–207 tasks; 208–210 solutions. All 23 formats present.
+
+| Component | Individual printed task locators in order | Solution pages |
+|---|---|---|
+| Reading L01–07 | 183;184;185–186;187;188;189;190–191 | 208 |
+| Listening H01–07 | 192;193;194;195;196;197;198 | 208 |
+| Writing W01–02 | 199;200 | 208 |
+| Speaking S01–07 | 201;202;203;204;205;206;207 | 209–210 |
+
+Reserve unseen model for diagnostic or later mock; do not reveal keys before submission. Printed simulation is not equivalent to digital platform. Media and timing correspondence must be checked before exam-mode use. No official TDN conversion from raw results.
+
+### Model examination 2 (TD-M02)
+
+Printed211 provides access instructions for a separate digital simulation; actual tasks and solutions are not embedded in supplied scan. Access requires publisher workflow and authorized code. Not accessed, not verified, not a mapped homework package. Never store access code publicly.
+
+### Media index
+
+Printed212 lists training tracks; printed213 lists model examination 1 tracks and references downloadable transcripts. Back cover identifies Klett Augmented and downloads as media access routes. Track-level transcription and playback not yet verified. No private codes, answer text or media copied. ISBN identification does not establish authorized access. All runtime and scoring gates remain in force.
