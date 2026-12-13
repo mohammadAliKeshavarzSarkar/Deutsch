@@ -59,3 +59,9 @@ class BrainTests(unittest.TestCase):
                     dict(intent="assess",competency="unknown")):
             with self.subTest(req=req), self.assertRaises(ValueError):
                 decide(req,snapshot())
+
+    def test_unreviewed_vs_reviewed_evidence(self):
+        s=snapshot(records=[dict(id="word",kind="vocabulary",module="V04",reviewed=False)])
+        self.assertEqual(decide(study(),s)["action"],"diagnostic")
+        s=snapshot(skill_evidence={"grammar":{"reviewed":True,"correct":1,"total":4}})
+        self.assertEqual(decide(study(),s)["action"],"advisory_plan")
