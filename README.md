@@ -2,7 +2,7 @@
 
 **A German-first, evidence-driven adaptive learning framework for B2–C1 recovery, academic German and Digital TestDaF preparation.**
 
-Master Plan v0.8 · Sprint 11 integration and validation · Pre-release
+Master Plan v0.9 · S16 tutor-context prototype · Pre-release
 
 Deutsch is an open-view repository of reusable educational guidance, structured knowledge, AI tutor instructions and Python planning utilities. It is designed to turn fragmented language study into a coherent learning cycle, not to replace teachers, licensed textbooks or official examination assessment.
 
