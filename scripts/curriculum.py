@@ -39,3 +39,15 @@ def adaptive_allocate(minutes, evidence):
     floor = min(15,minutes//len(weights))
     result = allocate(minutes-floor*len(weights),weights)
     return {k:v+floor for k,v in result.items()}
+
+
+def textbook_plan(minutes, skill_evidence, topic_evidence, catalogue, limit=3):
+    """Reserve inspection candidates within the adaptive grammar budget."""
+    from textbook_retrieval import recommend
+    allocation = adaptive_allocate(minutes, skill_evidence)
+    candidates = recommend(catalogue, topic_evidence, allocation["grammar"], limit)
+    reserved = sum(c["reserved_minutes"] for c in candidates)
+    return dict(allocation=allocation, textbook_candidates=candidates,
+                grammar_reserved_minutes=reserved,
+                grammar_remaining_minutes=allocation["grammar"]-reserved,
+                textbook_assignments=[])
