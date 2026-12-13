@@ -1,0 +1,107 @@
+[
+  {
+    "id": "V01",
+    "title": "B2-Grundwortschatz",
+    "example": "die Voraussetzung",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V02",
+    "title": "C1-Wortschatz",
+    "example": "nachvollziehbar",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V03",
+    "title": "Wissenschaftssprache",
+    "example": "die Erkenntnis",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V04",
+    "title": "Verben mit Präpositionen",
+    "example": "abhängen von",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V05",
+    "title": "Nomen-Verb-Verbindungen",
+    "example": "eine Entscheidung treffen",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V06",
+    "title": "Kollokationen",
+    "example": "Daten erheben",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V07",
+    "title": "Synonyme und Antonyme",
+    "example": "präzise / ungenau",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V08",
+    "title": "Wortbildung",
+    "example": "auswerten / Auswertung",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V09",
+    "title": "Redemittel",
+    "example": "Daraus lässt sich schließen, dass …",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V10",
+    "title": "Konnektoren",
+    "example": "dennoch",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V11",
+    "title": "Alltagssprache",
+    "example": "einen Termin vereinbaren",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V12",
+    "title": "Informatik und KI",
+    "example": "die Laufzeit",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V13",
+    "title": "TestDaF-Wortschatz",
+    "example": "die Aufgabenstellung",
+    "practice": "Bedeutung abrufen, Form prüfen, eigenen Satz bilden",
+    "status": "prototype"
+  },
+  {
+    "id": "V14",
+    "title": "Vergessener Wortschatz",
+    "example": "erneut abrufen",
+    "practice": "Abruf ohne Hilfe, dann Korrektur und neuer Kontext",
+    "status": "prototype"
+  },
+  {
+    "id": "V15",
+    "title": "Häufige persönliche Fehler",
+    "example": "sich beziehen auf",
+    "practice": "Fehler korrigieren und neuen Satz bilden",
+    "status": "prototype"
+  }
+]
