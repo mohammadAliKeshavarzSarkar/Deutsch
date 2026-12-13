@@ -80,36 +80,36 @@ Text: Befragte nennen Zeitersparnis und Datenschutzbedenken. Fassen Sie beide Qu
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S01 — Rat erteilen
-Sprechzeit: 45 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Eine Kommilitonin hat Schwierigkeiten beim Lernen. Geben Sie begründeten Rat.
+Sprechzeit: 45 Sekunden. Vorbereitung laut Demo: 30 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+Eine Kommilitonin überlegt, ob sie neben dem Studium einen Programmierkurs besuchen soll. Beraten Sie sie persönlich und berücksichtigen Sie Zeitaufwand und Nutzen.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S02 — Alternativen abwägen
-Sprechzeit: 90 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Vergleichen Sie Online- und Präsenzseminare und entscheiden Sie.
+Sprechzeit: 90 Sekunden. Vorbereitung laut Demo: 45 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+Im Gespräch mit Studienfreunden diskutieren Sie Online- und Präsenzseminare. Wägen Sie beide Formen ab, entscheiden Sie sich und begründen Sie Ihre Position.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S03 — Text mündlich zusammenfassen
-Sprechzeit: 120 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Fassen Sie zusammen: Ein Modell spart Zeit, benötigt jedoch mehr Speicher. Die Studie empfiehlt weitere Tests.
+Sprechzeit: 120 Sekunden. Vorbereitung laut Demo: 240 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+In einer studentischen Arbeitsgruppe berichten Sie über einen gelesenen Text. Lesen Sie die folgende Kurzquelle, machen Sie Notizen und decken Sie den Text vor der Antwort ab: Ein Modell spart Zeit, benötigt jedoch mehr Speicher. Die Studie empfiehlt weitere Tests. Geben Sie die Kernaussagen eigenständig wieder.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S04 — Informationen vergleichen und Position beziehen
-Sprechzeit: 90 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Vergleichen Sie: Kurs A bietet mehr Praxis, Kurs B mehr Theorie. Begründen Sie Ihre Wahl.
+Sprechzeit: 90 Sekunden. Vorbereitung laut Demo: 90 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+Nur Text-Lernmodus: Kurs A bietet mehr Praxis, Kurs B mehr Theorie. Begründen Sie Ihre Wahl. Prüfungsmodus GESPERRT: geprüfte Audioaussage und dazugehörige Grafik erforderlich.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S05 — Thema vorstellen
-Sprechzeit: 150 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Stellen Sie das Thema Datenqualität vor.
+Sprechzeit: 150 Sekunden. Vorbereitung laut Demo: 120 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+Im Tutorium präsentieren Sie Datenqualität. Kündigen Sie den Aufbau an und erläutern Sie Vollständigkeit, Genauigkeit, Aktualität und Folgen mangelhafter Daten anhand von Beispielen.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S06 — Argumente referieren und bewerten
-Sprechzeit: 120 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Referieren und bewerten Sie: KI spart Zeit, kann aber Fehler erzeugen.
+Sprechzeit: 120 Sekunden. Vorbereitung laut Demo: 90 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+Nur Text-Lernmodus: KI spart Zeit, kann aber Fehler erzeugen. Geben Sie die Argumente wieder und begründen Sie Ihre eigene Position. Prüfungsmodus GESPERRT: geprüfter gesprochener Beitrag erforderlich.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
 
 ## S07 — Maßnahmen kritisch beurteilen
-Sprechzeit: 90 Sekunden. Vorbereitungszeit separat nach offizieller Demo; Aufnahme ohne Neustart im Prüfungsmodus.
-Beurteilen Sie die Maßnahme, alle Prüfungen online abzuhalten.
+Sprechzeit: 90 Sekunden. Vorbereitung laut Demo: 90 Sekunden; Aufnahme ohne Neustart im Prüfungsmodus.
+Sie vertreten eine Studierendengruppe bei einer Hochschulversammlung. Die Hochschule plant ausschließlich Onlineprüfungen ohne alternative Präsenztermine. Formulieren und begründen Sie die Kritik Ihrer Gruppe und schlagen Sie eine praktikable Alternative vor.
 Bewertung anhand anwendbarer Rubrikdimensionen; keine Einheitslösung.
