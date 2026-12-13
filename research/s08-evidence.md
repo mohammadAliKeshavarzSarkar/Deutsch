@@ -1,0 +1,2 @@
+# S08 evidence
+Synthetic tutoring pilot, metadata gate and recurrence prototype. No actual textbook pages or handwritten submission inspected. ISBN/evidence fields are presence checks, not proof of source authenticity. No persistent private storage or automated linguistic grading. S07 eight tests executed successfully in local Python using manually reconstructed fetched source and test logic; direct Git clone failed DNS, so not byte-identical checkout validation. No MAK or existing automation modifications.
