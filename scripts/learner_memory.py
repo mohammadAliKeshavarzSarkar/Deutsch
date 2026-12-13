@@ -42,7 +42,7 @@ def _safe_external_path(path,repo_root):
     raw=Path(path).expanduser()
     absolute=Path(os.path.abspath(str(raw)))
     for candidate in (absolute,*absolute.parents):
-        if candidate.exists() and candidate.is_symlink():
+        if candidate.is_symlink():
             raise ValueError("symlink paths are not allowed for private memory")
     resolved=absolute.resolve(strict=False)
     root=Path(repo_root).resolve()
@@ -139,6 +139,8 @@ class EncryptedMemoryStore:
 
     def load(self):
         self._check_current_path()
+        if self.path.stat().st_size>MAX_ENCRYPTED_BYTES:
+            raise ValueError("encrypted learner snapshot exceeds size limit")
         raw=self.path.read_bytes()
         return self._decode(raw)
 
@@ -202,6 +204,8 @@ class EncryptedMemoryStore:
         backup=_safe_external_path(source,self.repo_root)
         if not backup.is_file():
             raise FileNotFoundError(backup)
+        if backup.stat().st_size>MAX_ENCRYPTED_BYTES:
+            raise ValueError("encrypted learner backup exceeds size limit")
         raw=backup.read_bytes()
         snapshot=self._decode(raw)
         self._atomic_write(self.path,raw)
