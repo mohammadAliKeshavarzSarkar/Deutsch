@@ -57,7 +57,7 @@ The repository includes 18 grammar modules, 15 vocabulary modules, a grammar pre
 
 ### Planning and retention
 
-The curriculum enumerates study sessions from dates and weekday availability, distributes integer minute budgets, and adjusts weights using reviewed evidence. Retention uses a 1/3/7/14/28-day review sequence with study-day scheduling and safeguards against false mastery. Anki export supports rights-aware TSV output; real import and learner pilots remain pending.
+The curriculum enumerates study sessions from dates and weekday availability, distributes integer minute budgets, and adjusts weights using reviewed evidence. Retention uses a 1/3/7/14/28-day review sequence with study-day scheduling and safeguards against false mastery. S14 adds an optional encrypted local snapshot adapter with a caller-managed key, revision checks and encrypted backup/restore/delete; it is not automatically connected to the tutor UI. Anki export supports rights-aware TSV output; real import and learner pilots remain pending.
 
 ### Textbook retrieval and activation
 
