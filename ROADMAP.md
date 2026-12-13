@@ -1,2 +1,17 @@
 # Master Plan v0.8 — roadmap
 S01–S02 foundations implemented; official source re-audit pending. S03 textbooks partial (owned editions/pages/access). S04 lexicon partial (rights and data integration). S05 media partial (playback/content). S06 grammar partial (expanded lessons and audit). S07 retention partial (private storage and Anki import). S08 tutor partial (real submissions). S09 competence partial (full mocks and audio). S10 curriculum and publishing foundation implemented; adaptive tutor decisions, rendered pilots and private integration pending. S11 integration, validation and release pending. Prioritize study over engineering. No claim of production readiness.
+
+## Master Plan v0.9 — intelligence extension (approved direction)
+Retain S01–S11 and their unresolved educational acceptance gates. S11 cross-platform 99-test baseline recorded in validation/s11-ci-regression.md; real learner pilot initiated, no results yet. Expand architecture before release v1.0.
+
+| Sprint | Objective | State |
+| --- | --- | --- |
+| S12 | Deutsch Brain, explicit intent and evidence routing | Initial implementation; regression pending |
+| S13 | Hybrid RAG, provenance, source authorization, retrieval benchmark | Planned |
+| S14 | Private persistent learner memory and lifecycle | Planned |
+| S15 | German knowledge depth and source audit | Planned |
+| S16 | Tutor orchestration, grounded lesson and feedback generation | Planned |
+| S17 | AI evaluation: grounding, retrieval, linguistic and educational quality | Planned |
+| S18 | Real learner validation, release review | Planned |
+
+See architecture/brain.md for current interfaces and explicit limits. Do not equate catalogue retrieval with semantic RAG or passing tests with tutoring efficacy. No paid backend or storage provider selected. Preserve MAK, approved R8 visual direction and existing automations unchanged.
