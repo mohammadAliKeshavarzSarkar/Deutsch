@@ -101,6 +101,15 @@ class EncryptedMemoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             EncryptedMemoryStore(self.repo/"learner-records.enc",self.key,repo_root=self.repo)
 
+    def test_symlink_store_paths_are_rejected(self):
+        link=self.root/"broken-link.enc"
+        try:
+            link.symlink_to(self.root/"missing-target.enc")
+        except (OSError,NotImplementedError):
+            self.skipTest("symlink creation is not available on this runner")
+        with self.assertRaises(ValueError):
+            EncryptedMemoryStore(link,self.key,repo_root=self.repo)
+
     def test_brain_uses_loaded_snapshot_without_treating_missing_as_empty(self):
         saved=self.store.save(self.payload(),expected_revision=0)
         loaded=self.store.load()
