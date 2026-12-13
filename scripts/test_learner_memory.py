@@ -47,6 +47,10 @@ class EncryptedMemoryTests(unittest.TestCase):
         self.assertEqual(saved["revision"],1)
         self.assertEqual(self.store.load(),saved)
         self.assertTrue(self.path.is_file())
+        if os.name!="nt":
+            import stat
+            self.assertEqual(stat.S_IMODE(self.path.stat().st_mode),0o600)
+            self.assertEqual(stat.S_IMODE(self.path.parent.stat().st_mode),0o700)
         raw=self.path.read_bytes()
         self.assertTrue(raw.startswith(b"DEUTSCH-PRIVATE-MEMORY-V1\\n"))
         self.assertNotIn(b"assignment-opaque-1",raw)
