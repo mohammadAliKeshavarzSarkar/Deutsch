@@ -1,6 +1,7 @@
 import unittest
 from rag_policy import Policy,rank,search
-from rag_calibrate import CALIBRATION,TRANSFER,metrics,select
+from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate
+from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_challenge import CASES
 from rag_search import Index
 from rag_hybrid import HybridIndex
@@ -33,7 +34,7 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError): rank([],[dict(self.a,score=.9,text="altered")],Policy(.8,.04,.5))
 
     def test_calibration_sets(self):
-        ids=[r[0] for group in (CALIBRATION,TRANSFER,CASES) for r in group]
+        ids=[r[0] for group in (CALIBRATION,TRANSFER,CASES,CHALLENGE_V2) for r in group]
         queries=[r[1] for group in (CALIBRATION,TRANSFER,CASES) for r in group]
         self.assertEqual(len(set(ids)),len(ids))
         self.assertEqual(len(set(queries)),len(queries))
@@ -46,6 +47,21 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(selected[1]["recall"],1)
         self.assertEqual(selected[1]["negative_abstention"],1)
         self.assertIsNone(select([prepared[0],("n","negative",(),[],[dict(self.b,score=.95)])]))
+
+    def test_generalization_gate_fails_closed(self):
+        calibration={"recall":0.5,"negative_abstention":0.75}
+        failed={"recall":0.0,"negative_abstention":1.0}
+        gate=policy_gate(calibration,failed)
+        self.assertEqual(gate["status"],"blocked_generalization")
+        self.assertFalse(gate["production_ready"])
+        self.assertFalse(gate["brain_default_enabled"])
+
+    def test_generalization_gate_is_experimental_only(self):
+        passed=policy_gate({"recall":0.5,"negative_abstention":0.75},
+                           {"recall":0.6,"negative_abstention":0.75})
+        self.assertEqual(passed["status"],"experimental_only")
+        self.assertFalse(passed["production_ready"])
+        self.assertFalse(passed["brain_default_enabled"])
 
     def test_search_interface(self):
         idx=HybridIndex(FixtureEncoder())
