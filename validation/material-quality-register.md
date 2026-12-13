@@ -55,3 +55,22 @@ Retrieved MAK guidance in the preceding design turn; these are Git blob IDs, not
 
 ## Required record for every future revision
 Record revision/date, objective, upstream paths and revisions, artifact identifiers, changed variables, exact page/slide defects, actual checks and results, unresolved limitations, user feedback, acceptance status and next corrective action. Preserve earlier feedback; append new evidence rather than rewriting history. A rendered file is not automatically approved. Keep private learner evidence outside the public repository.
+
+## R2 production evidence — 2026-12-13
+Produced local Deutsch_R2_Workbook.pdf (14 pages) and Deutsch_R2_Companion.pptx (14 editable slides). PDF and LibreOffice slide export rendered to PNG; all 28 pages/slides inspected in overview montages, not full-size. Current MAK tree and 13 guidance files retrieved; blob IDs for previously recorded paths unchanged. Relevant excerpts and earlier guidance consulted, not a fresh full external-source audit. No MAK writes.
+
+| Level | R2 finding | Next action |
+|---|---|---|
+| Q01 | Read-only architecture maintained | Retain |
+| Q02 | Paper/Ink/Signal and Inter slide specification; PDF DejaVu Sans fallback | Resolve Inter PDF embedding; improve composition |
+| Q03 | Overview shows repetitive single-column workbook, large unused lower areas and tight transitions after answer lines; slides remain predominantly text | Refine page grid, spacing and meaningful native diagrams; inspect full size |
+| Q04 | 12 lexical units, four-paragraph original reading, two grammar concepts, model essay | Independent linguistic review and richer semantic contrasts |
+| Q05 | 120-minute sequence, writing space and separate solutions on pages 13–14 | Improve differentiated textbook page types and navigation |
+| Q06 | Nominalization and concession with case and syntax explanations | Review semantic preservation and alternatives |
+| Q07 | Collocations, examples and recall; delayed review proposed | Add learner evidence and more semantic comparisons |
+| Q08 | Formative label, no TDN conversion | Official task alignment not validated |
+| Q09 | 14-page PDF and 14-slide LibreOffice export successfully rendered; overview inspection only | Full-size QA, native PowerPoint compatibility and PDF font issue pending |
+| Q10 | Untested | Actual learner pilot |
+| Q11 | Pending user review | Do not approve template yet |
+
+No external empirical data or textbook extracts used. Local artifacts not published to GitHub. R2 is a produced pilot, not an accepted final standard.
