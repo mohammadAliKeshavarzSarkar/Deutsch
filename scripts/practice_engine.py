@@ -4,7 +4,9 @@ from pathlib import Path
 from homework_bridge import error_evidence
 from tutor import assignment_valid
 
-def practice_plan(errors, minutes, session_id):
+def practice_plan(errors, minutes, session_id, *, skill=None):
+    if skill not in (None,"grammar","vocabulary"):
+        raise ValueError("practice skill")
     if type(minutes) is not int or minutes<0:
         raise ValueError("minutes")
     if not isinstance(session_id,str) or not session_id.strip():
@@ -15,6 +17,7 @@ def practice_plan(errors, minutes, session_id):
     evidence=error_evidence(errors)
     candidates=[]
     for rows,key in ((grammar,"grammar_evidence"),(vocab,"vocabulary_evidence")):
+        if skill is not None and key != skill+"_evidence": continue
         for row in rows:
             module=row["id"]
             if module not in evidence[key]: continue
