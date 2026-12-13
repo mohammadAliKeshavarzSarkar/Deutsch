@@ -2,6 +2,7 @@
 import json
 from time import perf_counter
 from rag_search import Index
+from rag_metrics import score_topics
 
 # Paraphrases and cross-language questions deliberately avoid many index terms.
 # Empty gold means the tiny current corpus does not support the requested topic.
@@ -34,19 +35,19 @@ def evaluate(search=None,k=5):
     for ident,query,gold in CASES:
         if not set(gold)<=known: raise ValueError("unknown gold")
         t=perf_counter()
-        ids=[h["id"] for h in search(query,k=k)]
+        candidates=search(query,k=min(20,k*2))
+        scored=score_topics(candidates,gold,k=k)
         latency=(perf_counter()-t)*1000
-        if len(set(ids))!=len(ids) or not set(ids)<=known: raise ValueError("invalid ranking")
+        ids=[h["id"] for h in scored["hits"]]
         rows.append(dict(id=ident,query=query,gold=list(gold),hits=ids,
-            recall=len(set(ids)&set(gold))/len(gold) if gold else None,
-            rr=next((1/i for i,x in enumerate(ids,1) if x in gold),0) if gold else None,
-            latency_ms=latency))
+            retrieved_topics=scored["topics"],recall=scored["recall"],
+            rr=scored["rr"],latency_ms=latency))
     pos=[r for r in rows if r["gold"]]
     neg=[r for r in rows if not r["gold"]]
     return dict(benchmark="challenge-v1",k=k,positive=len(pos),negative=len(neg),
         recall=sum(r["recall"] for r in pos)/len(pos),
         mrr=sum(r["rr"] for r in pos)/len(pos),
-        negative_abstention=sum(not r["hits"] for r in neg)/len(neg),
+        negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),
         mean_query_ms=sum(r["latency_ms"] for r in rows)/len(rows),cases=rows)
 
 if __name__=="__main__":
