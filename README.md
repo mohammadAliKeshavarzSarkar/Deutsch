@@ -192,3 +192,8 @@ For handoff, start with the README and roadmap, inspect the latest commits and v
 ---
 
 **Success means a learner can understand, remember and independently use German in demanding academic contexts — not merely complete a large repository or a large number of exercises.**
+
+
+## S16 tutor orchestration prototype
+
+The Brain can assemble schema-validated local reference context packs for explanation and correction handoff. Correction retrieval maps confirmed error codes to topic IDs only; learner submissions, original spans and free-text feedback are not sent to retrieval. The packs preserve source provenance and review status, but are not generated lessons, answer keys, automatic grades or mastery decisions. Assistant-authored concept cards still require expert review.
