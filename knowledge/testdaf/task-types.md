@@ -29,3 +29,5 @@ IDs und Trainingsmethoden sind Deutsch-interne Vorschläge, keine offiziellen Be
 | S07 | Maßnahmen kritisch beurteilen | 90 s | Kritik begründen, ggf. Alternativen |
 
 Fehlerdiagnose je ID: Verständnis, Wortschatz, Grammatik, Aufgabenbezug, Zeitmanagement, Quellenverarbeitung oder Ausdruck. Nach Fehlern neue Transferaufgabe und verzögerten Nachtest zuweisen. Keine erfundenen offiziellen Items oder Vorbereitungszeiten.
+
+Audit 2026-12-13: Alle 23 IDs, Reihenfolgen und angegebenen Itemzahlen, Medienformate, Wortumfänge und Sprechzeiten mit der offiziellen Aufbau-Seite abgeglichen. H01, H02 und H05 verlangen getippte Kurzantworten. S01–S07: angegebene Sekunden sind reine Sprechzeit, nicht Vorbereitungszeit. S06 verlangt neben der Wiedergabe fremder Argumente eine eigene Stellungnahme. S07 verlangt begründete Kritik an Maßnahmen.
