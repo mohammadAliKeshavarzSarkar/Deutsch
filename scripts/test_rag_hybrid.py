@@ -1,0 +1,42 @@
+import unittest
+from rag_search import Index
+from rag_hybrid import HybridIndex, fuse, E5Encoder
+from rag_challenge import evaluate
+from tempfile import TemporaryDirectory
+from pathlib import Path
+
+class FixtureEncoder:
+    """Synthetic unit vectors for mechanics tests, never a semantic benchmark."""
+    def encode(self,texts):
+        v=[1.0]+[0.0]*383
+        return [v[:] for _ in texts]
+
+class HybridTests(unittest.TestCase):
+    def test_challenge(self):
+        r=evaluate()
+        print("RAG_CHALLENGE_LEXICAL",r["positive"],r["negative"],"Recall@5",r["recall"],"MRR@5",r["mrr"],"negative_abstention",r["negative_abstention"],"mean_ms",r["mean_query_ms"])
+        self.assertEqual((r["positive"],r["negative"]),(14,4))
+        self.assertTrue(all(0<=r[k]<=1 for k in ("recall","mrr","negative_abstention")))
+
+    def test_fusion(self):
+        idx=Index()
+        a=idx.search("G02")
+        b=idx.search("G07")
+        self.assertEqual(fuse(a,b+a)[0]["id"],"grammar:G02")
+        self.assertEqual(fuse([],[]),[])
+        with self.assertRaises(ValueError): fuse(a,a+a)
+        with self.assertRaises(ValueError): fuse(a,[dict(b[0],text="altered")])
+
+    def test_semantic_mechanics(self):
+        idx=HybridIndex(FixtureEncoder())
+        p=idx.search("Kasus",topic="G01",method="semantic")
+        self.assertEqual(p[0]["id"],"grammar:G01")
+        self.assertAlmostEqual(p[0]["score"],1)
+        self.assertEqual(idx.search("Kasus",topic="G01")[0]["method"],"hybrid_rrf")
+        self.assertEqual(idx.search("der die das"),[])
+        self.assertEqual(idx.search("G02",method="bm25")[0]["id"],"grammar:G02")
+        with self.assertRaises(ValueError): idx.search("Kasus",min_cosine=float("nan"))
+
+    def test_offline_gate(self):
+        with TemporaryDirectory() as d:
+            with self.assertRaises(FileNotFoundError): E5Encoder(Path(d)/"missing")
