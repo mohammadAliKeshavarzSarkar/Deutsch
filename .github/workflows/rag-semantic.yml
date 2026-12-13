@@ -7,6 +7,7 @@ on:
       - '.github/workflows/rag-semantic.yml'
       - 'scripts/rag_*.py'
       - 'knowledge/grammar/taxonomy.json'
+      - 'knowledge/grammar/concept-cards.json'
       - 'knowledge/vocabulary/modules.json'
       - 'knowledge/retrieval/**'
 permissions:
