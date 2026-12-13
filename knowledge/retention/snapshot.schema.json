@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mohammadAliKeshavarzSarkar/Deutsch/blob/main/knowledge/retention/snapshot.schema.json",
+  "title": "Private learner evidence snapshot",
+  "description": "Encrypted-at-rest snapshot contract. Contains reviewed evidence metadata only; never raw submissions, answer keys, credentials or direct identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "revision",
+    "created_at",
+    "updated_at",
+    "complete",
+    "errors",
+    "records",
+    "attempts",
+    "skill_evidence",
+    "grammar_evidence",
+    "vocabulary_evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "Explicit caller attestation that the snapshot contains the complete evidence scope; false must never be treated as an empty complete snapshot."
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/error"
+      }
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/retentionRecord"
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/attempt"
+      }
+    },
+    "skill_evidence": {
+      "$ref": "#/$defs/skillEvidence"
+    },
+    "grammar_evidence": {
+      "$ref": "#/$defs/grammarEvidence"
+    },
+    "vocabulary_evidence": {
+      "$ref": "#/$defs/vocabularyEvidence"
+    }
+  },
+  "$defs": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "assignment_id",
+        "confirmed",
+        "independent",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "topic": {
+          "enum": [
+            "Kasus",
+            "Flexion",
+            "Rektion",
+            "Wortstellung",
+            "Konnektor",
+            "Kollokation",
+            "Register",
+            "Kohärenz",
+            "Wortschatz",
+            "Modalität",
+            "Tempus",
+            "Relativpronomen",
+            "Passiv",
+            "Modus",
+            "Nominalstil",
+            "Attribut",
+            "Infinitiv",
+            "Kongruenz",
+            "Valenz"
+          ]
+        },
+        "assignment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "error",
+            "not_error",
+            "uncertain"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "retentionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "module",
+        "reviewed",
+        "due"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "grammar",
+            "vocabulary"
+          ]
+        },
+        "module": {
+          "enum": [
+            "G01",
+            "G02",
+            "G03",
+            "G04",
+            "G05",
+            "G06",
+            "G07",
+            "G08",
+            "G09",
+            "G10",
+            "G11",
+            "G12",
+            "G13",
+            "G14",
+            "G15",
+            "G16",
+            "G17",
+            "G18",
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "V06",
+            "V07",
+            "V08",
+            "V09",
+            "V10",
+            "V11",
+            "V12",
+            "V13",
+            "V14",
+            "V15"
+          ]
+        },
+        "reviewed": {
+          "type": "boolean"
+        },
+        "due": {
+          "type": "string",
+          "format": "date"
+        },
+        "last_review": {
+          "type": "string",
+          "format": "date"
+        },
+        "state": {
+          "enum": [
+            "unbekannt",
+            "vergessen",
+            "passiv",
+            "aktiv",
+            "gefestigt"
+          ]
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 4
+        },
+        "prior_learning": {
+          "type": "boolean"
+        },
+        "delayed_transfer_verified": {
+          "type": "boolean"
+        },
+        "streak": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lapses": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "grammar"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "module": {
+                "pattern": "^G"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "vocabulary"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "module": {
+                "pattern": "^V"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rubricEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "evidence"
+      ],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "task",
+        "mode",
+        "date",
+        "independent",
+        "timed",
+        "evidence_reviewed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task": {
+          "enum": [
+            "L01",
+            "L02",
+            "L03",
+            "L04",
+            "L05",
+            "L06",
+            "L07",
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "W01",
+            "W02",
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06",
+            "S07"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "original",
+            "official_practice"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "timed": {
+          "type": "boolean"
+        },
+        "evidence_reviewed": {
+          "type": "boolean"
+        },
+        "audio_reviewed": {
+          "type": "boolean"
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key_verified": {
+          "type": "boolean"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "rubric": {
+          "type": "object",
+          "maxProperties": 9,
+          "additionalProperties": false,
+          "properties": {
+            "task_fulfillment": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "completeness": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "structure": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "source_fidelity": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "vocabulary": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "grammar": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "comprehensibility": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "fluency": {
+              "$ref": "#/$defs/rubricEntry"
+            },
+            "pronunciation": {
+              "$ref": "#/$defs/rubricEntry"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key_verified": {
+                "const": true
+              }
+            },
+            "required": [
+              "key_verified"
+            ]
+          },
+          "then": {
+            "required": [
+              "correct",
+              "total",
+              "evidence_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "evidenceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewed"
+      ],
+      "properties": {
+        "reviewed": {
+          "type": "boolean"
+        },
+        "recurring_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overdue": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "correct"
+                ]
+              },
+              {
+                "required": [
+                  "total"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "correct",
+              "total"
+            ],
+            "properties": {
+              "correct": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "skillEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grammar": {
+          "$ref": "#/$defs/evidenceSummary"
+        },
+        "vocabulary": {
+          "$ref": "#/$defs/evidenceSummary"
+        },
+        "reading": {
+          "$ref": "#/$defs/evidenceSummary"
+        },
+        "listening": {
+          "$ref": "#/$defs/evidenceSummary"
+        },
+        "writing": {
+          "$ref": "#/$defs/evidenceSummary"
+        },
+        "speaking": {
+          "$ref": "#/$defs/evidenceSummary"
+        }
+      }
+    },
+    "grammarEvidence": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/evidenceSummary"
+      },
+      "propertyNames": {
+        "enum": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G16",
+          "G17",
+          "G18"
+        ]
+      }
+    },
+    "vocabularyEvidence": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/evidenceSummary"
+      },
+      "propertyNames": {
+        "enum": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15"
+        ]
+      }
+    }
+  }
+}
