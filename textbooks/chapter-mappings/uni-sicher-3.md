@@ -47,3 +47,18 @@ Directly inspected chapter headers pp20,34 and exercise pages29–33,40–43. St
 | US-13-C | 40–41 ex1a–b; 43 ex10 | Scientific biographies and independent production | 35–50 |
 
 All provisional; durations editorial; no publisher-key scoring. Original transfer: describe an AI research project in 100–120 words using five independently recalled research collocations. Review independently, then schedule delayed recall; do not import copyrighted vocabulary lists wholesale. No private links or licensed content reproduced.
+
+## Education and employment packages
+
+Direct inspection printed/PDF15–19,104,110–113. Education vocabulary pp8–15, exercises15–19, advertised key259; employment vocabulary104–110, exercises110–113, advertised keys263–264. Keys absent from supplied scan.
+
+| ID | Printed exercises | Objective | Estimated minutes |
+|---|---|---|---|
+| US-11-A | 15 ex2; 16 ex4; 17 ex7–8 | Education collocations and productive recall | 30–40 |
+| US-11-B | 16 ex5; 17 ex6; 17–18 ex9 | Semantic contrasts and paraphrasing | 30–40 |
+| US-11-C | 18–19 ex10a–b | Classify arguments and formulate positions | 30–40 |
+| US-32-A | 110 ex1–3; 111 ex6 | Employment compounds and collocations | 30–40 |
+| US-32-B | 111 ex4–5; 112 ex8–9 | Occupational roles, nominalization and antonyms | 35–45 |
+| US-32-C | 111 ex7; 112–113 ex10; 113 ex12 | Recruitment sequence, paraphrase and researched argument | 45–60 |
+
+For ex12 use current reliable sources, distinguish source claims from personal opinion. All six packages provisional; no publisher-key scoring. Original transfer: compare two approaches to professional development in a short argument using independently recalled collocations. Durations editorial.
