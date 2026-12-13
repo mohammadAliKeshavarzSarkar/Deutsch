@@ -34,7 +34,7 @@ class HybridTests(unittest.TestCase):
         hits=idx.search("G02",k=20,method="semantic")
         self.assertEqual(len({h["topic"] for h in hits}),len(hits))
         raw=idx.search_chunks("G02",k=20,method="semantic")
-        self.assertGreater(len(raw),len(hits))
+        self.assertLess(len({h["topic"] for h in raw}),len(raw))
         self.assertGreater(len({h["topic"] for h in raw}),0)
 
     def test_semantic_mechanics(self):
