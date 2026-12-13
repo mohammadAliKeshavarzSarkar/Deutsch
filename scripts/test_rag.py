@@ -16,6 +16,9 @@ class RagTests(unittest.TestCase):
             self.assertNotIn("answer",asdict(c))
             self.assertNotIn("prompt",asdict(c))
             self.assertTrue(c.document.startswith("knowledge/"))
+            self.assertIn("knowledge/retrieval/topic-enrichment.json",c.supplemental_documents)
+            self.assertEqual(c.retrieval_hint_status,"assistant_authored_unverified")
+            self.assertTrue(c.retrieval_text.startswith(c.topic))
         self.assertEqual(chunks,load_corpus())
 
     def test_german_unicode(self):
@@ -24,6 +27,11 @@ class RagTests(unittest.TestCase):
     def test_ranking_filters(self):
         idx=Index()
         self.assertEqual(idx.search("Adjektivdeklination")[0]["id"],"grammar:G02")
+        hint_hit=idx.search("German adjective endings")[0]
+        self.assertEqual(hint_hit["id"],"grammar:G02")
+        self.assertNotIn("retrieval_text",hint_hit)
+        self.assertNotIn("German adjective endings",hint_hit["text"])
+        self.assertEqual(idx.search("eine Entscheidung treffen",domain="vocabulary")[0]["id"],"vocabulary:V05")
         self.assertEqual(idx.search("Präpositionen",domain="vocabulary")[0]["id"],"vocabulary:V04")
         self.assertEqual(idx.search("G12",topic="G12")[0]["id"],"grammar:G12")
         self.assertEqual(idx.search("G12",domain="vocabulary"),[])
@@ -40,7 +48,7 @@ class RagTests(unittest.TestCase):
         self.assertTrue(citation_gate(hits,["grammar:G12"]))
         self.assertFalse(citation_gate(hits,["vocabulary:V01"]))
         self.assertFalse(citation_gate(hits,[]))
-        for field in ("text","revision","access","locator"):
+        for field in ("text","revision","access","locator","retrieval_hint_status"):
             with self.assertRaises(ValueError):
                 citation_gate([dict(hits[0],**{field:"altered"})],["grammar:G12"])
 
