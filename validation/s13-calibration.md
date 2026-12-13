@@ -1,81 +1,91 @@
-# S13 — Enriched corpus, semantic retrieval and calibration checkpoint
+# S13 — Retrieval corpus, topic-level benchmark and calibration checkpoint
 
-Date: 2026-12-13. Current checkpoint follows commit `f440eeaf7bdbc0c04a89a9595ca42ea63b385e4a`. The current repository architecture and roadmap were subsequently updated in `13452ced` and `0852ad18`.
+Date: 2026-12-13. Current main checkpoint: `be3a2ec804ec45a421f75601ace2f69e22d07224`.
 
-## What changed
+## Current corpus
 
-- `f55ebd8`: assistant-authored German/English retrieval phrases for all 33 current topics (18 grammar, 15 vocabulary).
-- `e1f9506`, `9380171`: allowlisted corpus loader, combined source revision hashes, exact topic coverage and metadata validation.
-- `532d22f`, `0ea34a7`: BM25 indexes search-only phrases; evidence hits omit `retrieval_text`; provenance checks validate source fields and evidence role.
-- `35e0ed1`: E5 passage embeddings use the enriched retrieval representation while tutor evidence remains the original source text.
-- `e4d9251`: challenge-v2, 45 assistant-authored queries: one positive per topic and 12 unsupported requests.
-- `c5b0eff`, `767f6aa`, `867b64a`, `73a776b`: fail-closed generalization gate, per-candidate semantic acceptance, broader calibration grid and tie-breaking.
-- `3457a54`, `894ee39`: 36-case calibration set (24 positive, 12 negative), deduplicated against challenge and diagnostic sets.
-- `f440eea`: gated-policy metrics reported for challenge-v1, transfer-v1 and challenge-v2.
-- `cc1a6fa`: retrieval scope, evidence separation and review protocol documented in `knowledge/retrieval/README.md`.
-- `13452ce`, `0852ad1`: architecture and roadmap updated.
+- 18 base grammar topics and 15 base vocabulary topics.
+- 12 assistant-authored grammar concept cards, linked to references in the IDS grammis domain.
+- 45 retrieval chunks covering 33 unique learning topics.
+- German/English search aliases for all 33 topics.
+- All concept cards and search aliases remain marked for human review; references have not been independently audited claim by claim.
+- The allowlisted loader excludes exercise prompts, solutions, learner records, private data and textbook passages.
+- Search-only aliases are used to improve BM25 and E5 candidate discovery. They are removed from returned evidence; the tutor receives source text, stable ID, locator, revision and review metadata.
+- Source identity and revision checks do not prove semantic entailment or factual correctness.
 
-The new phrases are explicitly marked `assistant_authored_unverified` / `needs_human_review`. They are search hints, not teaching definitions or citations. The corpus still has 33 source topics; this improves candidate discovery, not the depth or independent verification of the underlying German knowledge. Prompts, answers, learner data, private records and textbook passages remain excluded.
+## Topic-level measurement correction
+
+The corpus now contains more than one evidence chunk for some grammar topics. Earlier challenge scores counted chunk IDs, allowing a base module and its concept card to consume two positions in a top-five ranking. This overstated or understated topic coverage depending on the query.
+
+The current evaluators now:
+1. retrieve a wider candidate window;
+2. preserve the highest-ranked evidence chunk for each unique topic;
+3. score Recall@5 and MRR@5 over distinct topics;
+4. measure negative abstention using the unique-topic result.
+
+This is the appropriate metric for the current 33-topic coverage challenge. It is not a measure of answer correctness.
 
 ## Actual offline model comparison
 
-Workflow: [Offline semantic retrieval benchmark run 49148018821](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49148018821), job 151188154442. The pinned multilingual-E5-small model ran locally on CPU; no hosted inference API was used.
+Workflow: [Offline semantic retrieval benchmark run 49149678061](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49149678061), job 151193453063. The pinned multilingual-E5-small model was provisioned for local CPU inference. No hosted inference API was used.
 
 ### Challenge-v1 — 14 positive, 4 unsupported queries
 
 | Method | Recall@5 | MRR@5 | Negative abstention |
 | --- | ---: | ---: | ---: |
 | BM25 | 0.6071 | 0.5595 | 0.5000 |
-| Semantic E5 | 0.7857 | 0.7024 | 0.5000 |
-| RRF hybrid | 0.7857 | 0.7107 | 0.5000 |
-| Gated policy | 0.7857 | 0.6250 | 0.5000 |
+| Semantic E5 | 0.7857 | 0.7143 | 0.5000 |
+| RRF hybrid | 0.7857 | 0.7202 | 0.5000 |
 
 ### Challenge-v2 — 33 positive, 12 unsupported queries; all 33 topics covered
 
 | Method | Recall@5 | MRR@5 | Negative abstention |
 | --- | ---: | ---: | ---: |
-| BM25 | 0.4545 | 0.3571 | 0.6667 |
-| Semantic E5 | 0.8182 | 0.5081 | 0.8333 |
-| RRF hybrid | 0.8182 | 0.5500 | 0.5833 |
-| Gated policy | 0.7879 | 0.5566 | 0.8333 |
+| BM25 | 0.4848 | 0.3914 | 0.5833 |
+| Semantic E5 | 0.8182 | 0.6071 | 0.8333 |
+| RRF hybrid | 0.7273 | 0.5035 | 0.5833 |
 
-Mean per-query latency on this CPU CI runner was approximately 0.07–0.10 ms for BM25, 14–16 ms for semantic E5, and 16–17 ms for RRF. These figures are environment-specific. Model initialization and dependency provisioning add several seconds.
+Mean per-query latency on this CPU CI runner for challenge-v2 was approximately 0.19 ms for BM25, 18.23 ms for semantic E5, and 21.69 ms for RRF. These are environment-specific measurements; model initialization and dependency provisioning add several seconds.
 
-RRF has the same recall as semantic retrieval on challenge-v2 but materially worse negative abstention. The gated policy trades a small amount of recall for stronger abstention. No result proves factual entailment.
+Semantic E5 is the strongest of the three on this assistant-authored challenge. RRF did not improve semantic retrieval and had weaker negative abstention. Do not select RRF merely because it combines two ranked lists.
 
-## Calibration and policy gate
+## Gated policy calibration
 
-The policy was selected on a separate 36-case calibration set, not by optimizing against challenge-v2.
+The gated policy was calibrated on a separate 36-case set (24 positive and 12 unsupported requests), then evaluated on the frozen challenge and a previously inspected diagnostic set.
 
 Selected parameters:
 - semantic acceptance floor: `0.80`
-- relative score band: `0.04`
+- relative score band: `0.02`
 - lexical reranking weight: `0.50`
 
 | Set | Recall@5 | MRR@5 | Negative abstention |
 | --- | ---: | ---: | ---: |
-| Calibration (36 cases) | 0.9167 | 0.7049 | 0.7500 |
-| Challenge-v1 | 0.7857 | 0.6250 | 0.5000 |
-| Transfer-v1 diagnostic (12 cases) | 0.5000 | 0.2750 | 0.7500 |
-| Challenge-v2 (45 cases) | 0.7879 | 0.5566 | 0.8333 |
+| Calibration (36 cases) | 0.8750 | 0.7431 | 0.7500 |
+| Challenge-v1 (18 cases) | 0.7500 | 0.7500 | 0.5000 |
+| Transfer-v1 diagnostic (12 cases) | 0.6875 | 0.5729 | 0.7500 |
+| Challenge-v2 (45 cases) | 0.8182 | 0.6056 | 0.8333 |
 
-The run returned `status=experimental_only`, `calibration_passed=true`, and `generalization_passed=true`. Critically, it also returned `production_ready=false` and `brain_default_enabled=false`. Transfer-v1 had already been inspected during development and is now diagnostic, not a blind holdout. Challenge-v2 is also assistant-authored and not independently labelled; passing it is only a provisional gate.
+The workflow returned `status=experimental_only`, `calibration_passed=true` and `generalization_passed=true`. It also explicitly returned `production_ready=false` and `brain_default_enabled=false`.
+
+Challenge-v2 and calibration judgments are assistant-authored, not independently labelled by German-language experts. Transfer-v1 was inspected during development and is diagnostic, not a blind holdout. These scores are preliminary retrieval signals, not evidence of linguistic correctness, citation entailment or educational effectiveness.
 
 ## Regression evidence
 
-[Deutsch regression run 49148018745](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49148018745), tested commit `f440eeaf7bdbc0c04a89a9595ca42ea63b385e4a):
-- Ubuntu: 134/134 tests passed.
-- Windows: 134/134 tests passed.
-- Both repository validators: 86 references, 18 grammar modules, 15 vocabulary modules, 2 schemas, 42 vocabulary packages.
+[Deutsch regression run 49149764144](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49149764144), tested current code revision `be3a2ec804ec45a421f75601ace2f69e22d07224):
+- Ubuntu: 140/140 tests passed.
+- Windows: 140/140 tests passed.
+- Both repository validators passed.
+- Both runs reported 86 references, 18 grammar modules, 15 vocabulary modules, 2 schemas, 42 vocabulary packages, 45 retrieval chunks and 12 concept cards.
 
-## Current decision and remaining work
+The small development benchmark still reports Recall@5 and MRR@5 of 1.0; its 14 queries closely match indexed terminology and must not be used as evidence of generalization.
 
-- Keep the gated policy experimental. Do not enable semantic or hybrid retrieval as the Brain default yet.
-- Keep Brain's current lexical path unchanged.
-- Have a qualified German reviewer audit the 33 topic-hint sets and the existing grammar/vocabulary prototype content.
-- Add source-backed explanatory concept cards with examples, counterexamples and contrasts; preserve source and rights metadata. Do not index commercial textbook text or answer keys.
-- Build a larger independently reviewed benchmark, including ambiguous and adversarial queries; evaluate citation entailment separately from source identity.
-- Revisit cross-encoder reranking only after corpus depth and evaluation quality improve.
-- S14 private learner memory remains separate and planned; no private learner records are stored in Git.
+## Current decision
 
-MAK was read-only. No MAK repository changes, learner materials, private records, or existing automations were modified.
+- Keep semantic and gated retrieval experimental. Brain continues using its existing lexical route by default.
+- Do not mark the concept cards or retrieval aliases linguistically verified until a qualified reviewer audits them against the referenced IDS grammis material.
+- Build a larger independently authored and reviewed benchmark with paraphrases, morphology, ambiguity, adversarial negatives and out-of-domain requests.
+- Evaluate citation entailment separately from source identity and retrieval relevance.
+- Expand source-backed knowledge depth across the remaining grammar topics and vocabulary modules without copying copyrighted textbook passages or answer keys.
+- Only after these steps, consider cross-encoder reranking and S14 private learner memory. Keep private learner records outside Git; no storage provider has been selected.
+
+MAK remained read-only. No private learner records, textbook passages, MAK files or existing automations were modified.
