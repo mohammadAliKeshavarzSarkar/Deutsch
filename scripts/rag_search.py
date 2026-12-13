@@ -10,7 +10,7 @@ STOP=set("der die das den dem des ein eine einer einem einen eines und oder in i
 
 def tokens(text):
     if not isinstance(text,str): raise ValueError("text")
-    return [t for t in re.findall(r"[^\\W_]+",unicodedata.normalize("NFC",text).casefold())
+    return [t for t in re.findall(r"[^\W_]+",unicodedata.normalize("NFC",text).casefold())
             if t not in STOP]
 
 class Index:
