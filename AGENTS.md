@@ -1,0 +1,2 @@
+# Agent guidance
+Read README, ROADMAP, standards/educational-quality.md, standards/source-integrity.md, then skills/deutsch-learning/SKILL.md and the relevant module in skills/catalog.md. Current user instructions prevail. Teach in German; simplify German before switching languages. Never invent book pages, keys, media or scores. Keep learner records private. Load MAK references for production. Do not modify MAK or automations without separate authorization.
