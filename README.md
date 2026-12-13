@@ -111,7 +111,7 @@ Clone the repository and use Python 3 with the dependencies required by the scri
 ```bash
 git clone https://github.com/mohammadAliKeshavarzSarkar/Deutsch.git
 cd Deutsch
-python -m pip install jsonschema
+python -m pip install -r requirements.txt
 python -m unittest discover -s scripts -v
 python scripts/validate_repository.py
 ```
