@@ -23,9 +23,8 @@ def review(record, rating, today, study_days=(2,3,4,5)):
         stage=min(4,max(0,stage+(2 if rating=="easy" else 1)))
         r["streak"]=r.get("streak",0)+1
         r["state"]="aktiv"
-        # Mastery requires independently recorded delayed transfer evidence.
-        if r.get("delayed_transfer_verified") and r["streak"]>=2 and stage>=2:
-            r["state"]="gefestigt"
+        # A self-rating or legacy boolean alone cannot establish mastery.
+        r["delayed_transfer_verified"]=False
         r["prior_learning"]=True
     if rating in ("again","hard"): r["delayed_transfer_verified"]=False
     due=today+timedelta(days=INTERVALS[stage])
@@ -36,3 +35,37 @@ def queue(records,today,limit):
     if limit<0: raise ValueError("limit")
     date.fromisoformat(today)
     return sorted((r for r in records if r["due"]<=today),key=lambda r:(r["due"],-r.get("lapses",0),r["id"]))[:limit]
+
+
+def transfer_review(record, initial, transfer, today, study_days=(2,3,4,5)):
+    """Apply a reviewer-attested delayed transfer; seven days is a local heuristic.
+
+    Both events refer to the same retention item. Review attestations must come
+    from a trusted reviewer; this function does not grade language or authenticate
+    reviewers. Keep source evidence privately. Ordinary reviews cannot set mastery.
+    """
+    day=date.fromisoformat(today)
+    ident=record.get("id")
+    module=record.get("module")
+    if record.get("reviewed") is not True or not all(isinstance(x,str) and x.strip() for x in (ident,module)):
+        raise ValueError("reviewed retention item required")
+    for event in (initial,transfer):
+        if event.get("item_id")!=ident or event.get("module")!=module:
+            raise ValueError("transfer item mismatch")
+        if not all(event.get(k) is True for k in ("reviewed","independent","unaided","correct")):
+            raise ValueError("transfer requires reviewed independent unaided success")
+        if not all(isinstance(event.get(k),str) and event[k].strip() for k in ("assignment_id","context")):
+            raise ValueError("transfer provenance")
+    if initial["assignment_id"]==transfer["assignment_id"] or initial["context"].strip().casefold()==transfer["context"].strip().casefold() or transfer.get("novel_context_verified") is not True:
+        raise ValueError("new assignment and context required")
+    start=date.fromisoformat(initial["date"])
+    end=date.fromisoformat(transfer["date"])
+    last=date.fromisoformat(record["last_review"])
+    due=date.fromisoformat(record["due"])
+    if end!=day or (end-start).days<7 or not start<=last<end or due>end:
+        raise ValueError("delayed transfer chronology")
+    result=review(record,"good",today,study_days)
+    if result["stage"]>=2 and result["streak"]>=2:
+        result["delayed_transfer_verified"]=True
+        result["state"]="gefestigt"
+    return result
