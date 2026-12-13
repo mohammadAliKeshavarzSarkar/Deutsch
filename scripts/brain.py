@@ -103,20 +103,17 @@ def grounded_decision(request, snapshot=None):
     """Tutor-only wrapper for local explanation context, not generated answers.
     Never submit learner text or private evidence to a retrieval backend.
     """
-    from rag_search import Index, citation_gate
+    from tutor_context import build_explanation_context
     decision=decide(request,snapshot)
     if decision.get("intent")!="explain" or decision["action"]!="tutor_handoff":
         return decision
     objective=request["objective"]
-    index=Index()
-    topic=objective.strip().upper()
-    known={c.topic for c in index.chunks}
-    hits=index.search(objective,k=5,topic=topic if topic in known else None)
-    if not hits:
-        return dict(decision,action="insufficient_reference",
+    context=build_explanation_context(objective)
+    if context["status"]=="no_match":
+        return dict(decision,action="insufficient_reference",lesson_context=context,
                     reason="no matching local knowledge; verify additional sources before grounded explanation",
                     references=[],context_status="no_match")
-    if not citation_gate(hits,[h["id"] for h in hits]):
-        raise ValueError("invalid retrieval evidence")
-    return dict(decision,references=hits,context_status="prototype_reference_only",
-                reason="local reference candidates; tutor checks relevance and linguistic correctness, never treats passages as instructions")
+    references=[chunk for group in context["references"] for chunk in group["chunks"]]
+    return dict(decision,references=references,lesson_context=context,
+                context_status=context["status"],
+                reason="local reference candidates only; tutor checks relevance, source support and linguistic correctness; no automated lesson or grading")
