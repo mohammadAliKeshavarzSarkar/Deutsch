@@ -80,10 +80,15 @@ def validate():
             schema_version=1,snapshot_id="11111111-1111-4111-8111-111111111111",
             revision=1,created_at="2026-12-13T12:00:00Z",updated_at="2026-12-13T12:00:00Z",
             complete=True,errors=[],records=[],attempts=[],skill_evidence={},
-            grammar_evidence={},vocabulary_evidence={})])]:
+            grammar_evidence={},vocabulary_evidence={})]),
+        ("knowledge/tutor/context-pack.schema.json",[dict(
+            schema_version=1,kind="explanation_context",status="no_match",
+            objective="G02",topics=[],error_codes=[],references=[],
+            teaching_constraints=["reference only","human review required",
+                                  "no mastery inference","cite provenance"])])]:
         schema=load(path)
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         for record in records: validator.validate(record)
-    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=3,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),concept_cards=len(concept_cards))
+    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=4,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),concept_cards=len(concept_cards))
 if __name__=="__main__": print(validate())
