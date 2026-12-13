@@ -15,3 +15,6 @@ MAK is a read-only upstream dependency. All German-specific adaptations belong i
 
 ## Material improvement record
 Before revising or producing learning materials, read [the material quality register](validation/material-quality-register.md). Append actual revision evidence, defects, user feedback and next actions after each iteration. Distinguish verified checks from explicit user acceptance; never silently promote proposals to approved standards.
+
+## Approved Deutsch visual direction
+Use R8 editorial layout as the approved visual reference: MAK Paper/Ink/Signal, Inter, consistent margins and alignment, selective German prose justification and hyphenation, functional accents only. No decorative vertical left-side bars, including inset bars. Preserve this direction unless the user requests a change. Visual approval is not pedagogical or technical release approval.
