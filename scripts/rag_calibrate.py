@@ -65,7 +65,7 @@ def metrics(prepared,policy):
 
 def select(prepared):
     candidates=[]
-    for accept,band,weight in product((.78,.80,.82,.84,.86,.88,.90),(.02,.04,.06),(0,.25,.5)):
+    for accept,band,weight in product((.76,.78,.80,.82,.84,.86,.88,.90),(.02,.04,.08,.12,.20,.35,.60),(0,.25,.5)):
         policy=Policy(accept,band,weight)
         result=metrics(prepared,policy)
         if result["negative_abstention"]>=.75 and result["recall"]>=.5:
