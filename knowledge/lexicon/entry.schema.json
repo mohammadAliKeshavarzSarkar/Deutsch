@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "required": [
+    "lemma",
+    "pos",
+    "sense",
+    "grammar",
+    "collocations",
+    "example",
+    "recall",
+    "origin",
+    "verification"
+  ],
+  "properties": {
+    "lemma": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos": {
+      "enum": [
+        "noun",
+        "verb",
+        "adjective",
+        "adverb",
+        "phrase"
+      ]
+    },
+    "sense": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grammar": {
+      "type": "object"
+    },
+    "collocations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "example": {
+      "type": "string"
+    },
+    "recall": {
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "original",
+        "external"
+      ]
+    },
+    "verification": {
+      "enum": [
+        "unverified",
+        "verified"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "version",
+          "license",
+          "attribution",
+          "field"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "external"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
