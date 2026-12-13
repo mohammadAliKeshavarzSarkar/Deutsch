@@ -47,6 +47,24 @@ def validate():
         duration=chapter["duration_estimate_minutes"]
         low, high=duration["min"], duration["max"]
         require(type(low) is int and type(high) is int and 0<low<=high,"grammar catalogue duration")
+    vocabulary_catalogue=load("textbooks/chapter-mappings/vocabulary-catalogue.json")
+    packages=vocabulary_catalogue["packages"]
+    topics=("11","12","13","21","22","23","24","25","31","32","33","34","35","41")
+    require(len(packages)==42 and {p["id"] for p in packages}==
+            {f"US-{t}-{s}" for t in topics for s in "ABC"},"vocabulary package coverage")
+    require(vocabulary_catalogue["isbn"] is None,"unconfirmed vocabulary ISBN")
+    for p in packages:
+        require(p["topic"]==p["id"][3]+"."+p["id"][4],"vocabulary topic identity")
+        require(p["printed_exercises"].strip() and p["objective"].strip(),"vocabulary locators")
+        require(p["vocabulary_modules"] and set(p["vocabulary_modules"])<=set(vs),"vocabulary module references")
+        require(all(p[k] is False for k in ("runtime_ready","edition_confirmed","authorized_access","key_inspected")),"vocabulary attestation")
+        low,high=(p["duration_estimate_minutes"][k] for k in ("min","max"))
+        require(type(low) is int and type(high) is int and 0<low<=high<=60,"vocabulary duration")
+    import hashlib
+    source=(ROOT/vocabulary_catalogue["source_register"]).resolve()
+    require(source.is_relative_to(ROOT) and source.is_file(),"vocabulary source register")
+    raw=source.read_bytes().replace(b"\r\n",b"\n")
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==vocabulary_catalogue["source_blob"],"stale vocabulary catalogue")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
         ("knowledge/retention/private-record.schema.json",[dict(id="fixture",kind="grammar",state="aktiv",stage=0,due="2026-12-17")])]:
@@ -54,5 +72,5 @@ def validate():
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         for record in records: validator.validate(record)
-    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=2)
+    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=2,vocabulary_packages=len(packages))
 if __name__=="__main__": print(validate())
