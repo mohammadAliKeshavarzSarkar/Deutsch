@@ -91,8 +91,9 @@ class EncryptedMemoryStore:
         return generate_key()
 
     def _check_current_path(self):
-        if self.path.is_symlink():
-            raise ValueError("memory path became a symlink")
+        for candidate in (self.path,*self.path.parents):
+            if candidate.is_symlink():
+                raise ValueError("memory path became a symlink")
         if self.path.exists() and not self.path.is_file():
             raise ValueError("memory path must be a file")
 
