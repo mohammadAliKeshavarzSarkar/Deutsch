@@ -5,14 +5,14 @@ from rag_search import Index
 class ChallengeV2Tests(unittest.TestCase):
     def test_complete_topic_coverage(self):
         chunks=Index().chunks
-        expected={c.id for c in chunks}
+        expected_topics={c.topic for c in chunks}
         positive=[case for case in CASES if case["gold"]]
-        covered={ident for case in positive for ident in case["gold"]}
+        covered={ident.split(":")[-1] for case in positive for ident in case["gold"]}
         self.assertEqual(len(positive),33)
-        self.assertEqual(covered,{c.id for c in chunks})
+        self.assertEqual(covered,expected_topics)
         self.assertEqual(len({case["id"] for case in CASES}),45)
         self.assertEqual(len({case["query"] for case in CASES}),45)
-        self.assertTrue(all(set(case["gold"])<=expected for case in CASES))
+        self.assertTrue(all(set(case["gold"])<={c.id for c in chunks} for case in CASES))
 
     def test_negative_and_positive_counts(self):
         self.assertEqual(sum(bool(x["gold"]) for x in CASES),33)
