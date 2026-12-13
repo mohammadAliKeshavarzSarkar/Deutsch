@@ -1,0 +1,2 @@
+# Educational quality
+German-first B2–C1 recovery; diagnose before assuming mastery. Define objectives, explain mechanisms, model examples, practice independently, correct with reasons, require transfer and delayed recall. Cover Lesen, Hören, Schreiben, Sprechen. Separate original exercises from official tasks. Do not equate PDF delivery with learning. Use academic and everyday contexts; adjust workload from actual performance. Assess with transparent rubrics, not invented official scores.
