@@ -76,6 +76,8 @@ def validate():
     chunk_audit=audit_corpus()
     require(chunk_audit["chunk_count"]==81 and chunk_audit["topic_count"]==33 and chunk_audit["concept_card_count"]==12,"retrieval chunk audit")
     retrieval_hints=load("knowledge/retrieval/topic-enrichment.json")
+    from tutor_context import build_explanation_context
+    tutor_context_fixture=build_explanation_context("G02")
     require(len(retrieval_hints["topics"])==len(g)+len(v),"retrieval hint topic coverage")
     for path, records in [
         ("knowledge/lexicon/entry.schema.json",load("knowledge/lexicon/examples.json")),
@@ -84,10 +86,11 @@ def validate():
             schema_version=1,snapshot_id="11111111-1111-4111-8111-111111111111",
             revision=1,created_at="2026-12-13T12:00:00Z",updated_at="2026-12-13T12:00:00Z",
             complete=True,errors=[],records=[],attempts=[],skill_evidence={},
-            grammar_evidence={},vocabulary_evidence={})])]:
+            grammar_evidence={},vocabulary_evidence={})]),
+        ("knowledge/tutor/context-pack.schema.json",[tutor_context_fixture])]:
         schema=load(path)
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         for record in records: validator.validate(record)
-    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=3,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),retrieval_topics=chunk_audit["topic_count"],concept_cards=len(concept_parents),hint_carriers=chunk_audit["hint_carriers"],chunking_version=chunk_audit["chunking_version"])
+    return dict(references=refs,grammar=len(g),vocabulary=len(v),schemas=4,vocabulary_packages=len(packages),retrieval_chunks=len(corpus),retrieval_topics=chunk_audit["topic_count"],concept_cards=len(concept_parents),hint_carriers=chunk_audit["hint_carriers"],chunking_version=chunk_audit["chunking_version"])
 if __name__=="__main__": print(validate())

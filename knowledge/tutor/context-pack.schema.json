@@ -200,7 +200,10 @@
           }
         },
         "retrieval_hint_status": {
-          "const": "assistant_authored_unverified"
+          "enum": [
+            "assistant_authored_unverified",
+            "not_applied"
+          ]
         },
         "language": {
           "const": "de"

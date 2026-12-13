@@ -10,7 +10,7 @@ class RagTests(unittest.TestCase):
     def test_corpus(self):
         chunks=load_corpus()
         self.assertEqual(len(chunks),81)
-        self.assertEqual(len({c.id for c in chunks}),45)
+        self.assertEqual(len({c.id for c in chunks}),81)
         for c in chunks:
             self.assertEqual(c.access,"public")
             self.assertEqual(c.chunking_version,CHUNKING_VERSION)
