@@ -44,7 +44,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 45,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-002",
@@ -67,7 +72,12 @@
       "grammar_modules": [
         "G07",
         "G08"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 35,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-003",
@@ -95,7 +105,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 40,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-004",
@@ -123,7 +138,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 35,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-005",
@@ -151,7 +171,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 40,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-006",
@@ -179,7 +204,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 35,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-007",
@@ -208,7 +238,12 @@
       "grammar_modules": [
         "G07",
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 40,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-008",
@@ -231,7 +266,12 @@
       "grammar_modules": [
         "G07",
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 35,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-009",
@@ -253,7 +293,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G11"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 35,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-010",
@@ -281,7 +326,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G11"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 40,
+        "max": 50,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-011",
@@ -309,7 +359,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G11"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 40,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-012",
@@ -337,7 +392,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G11"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 40,
+        "max": 50,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-013",
@@ -365,7 +425,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G11"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 35,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-014",
@@ -387,7 +452,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 45,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-015",
@@ -409,7 +479,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 45,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-016",
@@ -431,7 +506,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 40,
+        "max": 50,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-017",
@@ -453,7 +533,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 40,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-018",
@@ -475,7 +560,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 40,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-019",
@@ -497,7 +587,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 35,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-020",
@@ -519,7 +614,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-021",
@@ -541,7 +641,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-022",
@@ -563,7 +668,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-023",
@@ -585,7 +695,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-024",
@@ -607,7 +722,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-025",
@@ -629,7 +749,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-026",
@@ -652,7 +777,12 @@
       "grammar_modules": [
         "G03",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-027",
@@ -674,7 +804,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-028",
@@ -696,7 +831,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-029",
@@ -718,7 +858,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-030",
@@ -740,7 +885,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-031",
@@ -768,6 +918,11 @@
         "printed_page": 87,
         "pdf_page": 86,
         "exercise_numbers": "2,3,4"
+      },
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
       }
     },
     {
@@ -790,7 +945,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G04"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-033",
@@ -812,7 +972,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G04"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-034",
@@ -834,7 +999,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G04"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-035",
@@ -856,7 +1026,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G04"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-036",
@@ -878,7 +1053,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G06"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-037",
@@ -900,7 +1080,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G06"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-038",
@@ -922,7 +1107,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G06"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-039",
@@ -944,7 +1134,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G06"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-040",
@@ -966,7 +1161,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G06"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-041",
@@ -988,7 +1188,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G05"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-042",
@@ -1011,7 +1216,12 @@
       "grammar_modules": [
         "G05",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-043",
@@ -1034,7 +1244,12 @@
       "grammar_modules": [
         "G05",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-044",
@@ -1057,7 +1272,12 @@
       "grammar_modules": [
         "G04",
         "G10"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-045",
@@ -1080,7 +1300,12 @@
       "grammar_modules": [
         "G04",
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-046",
@@ -1103,7 +1328,12 @@
       "grammar_modules": [
         "G04",
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-047",
@@ -1125,7 +1355,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G01"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-048",
@@ -1147,7 +1382,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G01"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-049",
@@ -1170,7 +1410,12 @@
       "grammar_modules": [
         "G01",
         "G12"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-050",
@@ -1192,7 +1437,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G01"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-051",
@@ -1214,7 +1464,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G01"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-052",
@@ -1237,7 +1492,12 @@
       "grammar_modules": [
         "G01",
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-053",
@@ -1265,6 +1525,11 @@
         "printed_page": 141,
         "pdf_page": 140,
         "exercise_numbers": "2,3,5"
+      },
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
       }
     },
     {
@@ -1288,7 +1553,12 @@
       "grammar_modules": [
         "G01",
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-055",
@@ -1310,7 +1580,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G02"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-056",
@@ -1332,7 +1607,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G02"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-057",
@@ -1354,7 +1634,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G02"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-058",
@@ -1376,7 +1661,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G13"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-059",
@@ -1399,7 +1689,12 @@
       "grammar_modules": [
         "G11",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-060",
@@ -1422,7 +1717,12 @@
       "grammar_modules": [
         "G11",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-061",
@@ -1445,7 +1745,12 @@
       "grammar_modules": [
         "G11",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-062",
@@ -1467,7 +1772,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G08"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-063",
@@ -1494,6 +1804,11 @@
         "printed_page": 167,
         "pdf_page": 166,
         "exercise_numbers": "1,3,4,5"
+      },
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
       }
     },
     {
@@ -1516,7 +1831,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G08"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-065",
@@ -1543,6 +1863,11 @@
         "printed_page": 171,
         "pdf_page": 170,
         "exercise_numbers": "1,3,4,5"
+      },
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
       }
     },
     {
@@ -1565,7 +1890,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G08"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-067",
@@ -1587,7 +1917,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G14"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-068",
@@ -1614,6 +1949,11 @@
         "printed_page": 177,
         "pdf_page": 176,
         "exercise_numbers": "2,4,5,6"
+      },
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
       }
     },
     {
@@ -1637,7 +1977,12 @@
       "grammar_modules": [
         "G08",
         "G14"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-070",
@@ -1659,7 +2004,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G09"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-071",
@@ -1681,7 +2031,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G09"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-072",
@@ -1708,6 +2063,11 @@
         "printed_page": 185,
         "pdf_page": 184,
         "exercise_numbers": "2,3,4,6"
+      },
+      "duration_minutes": {
+        "min": 30,
+        "max": 45,
+        "status": "estimate"
       }
     },
     {
@@ -1730,7 +2090,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G08"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-074",
@@ -1752,7 +2117,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G07"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-075",
@@ -1774,7 +2144,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-076",
@@ -1796,7 +2171,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G03"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-077",
@@ -1819,7 +2199,12 @@
       "grammar_modules": [
         "G07",
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-078",
@@ -1842,7 +2227,12 @@
       "grammar_modules": [
         "G15",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-079",
@@ -1865,7 +2255,12 @@
       "grammar_modules": [
         "G15",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-080",
@@ -1887,7 +2282,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G17"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-081",
@@ -1909,7 +2309,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-082",
@@ -1932,7 +2337,12 @@
       "grammar_modules": [
         "G12",
         "G16"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-083",
@@ -1954,7 +2364,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G13"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-084",
@@ -1977,7 +2392,12 @@
       "grammar_modules": [
         "G08",
         "G12"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-085",
@@ -2000,7 +2420,12 @@
       "grammar_modules": [
         "G08",
         "G12"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-086",
@@ -2023,7 +2448,12 @@
       "grammar_modules": [
         "G08",
         "G12"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-087",
@@ -2045,7 +2475,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G18"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     },
     {
       "id": "GA-088",
@@ -2068,7 +2503,12 @@
       "grammar_modules": [
         "G16",
         "G18"
-      ]
+      ],
+      "duration_minutes": {
+        "min": 25,
+        "max": 60,
+        "status": "estimate"
+      }
     }
   ],
   "module_mapping_status": "editorial provisional; topic alignment only, not mastery evidence"
