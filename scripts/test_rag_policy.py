@@ -61,6 +61,14 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(selected[1]["negative_abstention"],1)
         self.assertIsNone(select([prepared[0],("n","negative",(),[],[dict(self.b,score=.95)])]))
 
+    def test_selection_prefers_wider_band_when_metrics_tie(self):
+        prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.90)]),
+                  ("n","negative",(),[],[dict(self.b,score=.70)])]
+        policy,_=select(prepared)
+        self.assertEqual(policy.accept,.76)
+        self.assertEqual(policy.band,.60)
+        self.assertEqual(policy.lexical_weight,0)
+
     def test_generalization_gate_fails_closed(self):
         calibration={"recall":0.5,"negative_abstention":0.75}
         failed={"recall":0.0,"negative_abstention":1.0}
