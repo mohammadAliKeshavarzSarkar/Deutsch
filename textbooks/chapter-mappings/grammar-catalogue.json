@@ -41,7 +41,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07"
+      ]
     },
     {
       "id": "GA-002",
@@ -60,7 +63,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07",
+        "G08"
+      ]
     },
     {
       "id": "GA-003",
@@ -85,7 +92,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07"
+      ]
     },
     {
       "id": "GA-004",
@@ -110,7 +120,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07"
+      ]
     },
     {
       "id": "GA-005",
@@ -135,7 +148,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07"
+      ]
     },
     {
       "id": "GA-006",
@@ -160,7 +176,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07"
+      ]
     },
     {
       "id": "GA-007",
@@ -185,7 +204,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07",
+        "G17"
+      ]
     },
     {
       "id": "GA-008",
@@ -204,7 +227,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07",
+        "G17"
+      ]
     },
     {
       "id": "GA-009",
@@ -223,7 +250,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11"
+      ]
     },
     {
       "id": "GA-010",
@@ -248,7 +278,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11"
+      ]
     },
     {
       "id": "GA-011",
@@ -273,7 +306,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11"
+      ]
     },
     {
       "id": "GA-012",
@@ -298,7 +334,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11"
+      ]
     },
     {
       "id": "GA-013",
@@ -323,7 +362,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11"
+      ]
     },
     {
       "id": "GA-014",
@@ -342,7 +384,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G10"
+      ]
     },
     {
       "id": "GA-015",
@@ -361,7 +406,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G10"
+      ]
     },
     {
       "id": "GA-016",
@@ -380,7 +428,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G10"
+      ]
     },
     {
       "id": "GA-017",
@@ -399,7 +450,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G10"
+      ]
     },
     {
       "id": "GA-018",
@@ -418,7 +472,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G10"
+      ]
     },
     {
       "id": "GA-019",
@@ -437,7 +494,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G10"
+      ]
     },
     {
       "id": "GA-020",
@@ -456,7 +516,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-021",
@@ -475,7 +538,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-022",
@@ -494,7 +560,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-023",
@@ -513,7 +582,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-024",
@@ -532,7 +604,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-025",
@@ -551,7 +626,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-026",
@@ -570,7 +648,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03",
+        "G16"
+      ]
     },
     {
       "id": "GA-027",
@@ -589,7 +671,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-028",
@@ -608,7 +693,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-029",
@@ -627,7 +715,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-030",
@@ -646,7 +737,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-031",
@@ -665,7 +759,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01",
+        "G04"
+      ]
     },
     {
       "id": "GA-032",
@@ -684,7 +782,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04"
+      ]
     },
     {
       "id": "GA-033",
@@ -703,7 +804,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04"
+      ]
     },
     {
       "id": "GA-034",
@@ -722,7 +826,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04"
+      ]
     },
     {
       "id": "GA-035",
@@ -741,7 +848,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04"
+      ]
     },
     {
       "id": "GA-036",
@@ -760,7 +870,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G06"
+      ]
     },
     {
       "id": "GA-037",
@@ -779,7 +892,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G06"
+      ]
     },
     {
       "id": "GA-038",
@@ -798,7 +914,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G06"
+      ]
     },
     {
       "id": "GA-039",
@@ -817,7 +936,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G06"
+      ]
     },
     {
       "id": "GA-040",
@@ -836,7 +958,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G06"
+      ]
     },
     {
       "id": "GA-041",
@@ -855,7 +980,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G05"
+      ]
     },
     {
       "id": "GA-042",
@@ -874,7 +1002,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G05",
+        "G16"
+      ]
     },
     {
       "id": "GA-043",
@@ -893,7 +1025,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G05",
+        "G16"
+      ]
     },
     {
       "id": "GA-044",
@@ -912,7 +1048,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04",
+        "G10"
+      ]
     },
     {
       "id": "GA-045",
@@ -931,7 +1071,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04",
+        "G07"
+      ]
     },
     {
       "id": "GA-046",
@@ -950,7 +1094,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G04",
+        "G07"
+      ]
     },
     {
       "id": "GA-047",
@@ -969,7 +1117,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01"
+      ]
     },
     {
       "id": "GA-048",
@@ -988,7 +1139,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01"
+      ]
     },
     {
       "id": "GA-049",
@@ -1007,7 +1161,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01",
+        "G12"
+      ]
     },
     {
       "id": "GA-050",
@@ -1026,7 +1184,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01"
+      ]
     },
     {
       "id": "GA-051",
@@ -1045,7 +1206,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01"
+      ]
     },
     {
       "id": "GA-052",
@@ -1064,7 +1228,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01",
+        "G17"
+      ]
     },
     {
       "id": "GA-053",
@@ -1083,7 +1251,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01",
+        "G17"
+      ]
     },
     {
       "id": "GA-054",
@@ -1102,7 +1274,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G01",
+        "G17"
+      ]
     },
     {
       "id": "GA-055",
@@ -1121,7 +1297,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G02"
+      ]
     },
     {
       "id": "GA-056",
@@ -1140,7 +1319,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G02"
+      ]
     },
     {
       "id": "GA-057",
@@ -1159,7 +1341,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G02"
+      ]
     },
     {
       "id": "GA-058",
@@ -1178,7 +1363,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G13"
+      ]
     },
     {
       "id": "GA-059",
@@ -1197,7 +1385,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11",
+        "G16"
+      ]
     },
     {
       "id": "GA-060",
@@ -1216,7 +1408,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11",
+        "G16"
+      ]
     },
     {
       "id": "GA-061",
@@ -1235,7 +1431,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G11",
+        "G16"
+      ]
     },
     {
       "id": "GA-062",
@@ -1254,7 +1454,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08"
+      ]
     },
     {
       "id": "GA-063",
@@ -1273,7 +1476,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08"
+      ]
     },
     {
       "id": "GA-064",
@@ -1292,7 +1498,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08"
+      ]
     },
     {
       "id": "GA-065",
@@ -1311,7 +1520,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08"
+      ]
     },
     {
       "id": "GA-066",
@@ -1330,7 +1542,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08"
+      ]
     },
     {
       "id": "GA-067",
@@ -1349,7 +1564,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G14"
+      ]
     },
     {
       "id": "GA-068",
@@ -1368,7 +1586,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G14"
+      ]
     },
     {
       "id": "GA-069",
@@ -1387,7 +1608,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08",
+        "G14"
+      ]
     },
     {
       "id": "GA-070",
@@ -1406,7 +1631,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G09"
+      ]
     },
     {
       "id": "GA-071",
@@ -1425,7 +1653,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G09"
+      ]
     },
     {
       "id": "GA-072",
@@ -1444,7 +1675,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G09"
+      ]
     },
     {
       "id": "GA-073",
@@ -1463,7 +1697,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08"
+      ]
     },
     {
       "id": "GA-074",
@@ -1482,7 +1719,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07"
+      ]
     },
     {
       "id": "GA-075",
@@ -1501,7 +1741,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G17"
+      ]
     },
     {
       "id": "GA-076",
@@ -1520,7 +1763,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G03"
+      ]
     },
     {
       "id": "GA-077",
@@ -1539,7 +1785,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G07",
+        "G17"
+      ]
     },
     {
       "id": "GA-078",
@@ -1558,7 +1808,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G15",
+        "G16"
+      ]
     },
     {
       "id": "GA-079",
@@ -1577,7 +1831,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G15",
+        "G16"
+      ]
     },
     {
       "id": "GA-080",
@@ -1596,7 +1854,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G17"
+      ]
     },
     {
       "id": "GA-081",
@@ -1615,7 +1876,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G16"
+      ]
     },
     {
       "id": "GA-082",
@@ -1634,7 +1898,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G12",
+        "G16"
+      ]
     },
     {
       "id": "GA-083",
@@ -1653,7 +1921,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G13"
+      ]
     },
     {
       "id": "GA-084",
@@ -1672,7 +1943,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08",
+        "G12"
+      ]
     },
     {
       "id": "GA-085",
@@ -1691,7 +1966,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08",
+        "G12"
+      ]
     },
     {
       "id": "GA-086",
@@ -1710,7 +1989,11 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G08",
+        "G12"
+      ]
     },
     {
       "id": "GA-087",
@@ -1729,7 +2012,10 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G18"
+      ]
     },
     {
       "id": "GA-088",
@@ -1748,7 +2034,12 @@
       "key_inspected": false,
       "edition_confirmed": false,
       "authorized_access": false,
-      "runtime_ready": false
+      "runtime_ready": false,
+      "grammar_modules": [
+        "G16",
+        "G18"
+      ]
     }
-  ]
+  ],
+  "module_mapping_status": "editorial provisional; topic alignment only, not mastery evidence"
 }
