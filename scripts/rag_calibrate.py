@@ -6,6 +6,7 @@ from rag_hybrid import E5Encoder,HybridIndex
 from rag_policy import Policy,rank
 from rag_challenge import CASES
 from rag_challenge_v2 import CASES as CHALLENGE_V2
+from rag_metrics import score_topics
 
 CALIBRATION=(
  ("c01","Welches Satzglied steht im Nominativ, wenn ein Verb eine Handlung beschreibt?",("grammar:G01",)),
@@ -75,17 +76,18 @@ def prepare(index,cases):
 def metrics(prepared,policy):
     rows=[]
     for ident,query,gold,lex,dense in prepared:
-        ids=[h["id"] for h in rank(lex,dense,policy)]
+        ranked=rank(lex,dense,policy,k=20)
+        scored=score_topics(ranked,gold,k=5)
+        ids=[h["id"] for h in scored["hits"]]
         rows.append(dict(id=ident,expected=list(gold),hits=ids,
-             recall=len(set(ids)&set(gold))/len(gold) if gold else None,
-             rr=next((1/i for i,x in enumerate(ids,1) if x in gold),0) if gold else None))
+             retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"]))
     pos=[r for r in rows if r["expected"]]
     neg=[r for r in rows if not r["expected"]]
     if not pos or not neg:
         raise ValueError("evaluation set requires positive and negative cases")
     return dict(recall=sum(r["recall"] for r in pos)/len(pos),
                 mrr=sum(r["rr"] for r in pos)/len(pos),
-                negative_abstention=sum(not r["hits"] for r in neg)/len(neg),cases=rows)
+                negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),cases=rows)
 
 def select(prepared):
     candidates=[]
