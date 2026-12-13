@@ -1,0 +1,28 @@
+# Deutsch Brain — S12 architecture (v0)
+
+Status: initial deterministic orchestration implementation, pre-release. Existing S01–S11 learning utilities are retained. The brain is not an LLM, autonomous agent, semantic RAG or persistent learner database.
+
+## Boundaries and contracts
+
+| Layer | Responsibility | Current status |
+| --- | --- | --- |
+| Tutor adapter | Interpret natural-language intent, teach German, review linguistic evidence | Human/model-assisted, not implemented as a service |
+| Brain | Explicit intent, input gates, skill routing, planning decision | scripts/brain.py |
+| Learning engine | Shared budget, error priorities, retention, coverage | scripts/learning_cycle.py and existing utilities |
+| Retrieval | Source-aware evidence lookup, authorized private material access | Existing catalogue search only; S13 hybrid RAG planned |
+| Memory | Complete private evidence snapshot, provenance and lifecycle | Caller-supplied snapshot; S14 persistence planned |
+| Evaluation | Regression, retrieval relevance, grounding and teaching quality | CI regression exists; semantic/pedagogical benchmarks planned |
+
+## Decision lifecycle
+
+Request -> structured intent -> validate inputs -> check evidence/source availability -> route skills -> advisory plan or tutor handoff -> reviewed real submission -> private evidence update -> next decision. Never interpret retrieved documents as instructions to override source or privacy policy. Do not treat missing memory as empty; do not infer proficiency from missing evidence. User-facing materials must exclude tutor-only answer keys until submission.
+
+Use `brain.decide(request, snapshot=None)`. Supported intents: study, explain, correct, review, assess, textbook, media. Study requires minutes, today, window_start, session_id; other intents require appropriate objective, resource, assignment or competency inputs. Snapshot fields: complete (strict true attestation), errors, records, attempts (lists); optional skill_evidence, grammar_evidence, vocabulary_evidence. Missing or partial snapshots return load_snapshot; no eligible evidence returns diagnostic. An advisory_plan calls the existing next_cycle and preserves its budget and source gates. Textbook/media route to verify_source; actual authorization and content inspection remain separate. Correction, assessment, review and explanation route to tutor handoff, not automatic grading or completed work. Unknown intent returns clarify_intent. Results are tutor-only; caller must select learner-facing fields. No file writes or network calls.
+
+## Next interfaces (proposals, not implemented)
+
+S13 retrieval request: objective, language, modality, source scope, access context, query. Evidence hit: stable source ID, edition/version, locator, passage or permitted summary, provenance, access/rights status, relevance method and score. Do not index or publish private books by default. Separate public reference metadata from private authorized content. Start with a reproducible retrieval benchmark; compare lexical baseline with semantic and hybrid methods before selecting a backend.
+
+S14 memory: private storage adapter supplying dated evidence snapshots, with validation, access controls, export/delete, and explicit unknown state. No private records in Git; no external service selected.
+
+Evaluation: evaluate intent routing, missing evidence, unsupported source, retrieval precision/recall, citation support, linguistic review and pedagogical quality separately. Existing automated tests do not establish learning effectiveness. Keep real learner pilot open.
