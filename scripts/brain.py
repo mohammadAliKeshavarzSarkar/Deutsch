@@ -79,7 +79,8 @@ def decide(request, snapshot=None):
         raise ValueError("snapshot collections")
     if intent=="review":
         return finish("tutor_handoff","use reviewed due records and retention workflow; do not mark reviews completed")
-    if not any(snapshot[k] for k in SNAPSHOT_FIELDS):
+    evidence_maps=("skill_evidence","grammar_evidence","vocabulary_evidence")
+    if not any(snapshot[k] for k in SNAPSHOT_FIELDS+evidence_maps if k in snapshot):
         return finish("diagnostic","no recorded evidence; establish a baseline before claiming personalization")
     plan=next_cycle(request["minutes"],request["today"],request["window_start"],request["session_id"],
                     errors=snapshot["errors"],records=snapshot["records"],attempts=snapshot["attempts"],
@@ -87,6 +88,12 @@ def decide(request, snapshot=None):
                     grammar_evidence=snapshot.get("grammar_evidence"),
                     vocabulary_evidence=snapshot.get("vocabulary_evidence"),
                     mode=request.get("mode","original"))
+    eligible=(any(r.get("reviewed") is True for r in snapshot["records"])
+              or any(e.get("confirmed") is True and e.get("independent") is True and e.get("status")=="error" for e in snapshot["errors"])
+              or any(r["coverage"]["covered"] for mode in plan["progress"]["reports"].values() for r in mode.values())
+              or any(e.get("reviewed") is True for k in evidence_maps for e in (snapshot.get(k) or {}).values()))
+    if not eligible:
+        return finish("diagnostic","no eligible reviewed evidence in snapshot; establish a baseline")
     # Keep keys and evidence measurements in the tutor-only output.
     result["plan"]=plan
     return finish("advisory_plan","use reviewed evidence and one conserved budget; tutor verifies assignments and activities")
