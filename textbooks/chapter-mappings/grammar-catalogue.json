@@ -3,7 +3,7 @@
   "book": "Grammatik aktiv B2–C1",
   "isbn": null,
   "source_register": "grammar-inspection.md",
-  "source_blob": "3308b6eaa76a557e958f24fd632fbd2b526d0127",
+  "source_blob": "0269871d55ae339493365e755ac2da217eb43a8c",
   "notes": "Locator strings imported from provisional register, not independently verified. False flags mean runtime attestation not established. No exercise text or private access links.",
   "chapters": [
     {
@@ -753,7 +753,7 @@
           "key_pages": "279–280 / 278–279"
         }
       ],
-      "proposed_exercises": "2",
+      "proposed_exercises": "2,3,4",
       "selection_status": "provisional",
       "page_inspected": false,
       "key_inspected": false,
@@ -763,7 +763,12 @@
       "grammar_modules": [
         "G01",
         "G04"
-      ]
+      ],
+      "selection_page_evidence": {
+        "printed_page": 87,
+        "pdf_page": 86,
+        "exercise_numbers": "2,3,4"
+      }
     },
     {
       "id": "GA-032",
@@ -1245,8 +1250,8 @@
           "key_pages": "290 / 289"
         }
       ],
-      "proposed_exercises": null,
-      "selection_status": "pending",
+      "proposed_exercises": "2,3,5",
+      "selection_status": "provisional",
       "page_inspected": false,
       "key_inspected": false,
       "edition_confirmed": false,
@@ -1255,7 +1260,12 @@
       "grammar_modules": [
         "G01",
         "G17"
-      ]
+      ],
+      "selection_page_evidence": {
+        "printed_page": 141,
+        "pdf_page": 140,
+        "exercise_numbers": "2,3,5"
+      }
     },
     {
       "id": "GA-054",
@@ -1470,8 +1480,8 @@
           "key_pages": "295 / 294"
         }
       ],
-      "proposed_exercises": null,
-      "selection_status": "pending",
+      "proposed_exercises": "1,3,4,5",
+      "selection_status": "provisional",
       "page_inspected": false,
       "key_inspected": false,
       "edition_confirmed": false,
@@ -1479,7 +1489,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G08"
-      ]
+      ],
+      "selection_page_evidence": {
+        "printed_page": 167,
+        "pdf_page": 166,
+        "exercise_numbers": "1,3,4,5"
+      }
     },
     {
       "id": "GA-064",
@@ -1514,8 +1529,8 @@
           "key_pages": "296–297 / 295–296"
         }
       ],
-      "proposed_exercises": null,
-      "selection_status": "pending",
+      "proposed_exercises": "1,3,4,5",
+      "selection_status": "provisional",
       "page_inspected": false,
       "key_inspected": false,
       "edition_confirmed": false,
@@ -1523,7 +1538,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G08"
-      ]
+      ],
+      "selection_page_evidence": {
+        "printed_page": 171,
+        "pdf_page": 170,
+        "exercise_numbers": "1,3,4,5"
+      }
     },
     {
       "id": "GA-066",
@@ -1580,8 +1600,8 @@
           "key_pages": "298–299 / 297–298"
         }
       ],
-      "proposed_exercises": null,
-      "selection_status": "pending",
+      "proposed_exercises": "2,4,5,6",
+      "selection_status": "provisional",
       "page_inspected": false,
       "key_inspected": false,
       "edition_confirmed": false,
@@ -1589,7 +1609,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G14"
-      ]
+      ],
+      "selection_page_evidence": {
+        "printed_page": 177,
+        "pdf_page": 176,
+        "exercise_numbers": "2,4,5,6"
+      }
     },
     {
       "id": "GA-069",
@@ -1669,8 +1694,8 @@
           "key_pages": "300–301 / 299–300"
         }
       ],
-      "proposed_exercises": null,
-      "selection_status": "pending",
+      "proposed_exercises": "2,3,4,6",
+      "selection_status": "provisional",
       "page_inspected": false,
       "key_inspected": false,
       "edition_confirmed": false,
@@ -1678,7 +1703,12 @@
       "runtime_ready": false,
       "grammar_modules": [
         "G09"
-      ]
+      ],
+      "selection_page_evidence": {
+        "printed_page": 185,
+        "pdf_page": 184,
+        "exercise_numbers": "2,3,4,6"
+      }
     },
     {
       "id": "GA-073",
