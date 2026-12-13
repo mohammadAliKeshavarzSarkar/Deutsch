@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "state",
+    "stage",
+    "due"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "vocabulary",
+        "grammar"
+      ]
+    },
+    "state": {
+      "enum": [
+        "unbekannt",
+        "vergessen",
+        "passiv",
+        "aktiv",
+        "gefestigt"
+      ]
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 4
+    },
+    "due": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_review": {
+      "type": "string",
+      "format": "date"
+    },
+    "prior_learning": {
+      "type": "boolean"
+    },
+    "delayed_transfer_verified": {
+      "type": "boolean"
+    },
+    "streak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lapses": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
