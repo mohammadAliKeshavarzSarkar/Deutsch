@@ -17,3 +17,19 @@ Direct inspection of PDF8–28, printed12–53. Each package uses preliminary tr
 | TD-L07 | Summary error detection | 47–49 | 50–52 | 40–50 |
 
 Worked explanations visibly present in each example section. Individual answers not transcribed or exhaustively checked. Preliminary exercise solutions and model-exam keys still require direct inspection. All packages provisional, no runtime assignment or scoring authorization. Scan resolution limits exact small-print reading; page-range references are deliberate. Do not treat publisher training timings as current official rules without separate verification.
+
+## Listening — all seven task types
+
+Direct inspection PDF29–48, printed54–93 (93 begins writing). Printed pages primary. Media type refers to worked example, not every preliminary exercise.
+
+| ID | Preliminary pages | Worked example and explanations | Media | Study minutes |
+|---|---|---|---|---|
+| TD-H01 | 55–56 | 57–59 | Audio | 30–40 |
+| TD-H02 | 60–62 | 63–64 | Audio | 35–45 |
+| TD-H03 | 65–67 | 68–69 | Audio | 30–40 |
+| TD-H04 | 70–71 | 72–74 | Video | 35–45 |
+| TD-H05 | 75–77 | 78–80 | Video | 40–55 |
+| TD-H06 | 81–83 | 84–86 | Audio | 35–50 |
+| TD-H07 | 87–91 | 92 | Audio | 45–60 |
+
+Objectives respectively: specific information extraction, position/argument notes, summary error detection, speaker attribution, lecture outline notes, detailed/global comprehension, sound-text comparison. H07 preliminary drills can be split across sessions. Worked explanations visibly present, but exact answers not exhaustively reviewed. No audio/video playback, track mapping, transcript correspondence or access authorization verified. All packages provisional; text-only preparation must not be scored as listening. Durations editorial, not exam timings. Keep worked explanations hidden until independent attempt.
