@@ -34,3 +34,12 @@ S13 retrieval request: objective, language, modality, source scope, access conte
 S14 memory: optional encrypted local-file adapter with strict versioned snapshot schema, caller-managed key, revision checks, encrypted backup/restore and logical delete. Missing, incomplete and complete-empty states remain distinct. No private records in Git; no cloud provider, key-vault integration or multi-device sync selected.
 
 Evaluation: evaluate intent routing, missing evidence, unsupported source, retrieval precision/recall, citation support, linguistic review and pedagogical quality separately. Existing automated tests do not establish learning effectiveness. Keep real learner pilot open.
+
+
+## S16 tutor orchestration — context-pack prototype
+
+- `scripts/tutor_context.py` builds a versioned, schema-validated local reference pack for explanation objectives and reviewed corrections.
+- Explanation retrieval uses only the objective and local allowlisted public corpus. Evidence is grouped by unique topic and retains stable IDs, source document/locator, revision, origin, review status and source URLs.
+- Correction retrieval maps only confirmed error codes to module IDs using `knowledge/tutor/error-map.json`. It never sends learner submission text or free-text annotations to retrieval and does not include them in the returned pack.
+- Search aliases are never returned as evidence. Source text and assistant-authored concept cards remain separate; cards retain `needs_human_review`.
+- Brain returns tutor handoff/context only. No lesson generation, automatic correction, linguistic grading, mastery inference or official TestDaF scoring is implemented.
