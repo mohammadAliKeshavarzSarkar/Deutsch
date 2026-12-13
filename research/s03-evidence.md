@@ -1,0 +1,2 @@
+# S03 evidence and limitations
+Publisher catalog research completed for three identified core titles and supplementary Campus Deutsch series plus Klett model test. UniSicher 3 unresolved. Exact owned editions, full student TOCs, keys and media playback not verified. No books acquired. Foundation only; page-level mapping and real homework pilot blocked until relevant pages available. See textbooks/access.md for sources. Prioritize existing books; optional supplements after diagnosis.
