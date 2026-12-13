@@ -36,3 +36,21 @@ Inspected PDF 38–49 and 74–85, corresponding to printed KB37–48 and 73–8
 Original transfer options: SC-03 write a 120-word argument about AI and aptitude testing with two modal paraphrases; SC-06 summarize a short independently supplied research text using three reference expressions. These are original formative tasks, not official TestDaF items.
 
 All packages remain provisional. Durations editorial; no individual workbook task pages or publisher keys inspected in this batch. No audio/video playback or access attestation. Avoid double-counting overlapping exercises across packages.
+
+## Workbook inspection — SC-03
+
+Direct inspection PDF119–134 = printed AB41–56 (offset +78 for this range). PDF150 is AB72, the unit 4 test. The supplied PDF ends there: AB89–104 (unit 6) and AB111–112 (test keys) are absent. Earlier contents-based ranges describe the intended book, not actual supplied page availability.
+
+| Package | Printed AB references | Objective | Estimated minutes |
+|---|---|---|---|
+| SC-03-AB-V | 41 ex1; 42 ex3; 45 ex9 | Knowledge and research vocabulary | 30–40 |
+| SC-03-AB-M | 43 ex5–6; 44 ex7–8; 46 ex11–12 | Modal paraphrases and passive alternatives | 45–60 |
+| SC-03-AB-R | 42 ex4; 47 ex13 | Prepositions and evidence-based reading | 30–40 |
+| SC-03-AB-K | 48 ex14–15; 49 ex16 | Consecutive clauses and unreal consequences | 30–40 |
+| SC-03-AB-A | 51 ex19–20; 52 ex21 | Adjective declension | 30–40 |
+| SC-03-AB-C | 45 ex10; 50 ex18a–b | Argumentation and discussion language | 25–35 |
+| SC-03-AB-W | 53 ex22 | Independent written interpretation | 20–30 |
+| SC-03-AB-L | 49 ex17; 50 ex18c; 53 ex23 | Listening and checking | 30–45; audio required |
+| SC-03-AB-T | 56 ex1–3 | Unit test: vocabulary, grammar, communication | 30–40; key missing |
+
+AB55 is the unit vocabulary reference. AB56 directs the learner to AB111 for solutions; that page is not present. All packages provisional; no publisher scoring or media playback verified. Request missing workbook pages from an authorized copy; do not infer unit 6 exercises from contents alone.
