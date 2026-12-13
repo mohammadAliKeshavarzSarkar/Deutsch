@@ -27,15 +27,15 @@ class Chunk:
     review_status: str = "prototype"
 
 def _normal(raw):
-    return raw.replace(b"\\r\\n",b"\\n")
+    return raw.replace(b"\r\n",b"\n")
 
 def _revision(sources):
     digest=sha256()
     for path,raw in sorted(sources):
         digest.update(path.encode("utf-8"))
-        digest.update(b"\\0")
+        digest.update(b"\0")
         digest.update(_normal(raw))
-        digest.update(b"\\0")
+        digest.update(b"\0")
     return digest.hexdigest()
 
 def _read(root,path):
@@ -74,20 +74,24 @@ def load_corpus():
     seen=set()
     hints_path="knowledge/retrieval/topic-enrichment.json"
     hints_raw,hints_data=_read(root,hints_path)
-    for domain,path,fields in (
+    sources=(
         ("grammar","knowledge/grammar/taxonomy.json",("rule","example")),
-        ("vocabulary","knowledge/vocabulary/modules.json",("example","practice"))):
+        ("vocabulary","knowledge/vocabulary/modules.json",("example","practice")))
+    loaded=[]
+    all_topics=[]
+    for domain,path,fields in sources:
         raw,rows=_read(root,path)
         prefix="G" if domain=="grammar" else "V"
-        expected=[]
+        topics=[]
         for row in rows:
             topic=row.get("id")
             if not isinstance(topic,str) or len(topic)!=3 or topic[0]!=prefix or not topic[1:].isascii() or not topic[1:].isdigit():
                 raise ValueError("invalid topic")
-            expected.append(topic)
-        hint_map=_validate_hints(hints_data,expected if domain=="grammar" else
-                                 [x["id"] for x in _read(root,"knowledge/grammar/taxonomy.json")[1]]+
-                                 expected)
+            topics.append(topic)
+        loaded.append((domain,path,fields,raw,rows))
+        all_topics.extend(topics)
+    hint_map=_validate_hints(hints_data,all_topics)
+    for domain,path,fields,raw,rows in loaded:
         revision=_revision(((path,raw),(hints_path,hints_raw)))
         for row in rows:
             topic=row["id"]
@@ -98,10 +102,13 @@ def load_corpus():
             if not all(isinstance(v,str) and v.strip() for v in values):
                 raise ValueError("empty knowledge field")
             if domain=="grammar":
-                values.append("Fehlerkategorie: "+row["error"])
-            text="\\n".join(values[1:])
+                error=row.get("error")
+                if not isinstance(error,str) or not error.strip():
+                    raise ValueError("missing grammar error category")
+                values.append("Fehlerkategorie: "+error)
+            text="\n".join(values[1:])
             hint=hint_map[topic]
-            retrieval_text="\\n".join([topic,values[0],text]+hint["de"]+hint["en"])
+            retrieval_text="\n".join([topic,values[0],text]+hint["de"]+hint["en"])
             result.append(Chunk(
                 ident,path,"id="+topic,revision,values[0],text,topic,domain,
                 retrieval_text,(hints_path,),"assistant_authored_unverified",
