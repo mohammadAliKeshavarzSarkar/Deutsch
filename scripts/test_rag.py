@@ -1,0 +1,66 @@
+import unittest
+from dataclasses import asdict
+from rag_corpus import load_corpus
+from rag_search import Index,tokens,citation_gate
+from rag_benchmark import evaluate
+from brain import grounded_decision
+
+class RagTests(unittest.TestCase):
+    def test_corpus(self):
+        chunks=load_corpus()
+        self.assertEqual(len(chunks),33)
+        self.assertEqual(len({c.id for c in chunks}),33)
+        for c in chunks:
+            self.assertEqual(c.access,"public")
+            self.assertEqual(len(c.revision),64)
+            self.assertNotIn("answer",asdict(c))
+            self.assertNotIn("prompt",asdict(c))
+            self.assertTrue(c.document.startswith("knowledge/"))
+        self.assertEqual(chunks,load_corpus())
+
+    def test_german_unicode(self):
+        self.assertEqual(tokens("ÜBER Straße"),tokens("U\u0308ber STRASSE"))
+
+    def test_ranking_filters(self):
+        idx=Index()
+        self.assertEqual(idx.search("Adjektivdeklination")[0]["id"],"grammar:G02")
+        self.assertEqual(idx.search("Präpositionen",domain="vocabulary")[0]["id"],"vocabulary:V04")
+        self.assertEqual(idx.search("G12",topic="G12")[0]["id"],"grammar:G12")
+        self.assertEqual(idx.search("G12",domain="vocabulary"),[])
+
+    def test_abstention(self):
+        idx=Index()
+        self.assertEqual(idx.search(""),[])
+        self.assertEqual(idx.search("der die das"),[])
+        self.assertEqual(idx.search("xyzzyunbekannt"),[])
+        self.assertEqual(grounded_decision(dict(intent="explain",objective="xyzzyunbekannt"))["action"],"insufficient_reference")
+
+    def test_provenance(self):
+        hits=Index().search("G12")
+        self.assertTrue(citation_gate(hits,["grammar:G12"]))
+        self.assertFalse(citation_gate(hits,["vocabulary:V01"]))
+        self.assertFalse(citation_gate(hits,[]))
+        for field in ("text","revision","access","locator"):
+            with self.assertRaises(ValueError):
+                citation_gate([dict(hits[0],**{field:"altered"})],["grammar:G12"])
+
+    def test_input_validation(self):
+        for kw in (dict(k=True),dict(k=0),dict(domain="private"),dict(topic="G99")):
+            with self.assertRaises(ValueError): Index().search("Kasus",**kw)
+
+    def test_brain(self):
+        p=grounded_decision(dict(intent="explain",objective="G12"))
+        self.assertEqual(p["references"][0]["id"],"grammar:G12")
+        self.assertEqual(p["context_status"],"prototype_reference_only")
+        self.assertEqual(p["references"][0]["evidence_role"],"reference_data_only")
+        self.assertIs(p["source_access_verified"],False)
+        p=grounded_decision(dict(intent="textbook",resource_id="book",objective="G12"))
+        self.assertEqual(p["action"],"verify_source")
+        self.assertNotIn("references",p)
+
+    def test_benchmark(self):
+        b=evaluate()
+        print("RAG_BENCHMARK",b["corpus_size"],b["queries"],"Recall@5",b["recall"],"MRR@5",b["mrr"])
+        self.assertEqual(b["queries"],14)
+        self.assertGreaterEqual(b["recall"],0.8)
+        self.assertGreaterEqual(b["mrr"],0.7)
