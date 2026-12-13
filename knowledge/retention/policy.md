@@ -4,7 +4,7 @@ Use active recall before feedback, initial focused practice then mixed discrimin
 
 ## S14 — Private snapshot storage prototype
 
-Private learner records remain outside Git. `scripts/learner_memory.py` provides an optional encrypted local-file adapter using Fernet authenticated encryption. The caller supplies the key; the adapter never creates, saves or logs a key. Generate a key with `generate_key()` and keep it in a trusted OS credential vault or password manager, separate from the encrypted file. Loss of the key makes the snapshot unrecoverable.
+Private learner records remain outside Git. `scripts/learner_memory.py` provides an optional encrypted local-file adapter using Fernet authenticated encryption. The caller supplies the key; the adapter never creates, saves or logs a key. Generate a key with `generate_key()` and keep it in a trusted OS credential vault or password manager, separate from the encrypted file. Loss of the key makes the snapshot unrecoverable. Fernet's encryption timestamp remains visible in the ciphertext; the learner evidence content is encrypted and authenticated.
 
 Use a dedicated directory with owner-only permissions (POSIX mode 700; on Windows, a restrictive user-only ACL). Store the encrypted file outside the repository. The strict snapshot schema stores only reviewed evidence metadata, opaque references, retention records and formative attempt summaries; it rejects unapproved fields such as raw submissions. Do not store passwords, direct identifiers, answer keys or licensed textbook content.
 
