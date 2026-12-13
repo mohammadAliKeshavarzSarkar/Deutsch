@@ -1,0 +1,123 @@
+[
+  {
+    "id": "M01",
+    "title": "657: Karotten und KI",
+    "provider": "Easy German",
+    "url": "https://podcasts.apple.com/de/podcast/657-karotten-und-ki/id1482297423?i=1000762153314",
+    "duration": 1980,
+    "level": "B2–C1",
+    "transcript": "membership",
+    "segment": [
+      0,
+      1980
+    ],
+    "basis": "episode metadata",
+    "language": "de",
+    "checked": "2026-12-13",
+    "playback": "untested",
+    "status": "metadata-verified",
+    "levelBasis": "editorial estimate",
+    "access": "public listing; playback and regional access untested"
+  },
+  {
+    "id": "M02",
+    "title": "Episode 180: Prüfungsvorbereitung mit KI mit Jan Richter (EasyDeutsch)",
+    "provider": "Auf Deutsch gesagt!",
+    "url": "https://podcasts.apple.com/be/podcast/episode-180-pr%C3%BCfungsvorbereitung-mit-ki-mit-jan-richter/id1455018378?i=1000803482473&l=nl",
+    "duration": 2160,
+    "level": "B2–C1",
+    "transcript": "Patreon; handout linked, not inspected",
+    "segment": [
+      1477,
+      2160
+    ],
+    "basis": "publisher vocabulary-analysis marker; duration rounded",
+    "language": "de",
+    "checked": "2026-12-13",
+    "playback": "untested",
+    "status": "metadata-verified",
+    "levelBasis": "editorial estimate",
+    "access": "public listing; playback and regional access untested"
+  },
+  {
+    "id": "M03",
+    "title": "Wie KI die Mathematik umkrempelt",
+    "provider": "Deutschlandfunk Forschung aktuell",
+    "url": "https://www.deutschlandfunk.de/mathematik-in-zeiten-von-ki-wie-kuenstliche-intelligenz-die-disziplin-umkrempelt-100.html",
+    "duration": 335,
+    "level": "C1",
+    "transcript": "unknown",
+    "segment": [
+      0,
+      335
+    ],
+    "basis": "publisher audio duration",
+    "language": "de",
+    "checked": "2026-12-13",
+    "playback": "untested",
+    "status": "metadata-verified",
+    "levelBasis": "editorial estimate",
+    "access": "public listing; playback and regional access untested"
+  },
+  {
+    "id": "M04",
+    "title": "Brauchen wir künftig noch Menschen in der Forschung?",
+    "provider": "Deutschlandfunk KI verstehen",
+    "url": "https://www.deutschlandfunk.de/ki-wissenschaftler--menschen-zukunft-forschung-100.html",
+    "duration": 2122,
+    "level": "C1",
+    "transcript": "unknown",
+    "segment": [
+      0,
+      2122
+    ],
+    "basis": "publisher audio duration",
+    "language": "de",
+    "checked": "2026-12-13",
+    "playback": "untested",
+    "status": "metadata-verified",
+    "levelBasis": "editorial estimate",
+    "access": "public listing; playback and regional access untested"
+  },
+  {
+    "id": "M05",
+    "title": "ChatGPT, Gemini, Claude & Co erklärt: Wie Maschinen Sprache verstehen",
+    "provider": "Terra X Lesch & Co / Hannah Bast",
+    "url": "https://www.youtube.com/watch?v=MsqL9fzOzXU",
+    "duration": null,
+    "level": "C1",
+    "transcript": "unknown",
+    "segment": [
+      741,
+      1010
+    ],
+    "basis": "publisher chapters Token, Kontextlänge und Modell trainieren",
+    "language": "de",
+    "checked": "2026-12-13",
+    "playback": "untested",
+    "status": "metadata-verified",
+    "levelBasis": "editorial estimate",
+    "access": "public listing; playback and regional access untested"
+  },
+  {
+    "id": "M06",
+    "title": "Vorlesung 0: Einführung in die Informatik",
+    "provider": "Universität Bamberg / Dominik Herrmann",
+    "url": "https://www.youtube.com/watch?v=AzY1bDCdwnQ",
+    "duration": null,
+    "level": "C1",
+    "transcript": "unknown; lecture notes advertised",
+    "segment": [
+      6381,
+      6944
+    ],
+    "basis": "publisher chapters Was ist Künstliche Intelligenz? to Programmierung mit Scratch",
+    "license": "CC BY-NC-SA 4.0 declared in description; no redistribution",
+    "language": "de",
+    "checked": "2026-12-13",
+    "playback": "untested",
+    "status": "metadata-verified",
+    "levelBasis": "editorial estimate",
+    "access": "public listing; playback and regional access untested"
+  }
+]
