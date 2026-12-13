@@ -17,6 +17,7 @@ class HybridTests(unittest.TestCase):
         print("RAG_CHALLENGE_LEXICAL",r["positive"],r["negative"],"Recall@5",r["recall"],"MRR@5",r["mrr"],"negative_abstention",r["negative_abstention"],"mean_ms",r["mean_query_ms"])
         self.assertEqual((r["positive"],r["negative"]),(14,4))
         self.assertTrue(all(0<=r[k]<=1 for k in ("recall","mrr","negative_abstention")))
+        self.assertTrue(all(len(x["retrieved_topics"])==len(set(x["retrieved_topics"])) for x in r["cases"]))
 
     def test_fusion(self):
         idx=Index()
