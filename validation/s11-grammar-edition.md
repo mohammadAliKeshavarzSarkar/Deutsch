@@ -1,0 +1,3 @@
+# Sprint 11 — Grammar edition identification
+
+Direct inspection of PDF pages 1–2 confirms Cornelsen, Grammatik aktiv B2–C1, Verstehen Üben Sprechen, 88 chapters, solutions appendix and over 30 speaking exercises. PDF has 311 pages. ISBN not visible on inspected pages. Printed page 3 absent according to learner; edition identity remains unconfirmed. Candidate catalogue ISBNs must not be treated as confirmed copy identifiers. Request printed copy copyright page or barcode. No private source URLs or textbook content redistributed. Runtime activation remains blocked until edition and access review.
