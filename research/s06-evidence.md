@@ -1,0 +1,2 @@
+# Sprint 06
+18 planned topic groups retained; prerequisites are instructional recommendations, not linguistic necessities. Original mini-modules and screening prompts, not exhaustive grammar course. Source research at overview level (IDS, Goethe, DW); individual rule verification and learner pilot pending. Validate graph acyclicity, IDs, coverage and sample answers separately. No textbook content copied. No changes to MAK or automations.
