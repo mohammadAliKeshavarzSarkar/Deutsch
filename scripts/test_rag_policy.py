@@ -54,9 +54,10 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual({h["topic"] for h in g02},{"G02"})
         self.assertGreaterEqual(len(g02),2)
         g07=idx.search("G07",topic="G07")
-        prepared=[("positive","query",( "grammar:G02",),[],
+        prepared=[("positive","query",("grammar:G02",),[],
+                   [dict(g02[0],score=.95),dict(g02[1],score=.94),dict(g07[0],score=.93)],
                    [dict(g02[0],score=.95),dict(g02[1],score=.94),dict(g07[0],score=.93)]),
-                  ("negative","unsupported",(),[],[])]
+                  ("negative","unsupported",(),[],[],[])]
         result=metrics(prepared,Policy(.8,.5,0))
         positive=result["cases"][0]
         self.assertEqual(positive["retrieved_topics"],["G02","G07"])
@@ -71,8 +72,8 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(prepared[0][2],tuple(CHALLENGE_V2[0]["gold"]))
 
     def test_selection(self):
-        prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.89)]),
-                  ("n","negative",(),[],[dict(self.b,score=.81)])]
+        prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.89)],[dict(self.a,score=.89)]),
+                  ("n","negative",(),[],[dict(self.b,score=.81)],[dict(self.b,score=.81)])]
         selected=select(prepared)
         self.assertIsNotNone(selected)
         self.assertEqual(selected[1]["recall"],1)
@@ -80,8 +81,8 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNone(select([prepared[0],("n","negative",(),[],[dict(self.b,score=.95)])]))
 
     def test_selection_prefers_wider_band_when_metrics_tie(self):
-        prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.90)]),
-                  ("n","negative",(),[],[dict(self.b,score=.70)])]
+        prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.90)],[dict(self.a,score=.90)]),
+                  ("n","negative",(),[],[dict(self.b,score=.70)],[dict(self.b,score=.70)])]
         policy,_=select(prepared)
         self.assertEqual(policy.accept,.76)
         self.assertEqual(policy.band,.60)
@@ -90,8 +91,10 @@ class PolicyTests(unittest.TestCase):
     def test_generalization_gate_fails_closed(self):
         calibration={"recall":0.5,"negative_abstention":0.75}
         failed={"recall":0.0,"negative_abstention":1.0}
-        gate=policy_gate(calibration,failed)
-        self.assertEqual(gate["status"],"blocked_generalization")
+        gate=policy_gate(calibration)
+        self.assertEqual(gate["status"],"experimental_only_independent_validation_required")
+        self.assertFalse(gate["generalization_passed"])
+        self.assertEqual(gate["generalization_status"],"not_independently_validated")
         self.assertFalse(gate["production_ready"])
         self.assertFalse(gate["brain_default_enabled"])
 
