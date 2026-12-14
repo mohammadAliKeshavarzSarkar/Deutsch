@@ -54,7 +54,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual({h["topic"] for h in g02},{"G02"})
         self.assertGreaterEqual(len(g02),2)
         g07=idx.search("G07",topic="G07")
-        prepared=[("positive","query",("grammar:G02",),[],
+        prepared=[("positive","query",("grammar:G02",),[dict(g07[0],score=2.0)],
                    [dict(g02[0],score=.95),dict(g02[1],score=.94),dict(g07[0],score=.93)],
                    [dict(g02[0],score=.95),dict(g02[1],score=.94),dict(g07[0],score=.93)]),
                   ("negative","unsupported",(),[],[],[])]
@@ -65,8 +65,9 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(positive["semantic_top_cosine"],.95)
         self.assertAlmostEqual(positive["semantic_top_margin"],.01)
         self.assertEqual(positive["semantic_top_topic"],"G02")
-        self.assertEqual(positive["lexical_top_bm25_score"],None)
-        self.assertIsNone(positive["top_topic_agreement"])
+        self.assertEqual(positive["lexical_top_bm25_score"],2.0)
+        self.assertEqual(positive["lexical_top_topic"],"G07")
+        self.assertFalse(positive["top_topic_agreement"])
         self.assertTrue(positive["accepted"])
         negative=result["cases"][1]
         self.assertTrue(negative["abstained"])
