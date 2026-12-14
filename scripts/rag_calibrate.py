@@ -7,6 +7,7 @@ from rag_policy import Policy,rank
 from rag_challenge import CASES
 from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_metrics import score_topics
+from rag_search import citation_gate
 
 CALIBRATION=(
  ("c01","Welches Satzglied steht im Nominativ, wenn ein Verb eine Handlung beschreibt?",("grammar:G01",)),
@@ -114,15 +115,28 @@ def topic_balanced_rank(lexical,dense,policy,k=20):
     return rank(best_chunk_per_topic(lexical),best_chunk_per_topic(dense),policy,k=k)
 
 
+def expanded_dense_candidates(dense, raw):
+    """Experimental union of topic and section cosine candidates."""
+    for hits in (dense,raw):
+        ids=[h["id"] for h in hits]
+        if len(ids)!=len(set(ids)) or (ids and not citation_gate(hits,ids)):
+            raise ValueError("invalid candidate evidence")
+        if any(type(h.get("score")) not in (int,float) or not -1.001<=h["score"]<=1.001 for h in hits):
+            raise ValueError("invalid cosine")
+    return best_chunk_per_topic([*dense,*raw])[:20]
+
+
 def corroborated_hits(ranked, lexical):
     """Experimental candidate-level corroboration, not entailment."""
     topics={h["topic"] for h in lexical}
     return [h for h in ranked if h["topic"] in topics]
 
 
-def metrics(prepared,policy,*,require_corroboration=False,topic_balance=False):
+def metrics(prepared,policy,*,require_corroboration=False,topic_balance=False,expand_candidates=False):
     rows=[]
     for ident,query,gold,lex,dense,raw in prepared:
+        if expand_candidates:
+            dense=expanded_dense_candidates(dense,raw)
         ranked=(topic_balanced_rank(lex,dense,policy,k=20) if topic_balance
                 else rank(lex,dense,policy,k=20))
         if require_corroboration:
@@ -200,10 +214,13 @@ def run(model_dir):
     corroboration=dict(calibration=metrics(calibration,policy,require_corroboration=True),
         challenge_v2_diagnostic=metrics(v2_prepared,policy,require_corroboration=True),
         production_ready=False,brain_default_enabled=False)
+    expansion=dict(calibration=metrics(calibration,policy,expand_candidates=True),
+        challenge_v2_diagnostic=metrics(v2_prepared,policy,expand_candidates=True),
+        production_ready=False,brain_default_enabled=False)
     gate=policy_gate(calibration_score)
     return dict(**gate,policy=asdict(policy),calibration=calibration_score,
         challenge_v1=challenge_v1,transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
-        corroboration_experiment=corroboration,topic_balance_experiment=topic_balance,
+        corroboration_experiment=corroboration,topic_balance_experiment=topic_balance,candidate_expansion_experiment=expansion,
         evaluation_note="challenge-v2 has been inspected and is diagnostic only; no blind holdout or independent educational validation is available")
 
 if __name__=="__main__":

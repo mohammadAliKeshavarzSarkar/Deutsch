@@ -1,6 +1,6 @@
 import unittest
 from rag_policy import Policy,rank,search
-from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare,failure_class,best_chunk_per_topic,topic_balanced_rank
+from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare,failure_class,best_chunk_per_topic,topic_balanced_rank,expanded_dense_candidates
 from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_challenge import CASES
 from rag_search import Index
@@ -104,6 +104,29 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual({h["topic"] for h in experiment},{"G02","G07"})
         self.assertEqual(len(experiment),2)
         self.assertEqual({h["id"] for h in live},{h["id"] for h in dense})
+
+    def test_candidate_expansion_recovers_section_only_topic(self):
+        a,b=self.a,self.b
+        dense=[dict(b,score=.90)]
+        raw=[dict(a,score=.95),dict(b,score=.85)]
+        expanded=expanded_dense_candidates(dense,raw)
+        self.assertEqual([h["topic"] for h in expanded],["G02","G07"])
+        self.assertEqual([h["score"] for h in expanded],[.95,.90])
+        prepared=[("p","positive",(a["id"],),[],dense,raw),
+                  ("n","unsupported",(),[],[],[dict(b,score=.91)])]
+        p=Policy(.8,.5,0)
+        self.assertEqual(metrics(prepared,p)["recall"],0)
+        trial=metrics(prepared,p,expand_candidates=True)
+        self.assertEqual(trial["recall"],1)
+        self.assertEqual(trial["negative_abstention"],0)
+
+    def test_candidate_expansion_rejects_tampering(self):
+        a=self.a
+        for raw in ([dict(a,score=.95,text="altered")],
+                    [dict(a,score=float("nan"))],
+                    [dict(a,score=.9),dict(a,score=.8)]):
+            with self.assertRaises(ValueError):
+                expanded_dense_candidates([],raw)
 
     def test_experimental_corroboration(self):
         a,b=self.a,self.b
