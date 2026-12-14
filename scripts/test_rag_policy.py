@@ -62,6 +62,15 @@ class PolicyTests(unittest.TestCase):
         positive=result["cases"][0]
         self.assertEqual(positive["retrieved_topics"],["G02","G07"])
         self.assertEqual(positive["recall"],1.0)
+        self.assertEqual(positive["semantic_top_cosine"],.95)
+        self.assertAlmostEqual(positive["semantic_top_margin"],.01)
+        self.assertEqual(positive["semantic_top_topic"],"G02")
+        self.assertEqual(positive["lexical_top_bm25_score"],None)
+        self.assertIsNone(positive["top_topic_agreement"])
+        self.assertTrue(positive["accepted"])
+        negative=result["cases"][1]
+        self.assertTrue(negative["abstained"])
+        self.assertIsNone(negative["semantic_top_cosine"])
         self.assertEqual(result["negative_abstention"],1.0)
 
     def test_prepare_accepts_v2_case_objects(self):

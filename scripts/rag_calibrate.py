@@ -82,10 +82,25 @@ def metrics(prepared,policy):
         ids=[h["id"] for h in scored["hits"]]
         candidate_topics={h["topic"] for h in raw}
         duplicate_rate=1-len(candidate_topics)/len(raw) if raw else 0.0
+        dense_order=sorted(dense,key=lambda h:(-h["score"],h["id"]))
+        lexical_order=sorted(lex,key=lambda h:(-h["score"],h["id"]))
+        semantic_top=dense_order[0] if dense_order else None
+        semantic_second=dense_order[1] if len(dense_order)>1 else None
+        lexical_top=lexical_order[0] if lexical_order else None
         rows.append(dict(id=ident,expected=list(gold),hits=ids,
              retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"],
              candidate_chunks=len(raw),candidate_topics=len(candidate_topics),
-             duplicate_chunk_rate=duplicate_rate))
+             duplicate_chunk_rate=duplicate_rate,
+             semantic_candidate_count=len(dense),
+             semantic_top_cosine=semantic_top["score"] if semantic_top else None,
+             semantic_second_cosine=semantic_second["score"] if semantic_second else None,
+             semantic_top_margin=(semantic_top["score"]-semantic_second["score"]) if semantic_second else None,
+             semantic_top_topic=semantic_top["topic"] if semantic_top else None,
+             lexical_candidate_count=len(lex),
+             lexical_top_bm25_score=lexical_top["score"] if lexical_top else None,
+             lexical_top_topic=lexical_top["topic"] if lexical_top else None,
+             top_topic_agreement=(semantic_top["topic"]==lexical_top["topic"]) if semantic_top and lexical_top else None,
+             accepted=bool(ranked),abstained=not bool(ranked)))
     pos=[r for r in rows if r["expected"]]
     neg=[r for r in rows if not r["expected"]]
     if not pos or not neg:
