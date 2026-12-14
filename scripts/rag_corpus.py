@@ -229,7 +229,7 @@ def load_corpus():
                 source_field="topic_record",
                 source_fields=tuple(fields + (("error",) if domain == "grammar" else ())),
                 section="core", section_label="Kernwissen",
-                locator="id=" + topic + ";fields=" + ",".join(fields),
+                locator="id=" + topic + ";fields=" + ",".join(fields + (("error",) if domain == "grammar" else ())),
                 revision=_revision(revision_sources), title=values[0], text=text,
                 topic=topic, domain=domain, retrieval_text="\n".join(retrieval_parts),
                 chunk_index=1, chunk_count=1, section_index=1, section_count=1,

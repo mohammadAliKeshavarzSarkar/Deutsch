@@ -89,3 +89,18 @@ The small development benchmark still reports Recall@5 and MRR@5 of 1.0; its 14 
 - Only after these steps, consider cross-encoder reranking and S14 private learner memory. Keep private learner records outside Git; no storage provider has been selected.
 
 MAK remained read-only. No private learner records, textbook passages, MAK files or existing automations were modified.
+
+
+## S13 implementation and benchmark checkpoint — 2026-12-14
+
+Main revision after PR #1: `0df2d46014498dd029d381fdd65e1565c53eea19`. The current corpus contains **81 chunks**, representing **45 parent documents** across **33 topics** (33 atomic base records plus 48 concept-card sections). The earlier 45-chunk statement above referred to the pre-section-aware corpus and is superseded.
+
+Actual merged-main workflow evidence:
+- Regression run [49236708898](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49236708898): Windows and Ubuntu passed, 173 tests each.
+- Semantic benchmark run [49236708700](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49236708700): passed. E5 tokenizer measured real prefixed inputs with special tokens and no truncation: chunk token counts min 34 / median 80 / p95 176 / max 215; topic representations min 50 / median 85 / p95 456 / max 482 (limit 512).
+- On the 33-positive / 12-negative assistant-authored challenge-v2 at topic Recall@5 / MRR@5 / negative abstention: BM25 0.4848 / 0.3965 / 0.5833; semantic E5 0.8182 / 0.6172 / 0.6667; RRF 0.7273 / 0.5000 / 0.4167. These are development diagnostics, not independent validation. The challenge set is assistant-authored and cannot establish generalization or educational correctness.
+- Gated-policy calibration reports calibration passed but generalization not independently validated; production readiness and Brain-default enablement remain false.
+
+PR #2 adds exact source-field metadata, explicit `license_unasserted` / local-allowlist / no-redistribution metadata, exact-host HTTPS validation for IDS grammis references, and strict schema rejection of unknown fields in hints/cards. It also enforces E5 `query: ` / `passage: ` prefixes at model entry points and tests source-locator completeness. Regression and semantic checks for the final PR head must be recorded separately from the earlier merged-main evidence.
+
+Remaining S13 gates: qualified independent relevance judgments and citation-entailment review; robust independent/holdout evaluation; review of assistant-authored concept-card accuracy and source claim entailment; production-grade injection/authorization boundaries; complete Brain integration behind gates while lexical remains default. No licensed textbook content, learner data, or external generation is indexed. S14–S18 remain inactive until explicit user authorization after S13 closure.

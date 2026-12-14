@@ -9,7 +9,7 @@ from rag_chunking import (
 from rag_chunk_audit import audit_corpus
 from rag_corpus import load_corpus, topic_retrieval_texts, _validate_cards, _validate_hints
 from rag_search import Index
-from rag_hybrid import token_lengths
+from rag_hybrid import token_lengths, validate_e5_prefixes
 
 
 class FakeTokenizer:
@@ -70,6 +70,13 @@ class ChunkingTests(unittest.TestCase):
                 split_section("Ein ausreichend langer Abschnitt.", **kwargs)
         with self.assertRaises(ValueError):
             split_section("   ")
+
+    def test_e5_task_prefixes_are_mandatory(self):
+        self.assertEqual(validate_e5_prefixes(["query: Kasus", "passage: Erklärung"]),
+                         ["query: Kasus", "passage: Erklärung"])
+        for values in (["Kasus"], ["document: Text"], ["query: "], []):
+            with self.assertRaises(ValueError):
+                validate_e5_prefixes(values)
 
     def test_tokenizer_limit_fails_closed(self):
         tokenizer = FakeTokenizer()
