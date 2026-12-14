@@ -74,10 +74,40 @@ def prepare(index,cases):
                          index.search_chunks(query,k=20,method="semantic",min_cosine=-1)))
     return prepared
 
-def metrics(prepared,policy):
+def failure_class(gold, scored, ranked, dense, lex):
+    """Diagnostic labels only; never use gold labels in live retrieval."""
+    if not gold:
+        return "unsupported_accepted" if ranked else "unsupported_abstained"
+    if scored["recall"] == 1:
+        return "complete_hit"
+    if not ranked:
+        return "positive_abstained"
+    expected={ident.rsplit(":",1)[1] for ident in gold}
+    available={h["topic"] for h in dense}
+    lexical={h["topic"] for h in lex}
+    admitted={h["topic"] for h in ranked}
+    missing=expected-set(scored["topics"])
+    if missing & admitted:
+        return "rank_cutoff"
+    if missing & available:
+        return "policy_filtered"
+    if missing & lexical:
+        return "lexical_only_candidate"
+    return "candidate_missing"
+
+
+def corroborated_hits(ranked, lexical):
+    """Experimental candidate-level corroboration, not entailment."""
+    topics={h["topic"] for h in lexical}
+    return [h for h in ranked if h["topic"] in topics]
+
+
+def metrics(prepared,policy,*,require_corroboration=False):
     rows=[]
     for ident,query,gold,lex,dense,raw in prepared:
         ranked=rank(lex,dense,policy,k=20)
+        if require_corroboration:
+            ranked=corroborated_hits(ranked,lex)
         scored=score_topics(ranked,gold,k=5)
         ids=[h["id"] for h in scored["hits"]]
         candidate_topics={h["topic"] for h in raw}
@@ -88,6 +118,7 @@ def metrics(prepared,policy):
         semantic_second=dense_order[1] if len(dense_order)>1 else None
         lexical_top=lexical_order[0] if lexical_order else None
         rows.append(dict(id=ident,expected=list(gold),hits=ids,
+             failure_class=failure_class(gold,scored,ranked,dense,lex),
              retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"],
              candidate_chunks=len(raw),candidate_topics=len(candidate_topics),
              duplicate_chunk_rate=duplicate_rate,
@@ -108,7 +139,9 @@ def metrics(prepared,policy):
     return dict(recall=sum(r["recall"] for r in pos)/len(pos),
                 mrr=sum(r["rr"] for r in pos)/len(pos),
                 negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),
-                mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),cases=rows)
+                mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),
+                failure_counts={label:sum(r["failure_class"]==label for r in rows)
+                                for label in sorted({r["failure_class"] for r in rows})},cases=rows)
 
 def select(prepared):
     candidates=[]
@@ -140,10 +173,15 @@ def run(model_dir):
     policy,calibration_score=selected
     challenge_v1=metrics(prepare(idx,CASES),policy)
     transfer_v1=metrics(prepare(idx,TRANSFER),policy)
-    challenge_v2=metrics(prepare(idx,CHALLENGE_V2),policy)
+    v2_prepared=prepare(idx,CHALLENGE_V2)
+    challenge_v2=metrics(v2_prepared,policy)
+    corroboration=dict(calibration=metrics(calibration,policy,require_corroboration=True),
+        challenge_v2_diagnostic=metrics(v2_prepared,policy,require_corroboration=True),
+        production_ready=False,brain_default_enabled=False)
     gate=policy_gate(calibration_score)
     return dict(**gate,policy=asdict(policy),calibration=calibration_score,
         challenge_v1=challenge_v1,transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
+        corroboration_experiment=corroboration,
         evaluation_note="challenge-v2 has been inspected and is diagnostic only; no blind holdout or independent educational validation is available")
 
 if __name__=="__main__":

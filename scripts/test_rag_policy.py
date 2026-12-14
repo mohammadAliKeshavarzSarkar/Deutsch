@@ -1,6 +1,6 @@
 import unittest
 from rag_policy import Policy,rank,search
-from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare
+from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare,failure_class
 from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_challenge import CASES
 from rag_search import Index
@@ -73,6 +73,44 @@ class PolicyTests(unittest.TestCase):
         self.assertTrue(negative["abstained"])
         self.assertIsNone(negative["semantic_top_cosine"])
         self.assertEqual(result["negative_abstention"],1.0)
+        self.assertEqual(result["failure_counts"],{"complete_hit":1,"unsupported_abstained":1})
+
+    def test_experimental_corroboration(self):
+        a,b=self.a,self.b
+        p=Policy(.8,.5,0)
+        prepared=[("p","positive",(a["id"],),[dict(a,score=2)],
+                   [dict(a,score=.91),dict(b,score=.90)],[]),
+                  ("n","unsupported",(),[dict(a,score=2)],
+                   [dict(b,score=.90)],[])]
+        baseline=metrics(prepared,p)
+        trial=metrics(prepared,p,require_corroboration=True)
+        self.assertEqual(baseline["negative_abstention"],0)
+        self.assertEqual(trial["negative_abstention"],1)
+        self.assertEqual(trial["recall"],1)
+        self.assertEqual(trial["cases"][0]["retrieved_topics"],["G02"])
+        # Agreement can still falsely accept unsupported requests.
+        agreed=[prepared[0],("n","unsupported",(),[dict(b,score=2)],
+                            [dict(b,score=.90)],[])]
+        self.assertEqual(metrics(agreed,p,require_corroboration=True)["negative_abstention"],0)
+        # A valid semantic paraphrase without lexical overlap can be lost.
+        absent=[("p","positive",(a["id"],),[],[dict(a,score=.91)],[]),prepared[1]]
+        self.assertEqual(metrics(absent,p,require_corroboration=True)["recall"],0)
+
+    def test_failure_classification(self):
+        gold=("grammar:G02",)
+        a,b=self.a,self.b
+        miss={"recall":0,"topics":["G07"]}
+        for expected, ranked, dense, lex in (
+            ("positive_abstained",[],[a],[]),
+            ("rank_cutoff",[b,a],[a,b],[]),
+            ("policy_filtered",[b],[a,b],[]),
+            ("lexical_only_candidate",[b],[b],[a]),
+            ("candidate_missing",[b],[b],[]),
+        ):
+            self.assertEqual(failure_class(gold,miss,ranked,dense,lex),expected)
+        self.assertEqual(failure_class(gold,{"recall":1,"topics":["G02"]},[a],[a],[]),"complete_hit")
+        self.assertEqual(failure_class((),miss,[b],[b],[]),"unsupported_accepted")
+        self.assertEqual(failure_class((),miss,[],[],[]),"unsupported_abstained")
 
     def test_prepare_accepts_v2_case_objects(self):
         idx=HybridIndex(FixtureEncoder())
