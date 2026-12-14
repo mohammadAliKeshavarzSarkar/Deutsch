@@ -70,24 +70,30 @@ def prepare(index,cases):
         else:
             ident,query,gold=case
         prepared.append((ident,query,gold,index.search(query,k=20,method="bm25"),
-                         index.search(query,k=20,method="semantic",min_cosine=-1)))
+                         index.search(query,k=20,method="semantic",min_cosine=-1),
+                         index.search_chunks(query,k=20,method="semantic",min_cosine=-1)))
     return prepared
 
 def metrics(prepared,policy):
     rows=[]
-    for ident,query,gold,lex,dense in prepared:
+    for ident,query,gold,lex,dense,raw in prepared:
         ranked=rank(lex,dense,policy,k=20)
         scored=score_topics(ranked,gold,k=5)
         ids=[h["id"] for h in scored["hits"]]
+        candidate_topics={h["topic"] for h in raw}
+        duplicate_rate=1-len(candidate_topics)/len(raw) if raw else 0.0
         rows.append(dict(id=ident,expected=list(gold),hits=ids,
-             retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"]))
+             retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"],
+             candidate_chunks=len(raw),candidate_topics=len(candidate_topics),
+             duplicate_chunk_rate=duplicate_rate))
     pos=[r for r in rows if r["expected"]]
     neg=[r for r in rows if not r["expected"]]
     if not pos or not neg:
         raise ValueError("evaluation set requires positive and negative cases")
     return dict(recall=sum(r["recall"] for r in pos)/len(pos),
                 mrr=sum(r["rr"] for r in pos)/len(pos),
-                negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),cases=rows)
+                negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),
+                mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),cases=rows)
 
 def select(prepared):
     candidates=[]
@@ -102,11 +108,11 @@ def select(prepared):
     return max(candidates,key=lambda x:(x[1]["recall"],x[1]["mrr"],
         x[1]["negative_abstention"],-x[0].accept,x[0].band,-x[0].lexical_weight))
 
-def policy_gate(calibration,generalization):
+def policy_gate(calibration):
     calibration_ok=(calibration["recall"]>=.5 and calibration["negative_abstention"]>=.75)
-    generalization_ok=(generalization["recall"]>=.6 and generalization["negative_abstention"]>=.75)
-    return dict(status="experimental_only" if calibration_ok and generalization_ok else "blocked_generalization",
-        calibration_passed=calibration_ok,generalization_passed=generalization_ok,
+    return dict(status="experimental_only_independent_validation_required" if calibration_ok else "blocked_calibration",
+        calibration_passed=calibration_ok,generalization_passed=False,
+        generalization_status="not_independently_validated",
         production_ready=False,brain_default_enabled=False)
 
 def run(model_dir):
@@ -120,10 +126,10 @@ def run(model_dir):
     challenge_v1=metrics(prepare(idx,CASES),policy)
     transfer_v1=metrics(prepare(idx,TRANSFER),policy)
     challenge_v2=metrics(prepare(idx,CHALLENGE_V2),policy)
-    gate=policy_gate(calibration_score,challenge_v2)
+    gate=policy_gate(calibration_score)
     return dict(**gate,policy=asdict(policy),calibration=calibration_score,
         challenge_v1=challenge_v1,transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
-        evaluation_note="challenge-v2 is assistant-authored and frozen before this run; not independently labelled or production evidence")
+        evaluation_note="challenge-v2 has been inspected and is diagnostic only; no blind holdout or independent educational validation is available")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
