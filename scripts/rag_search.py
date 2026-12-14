@@ -4,7 +4,7 @@ from dataclasses import asdict
 from math import log
 import re
 import unicodedata
-from rag_corpus import load_corpus
+from rag_corpus import load_corpus, topic_retrieval_texts
 
 STOP=set("der die das den dem des ein eine einer einem einen eines und oder in im am an auf zu zum zur ist sind mit für von wie was warum ich mir sich bitte erkläre erklären".split())
 
@@ -21,6 +21,16 @@ class Index:
         self.lengths=[sum(f.values()) for f in self.freq]
         self.avg=sum(self.lengths)/len(self.lengths)
         self.df=Counter(t for f in self.freq for t in f)
+        self.topic_texts=topic_retrieval_texts(self.chunks)
+        self.topic_ids=list(self.topic_texts)
+        self.topic_groups={topic:[c for c in self.chunks if c.topic==topic] for topic in self.topic_ids}
+        self.topic_primary={topic:next(c for c in rows if c.source_field=="topic_record") for topic,rows in self.topic_groups.items()}
+        self.topic_domains={topic:rows[0].domain for topic,rows in self.topic_groups.items()}
+        self.topic_freq=[Counter(tokens(self.topic_texts[t])) for t in self.topic_ids]
+        self.topic_lengths=[sum(f.values()) for f in self.topic_freq]
+        self.topic_n=len(self.topic_ids)
+        self.topic_avg=sum(self.topic_lengths)/self.topic_n
+        self.topic_df=Counter(t for f in self.topic_freq for t in f)
 
     def search(self,query,*,k=5,domain=None,topic=None):
         if type(k) is not int or not 1<=k<=20: raise ValueError("k")
@@ -42,6 +52,39 @@ class Index:
                 hit.update(score=score,method="bm25",evidence_role="reference_data_only")
                 hits.append(hit)
         return sorted(hits,key=lambda h:(-h["score"],h["id"]))[:k]
+
+    def search_topics(self,query,*,k=5,domain=None,topic=None):
+        """Rank complete topic representations, returning one section as evidence."""
+        if type(k) is not int or not 1<=k<=20: raise ValueError("k")
+        if domain not in (None,"grammar","vocabulary"): raise ValueError("domain")
+        if topic is not None and topic not in self.topic_groups: raise ValueError("topic")
+        terms=set(tokens(query))
+        if not terms: return []
+        scored=[]
+        for ident,f,dl in zip(self.topic_ids,self.topic_freq,self.topic_lengths):
+            if domain and self.topic_domains[ident]!=domain or topic and ident!=topic:
+                continue
+            score=sum(log(1+(self.topic_n-self.topic_df[t]+0.5)/(self.topic_df[t]+0.5))*
+                      f[t]*2.2/(f[t]+1.2*(0.25+0.75*dl/self.topic_avg))
+                      for t in sorted(terms) if f[t])
+            if score>0:
+                scored.append((score,ident))
+        if not scored: return []
+        raw=self.search(query,k=20,domain=domain,topic=topic)
+        best_by_topic={}
+        for hit in raw:
+            best_by_topic.setdefault(hit["topic"],hit)
+        results=[]
+        for score,ident in sorted(scored,key=lambda x:(-x[0],x[1])):
+            hit=best_by_topic.get(ident)
+            if hit is None:
+                hit=asdict(self.topic_primary[ident])
+                hit.pop("retrieval_text")
+            else:
+                hit=dict(hit)
+            hit.update(score=score,method="bm25_topic",evidence_role="reference_data_only")
+            results.append(hit)
+        return results[:k]
 
 def citation_gate(hits,cited_ids):
     """Verify exact repository evidence identity; not semantic entailment."""

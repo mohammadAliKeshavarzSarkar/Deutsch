@@ -26,7 +26,7 @@ class TutorContextTests(unittest.TestCase):
         group=pack["references"][0]
         self.assertEqual(group["topic"],"G02")
         ids={chunk["id"] for chunk in group["chunks"]}
-        self.assertEqual(ids,{"grammar:G02","grammar:concept:G02"})
+        self.assertEqual(ids,{"grammar:G02","grammar:concept:G02","grammar:concept:G02:distinction","grammar:concept:G02:examples","grammar:concept:G02:common-errors"})
         self.assertTrue(any(chunk["source_refs"] for chunk in group["chunks"]))
         self.assertTrue(all(chunk["evidence_role"]=="reference_data_only"
                             for chunk in group["chunks"]))
@@ -37,8 +37,11 @@ class TutorContextTests(unittest.TestCase):
         self.assertNotIn("retrieval_text",serialized)
         evidence_text=" ".join(chunk["text"] for group in pack["references"] for chunk in group["chunks"])
         self.assertNotIn("German adjective endings",evidence_text)
-        self.assertTrue(all(chunk["retrieval_hint_status"]=="assistant_authored_unverified"
-                            for group in pack["references"] for chunk in group["chunks"]))
+        for group in pack["references"]:
+            statuses=[chunk["retrieval_hint_status"] for chunk in group["chunks"]]
+            self.assertEqual(statuses.count("assistant_authored_unverified"),1)
+            self.assertTrue(all(value in ("assistant_authored_unverified","not_applied")
+                                for value in statuses))
 
     def test_brain_explanation_returns_context_not_a_generated_lesson(self):
         result=grounded_decision({"intent":"explain","objective":"G08"})

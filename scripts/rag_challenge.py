@@ -27,28 +27,34 @@ CASES=(
  ("n04","Gib mir das offizielle Ergebnis meiner TestDaF-Prüfung",()),
 )
 
-def evaluate(search=None,k=5):
+def evaluate(search=None,k=5,raw_search=None):
     idx=Index()
-    if search is None: search=idx.search
+    if search is None: search=idx.search_topics
+    if raw_search is None: raw_search=idx.search
     known={c.id for c in idx.chunks}
     rows=[]
     for ident,query,gold in CASES:
         if not set(gold)<=known: raise ValueError("unknown gold")
         t=perf_counter()
-        candidates=search(query,k=min(20,k*2))
+        candidates=search(query,k=20)
+        raw_candidates=raw_search(query,k=20)
         scored=score_topics(candidates,gold,k=k)
         latency=(perf_counter()-t)*1000
         ids=[h["id"] for h in scored["hits"]]
+        candidate_topics={h["topic"] for h in raw_candidates}
+        duplicate_rate=1-len(candidate_topics)/len(raw_candidates) if raw_candidates else 0.0
         rows.append(dict(id=ident,query=query,gold=list(gold),hits=ids,
             retrieved_topics=scored["topics"],recall=scored["recall"],
-            rr=scored["rr"],latency_ms=latency))
+            rr=scored["rr"],latency_ms=latency,candidate_chunks=len(raw_candidates),
+            candidate_topics=len(candidate_topics),duplicate_chunk_rate=duplicate_rate))
     pos=[r for r in rows if r["gold"]]
     neg=[r for r in rows if not r["gold"]]
     return dict(benchmark="challenge-v1",k=k,positive=len(pos),negative=len(neg),
         recall=sum(r["recall"] for r in pos)/len(pos),
         mrr=sum(r["rr"] for r in pos)/len(pos),
         negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),
-        mean_query_ms=sum(r["latency_ms"] for r in rows)/len(rows),cases=rows)
+        mean_query_ms=sum(r["latency_ms"] for r in rows)/len(rows),
+        mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),cases=rows)
 
 if __name__=="__main__":
     print(json.dumps(evaluate(),ensure_ascii=False,indent=2))
