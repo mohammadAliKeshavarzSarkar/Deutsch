@@ -74,6 +74,28 @@ def prepare(index,cases):
                          index.search_chunks(query,k=20,method="semantic",min_cosine=-1)))
     return prepared
 
+def failure_class(gold, scored, ranked, dense, lex):
+    """Diagnostic labels only; never use gold labels in live retrieval."""
+    if not gold:
+        return "unsupported_accepted" if ranked else "unsupported_abstained"
+    if scored["recall"] == 1:
+        return "complete_hit"
+    if not ranked:
+        return "positive_abstained"
+    expected={ident.rsplit(":",1)[1] for ident in gold}
+    available={h["topic"] for h in dense}
+    lexical={h["topic"] for h in lex}
+    admitted={h["topic"] for h in ranked}
+    missing=expected-set(scored["topics"])
+    if missing & admitted:
+        return "rank_cutoff"
+    if missing & available:
+        return "policy_filtered"
+    if missing & lexical:
+        return "lexical_only_candidate"
+    return "candidate_missing"
+
+
 def metrics(prepared,policy):
     rows=[]
     for ident,query,gold,lex,dense,raw in prepared:
@@ -88,6 +110,7 @@ def metrics(prepared,policy):
         semantic_second=dense_order[1] if len(dense_order)>1 else None
         lexical_top=lexical_order[0] if lexical_order else None
         rows.append(dict(id=ident,expected=list(gold),hits=ids,
+             failure_class=failure_class(gold,scored,ranked,dense,lex),
              retrieved_topics=scored["topics"],recall=scored["recall"],rr=scored["rr"],
              candidate_chunks=len(raw),candidate_topics=len(candidate_topics),
              duplicate_chunk_rate=duplicate_rate,
@@ -108,7 +131,9 @@ def metrics(prepared,policy):
     return dict(recall=sum(r["recall"] for r in pos)/len(pos),
                 mrr=sum(r["rr"] for r in pos)/len(pos),
                 negative_abstention=sum(not r["retrieved_topics"] for r in neg)/len(neg),
-                mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),cases=rows)
+                mean_duplicate_chunk_rate=sum(r["duplicate_chunk_rate"] for r in rows)/len(rows),
+                failure_counts={label:sum(r["failure_class"]==label for r in rows)
+                                for label in sorted({r["failure_class"] for r in rows})},cases=rows)
 
 def select(prepared):
     candidates=[]
