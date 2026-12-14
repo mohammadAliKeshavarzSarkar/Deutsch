@@ -78,7 +78,7 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNotNone(selected)
         self.assertEqual(selected[1]["recall"],1)
         self.assertEqual(selected[1]["negative_abstention"],1)
-        self.assertIsNone(select([prepared[0],("n","negative",(),[],[dict(self.b,score=.95)])]))
+        self.assertIsNone(select([prepared[0],("n","negative",(),[],[dict(self.b,score=.95)],[dict(self.b,score=.95)])]))
 
     def test_selection_prefers_wider_band_when_metrics_tie(self):
         prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.90)],[dict(self.a,score=.90)]),
@@ -99,11 +99,13 @@ class PolicyTests(unittest.TestCase):
         self.assertFalse(gate["brain_default_enabled"])
 
     def test_generalization_gate_is_experimental_only(self):
-        passed=policy_gate({"recall":0.5,"negative_abstention":0.75},
-                           {"recall":0.6,"negative_abstention":0.75})
-        self.assertEqual(passed["status"],"experimental_only")
+        passed=policy_gate({"recall":0.5,"negative_abstention":0.75})
+        self.assertEqual(passed["status"],"experimental_only_independent_validation_required")
+        self.assertFalse(passed["generalization_passed"])
         self.assertFalse(passed["production_ready"])
         self.assertFalse(passed["brain_default_enabled"])
+        blocked=policy_gate({"recall":0.49,"negative_abstention":0.75})
+        self.assertEqual(blocked["status"],"blocked_calibration")
 
     def test_search_interface(self):
         idx=HybridIndex(FixtureEncoder())
