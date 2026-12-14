@@ -87,16 +87,23 @@ class PolicyTests(unittest.TestCase):
             best_chunk_per_topic([{"id":"x","score":.9}])
 
     def test_topic_balanced_rank_does_not_change_live_rank(self):
-        a,b=self.a,self.b
+        idx=Index()
+        g02=idx.search("G02",topic="G02")
+        g07=idx.search("G07",topic="G07")
+        self.assertGreaterEqual(len(g02),2)
+        a,b=g02[0],g07[0]
         p=Policy(.8,.5,0)
-        lexical=[dict(a,score=2),dict(a,score=1.9),dict(b,score=1.8)]
-        dense=[dict(a,score=.95),dict(a,score=.94,id="grammar:G02:other"),
+        # Use distinct, corpus-authentic chunks. citation_gate intentionally
+        # rejects fabricated IDs and altered evidence metadata.
+        lexical=[dict(g02[0],score=2),dict(g02[1],score=1.9),dict(b,score=1.8)]
+        dense=[dict(g02[0],score=.95),dict(g02[1],score=.94),
                dict(b,score=.93)]
         live=rank(lexical,dense,p,k=20)
         experiment=topic_balanced_rank(lexical,dense,p,k=20)
         self.assertEqual(len(live),3)
         self.assertEqual({h["topic"] for h in experiment},{"G02","G07"})
         self.assertEqual(len(experiment),2)
+        self.assertEqual({h["id"] for h in live},{h["id"] for h in dense})
 
     def test_experimental_corroboration(self):
         a,b=self.a,self.b
