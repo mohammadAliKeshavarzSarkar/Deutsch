@@ -96,16 +96,35 @@ def failure_class(gold, scored, ranked, dense, lex):
     return "candidate_missing"
 
 
+def best_chunk_per_topic(hits):
+    """Keep the highest-scoring chunk per topic, with deterministic tie breaks."""
+    best={}
+    for hit in hits:
+        topic=hit.get("topic")
+        if not isinstance(topic,str) or not topic:
+            raise ValueError("topic metadata required")
+        previous=best.get(topic)
+        if previous is None or (hit["score"],hit["id"])>(previous["score"],previous["id"]):
+            best[topic]=hit
+    return sorted(best.values(),key=lambda h:(-h["score"],h["id"]))
+
+
+def topic_balanced_rank(lexical,dense,policy,k=20):
+    """Evaluation-only topic balancing before RRF; does not change live retrieval."""
+    return rank(best_chunk_per_topic(lexical),best_chunk_per_topic(dense),policy,k=k)
+
+
 def corroborated_hits(ranked, lexical):
     """Experimental candidate-level corroboration, not entailment."""
     topics={h["topic"] for h in lexical}
     return [h for h in ranked if h["topic"] in topics]
 
 
-def metrics(prepared,policy,*,require_corroboration=False):
+def metrics(prepared,policy,*,require_corroboration=False,topic_balance=False):
     rows=[]
     for ident,query,gold,lex,dense,raw in prepared:
-        ranked=rank(lex,dense,policy,k=20)
+        ranked=(topic_balanced_rank(lex,dense,policy,k=20) if topic_balance
+                else rank(lex,dense,policy,k=20))
         if require_corroboration:
             ranked=corroborated_hits(ranked,lex)
         scored=score_topics(ranked,gold,k=5)
@@ -175,13 +194,16 @@ def run(model_dir):
     transfer_v1=metrics(prepare(idx,TRANSFER),policy)
     v2_prepared=prepare(idx,CHALLENGE_V2)
     challenge_v2=metrics(v2_prepared,policy)
+    topic_balance=dict(calibration=metrics(calibration,policy,topic_balance=True),
+        challenge_v2_diagnostic=metrics(v2_prepared,policy,topic_balance=True),
+        production_ready=False,brain_default_enabled=False)
     corroboration=dict(calibration=metrics(calibration,policy,require_corroboration=True),
         challenge_v2_diagnostic=metrics(v2_prepared,policy,require_corroboration=True),
         production_ready=False,brain_default_enabled=False)
     gate=policy_gate(calibration_score)
     return dict(**gate,policy=asdict(policy),calibration=calibration_score,
         challenge_v1=challenge_v1,transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
-        corroboration_experiment=corroboration,
+        corroboration_experiment=corroboration,topic_balance_experiment=topic_balance,
         evaluation_note="challenge-v2 has been inspected and is diagnostic only; no blind holdout or independent educational validation is available")
 
 if __name__=="__main__":

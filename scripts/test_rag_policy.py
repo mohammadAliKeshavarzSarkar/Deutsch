@@ -1,6 +1,6 @@
 import unittest
 from rag_policy import Policy,rank,search
-from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare,failure_class
+from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare,failure_class,best_chunk_per_topic,topic_balanced_rank
 from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_challenge import CASES
 from rag_search import Index
@@ -74,6 +74,36 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNone(negative["semantic_top_cosine"])
         self.assertEqual(result["negative_abstention"],1.0)
         self.assertEqual(result["failure_counts"],{"complete_hit":1,"unsupported_abstained":1})
+
+    def test_topic_balancing_removes_duplicate_chunks_without_losing_topics(self):
+        a,b=self.a,self.b
+        duplicates=[dict(a,score=.95),dict(a,score=.94,id="grammar:G02:other"),
+                    dict(b,score=.93)]
+        balanced=best_chunk_per_topic(duplicates)
+        self.assertEqual([h["topic"] for h in balanced],["G02","G07"])
+        self.assertEqual(balanced[0]["id"],a["id"])
+        self.assertEqual(len(best_chunk_per_topic(balanced)),2)
+        with self.assertRaises(ValueError):
+            best_chunk_per_topic([{"id":"x","score":.9}])
+
+    def test_topic_balanced_rank_does_not_change_live_rank(self):
+        idx=Index()
+        g02=idx.search("G02",topic="G02")
+        g07=idx.search("G07",topic="G07")
+        self.assertGreaterEqual(len(g02),2)
+        a,b=g02[0],g07[0]
+        p=Policy(.8,.5,0)
+        # Use distinct, corpus-authentic chunks. citation_gate intentionally
+        # rejects fabricated IDs and altered evidence metadata.
+        lexical=[dict(g02[0],score=2),dict(g02[1],score=1.9),dict(b,score=1.8)]
+        dense=[dict(g02[0],score=.95),dict(g02[1],score=.94),
+               dict(b,score=.93)]
+        live=rank(lexical,dense,p,k=20)
+        experiment=topic_balanced_rank(lexical,dense,p,k=20)
+        self.assertEqual(len(live),3)
+        self.assertEqual({h["topic"] for h in experiment},{"G02","G07"})
+        self.assertEqual(len(experiment),2)
+        self.assertEqual({h["id"] for h in live},{h["id"] for h in dense})
 
     def test_experimental_corroboration(self):
         a,b=self.a,self.b

@@ -1,0 +1,3 @@
+# S13 — Topic crowding experiment
+
+Latest baseline: 6f61a0334e116dd5d9b1c1814f2f8d8b858647a0. The benchmark reports a mean duplicate-chunk rate around 35% in the inspected diagnostic sets. Added an evaluation-only variant that keeps the highest-scoring chunk per topic independently in lexical and dense candidate lists before the existing gated RRF ranker. It reports calibration and challenge-v2 diagnostic metrics side-by-side. This is not a production policy and is not tuned on challenge-v2. Tests verify deterministic de-duplication, metadata fail-closed behavior, topic coverage, and that live rank is unchanged. The v2 cases remain assistant-authored diagnostics; independent review and blind holdout are still absent.
