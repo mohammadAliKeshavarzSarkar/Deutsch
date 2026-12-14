@@ -9,12 +9,15 @@ Status: S13 prototype. Search hints are assistant-authored and require German-la
 - `topic-enrichment.json`: multilingual German/English query phrases for all 33 current topics. These are discovery hints, not definitions, cited source passages or answer keys.
 - `knowledge/grammar/concept-cards.json`: 12 original grammar explanations with examples, distinctions, common errors and IDS grammis source URLs. These cards are indexed as separate chunks, but remain `needs_human_review` until a qualified reviewer checks the content. They are not yet production teaching material.
 - The current index contains 45 chunks: 33 base grammar/vocabulary topics plus 12 source-linked grammar concept cards. The corpus loader creates `retrieval_text` for BM25 and E5 indexing. Search results intentionally omit this field. Tutors receive the source text, stable ID, locator, revision and review metadata instead.
-- Every chunk records the enrichment file as a supplemental document and hashes both the base source and enrichment file. A changed source invalidates the prior revision.
+- Every chunk records exact `source_fields` in addition to its stable parent/document ID, section and part coordinates, counts, overlap, language, access, origin, review status, source references, locator, revision hash and chunking version.
+- `rights_status=license_unasserted` and `redistribution_allowed=false` are explicit: repository visibility and local indexing do not grant redistribution rights or assert a third-party license. `indexing_basis=repository_local_allowlist` records why this corpus entry was admitted.
+- Concept-card source links are parsed and restricted to the exact HTTPS host `grammis.ids-mannheim.de`; prefix-lookalike domains and credential-bearing URLs fail closed. Hint and card schemas reject unknown fields so hidden instructions cannot enter the indexed metadata.
+- Every chunk records the relevant source files and hashes them in its revision. A changed source invalidates the prior revision.
 - Citation validation checks exact corpus membership and provenance. It does not prove that a passage semantically supports a proposed answer.
 
 ## Rights and privacy boundary
 
-Do not index copyrighted textbook passages, answer keys, private learner work, account data, personal records or unverified access-controlled material. Chapter mappings may guide authorized study but do not grant rights to reproduce or index a book. Public reference metadata and private learner evidence must remain separate.
+Do not index copyrighted textbook passages, answer keys, private learner work, account data, personal records or unverified access-controlled material. Chapter mappings may guide authorized study but do not grant rights to reproduce or index a book. Public reference metadata and private learner evidence must remain separate. `access=public` describes repository visibility only; it is not a license grant.
 
 ## Adding or revising search hints
 

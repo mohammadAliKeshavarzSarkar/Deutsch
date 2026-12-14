@@ -49,6 +49,12 @@ def audit_corpus(model_dir=None):
             raise ValueError("invalid overlap metadata")
         if len(chunk.revision) != 64:
             raise ValueError("invalid source revision")
+        if not chunk.source_fields or any(not isinstance(field, str) or not field for field in chunk.source_fields):
+            raise ValueError("missing exact source-field metadata")
+        if chunk.rights_status != "license_unasserted" or chunk.indexing_basis != "repository_local_allowlist":
+            raise ValueError("unrecognized rights metadata")
+        if chunk.redistribution_allowed is not False:
+            raise ValueError("redistribution rights must not be inferred")
 
     for parent, rows in by_parent.items():
         expected = len(rows)
@@ -94,6 +100,9 @@ def audit_corpus(model_dir=None):
         ),
         section_counts=dict(sorted(Counter(c.section for c in chunks).items())),
         review_status_counts=dict(sorted(Counter(c.review_status for c in chunks).items())),
+        rights_status_counts=dict(sorted(Counter(c.rights_status for c in chunks).items())),
+        indexing_basis_counts=dict(sorted(Counter(c.indexing_basis for c in chunks).items())),
+        redistribution_permitted_chunks=sum(1 for c in chunks if c.redistribution_allowed),
         hint_carriers=sum(hint_counts.values()),
         word_counts=_distribution(word_counts),
         char_counts=_distribution(char_counts),

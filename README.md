@@ -2,7 +2,7 @@
 
 **A German-first, evidence-driven adaptive learning framework for B2–C1 recovery, academic German and Digital TestDaF preparation.**
 
-Master Plan v0.9 · S16 tutor-context prototype · Pre-release
+Master Plan v0.9 · S13 Advanced RAG (only active milestone) · Pre-release
 
 Deutsch is an open-view repository of reusable educational guidance, structured knowledge, AI tutor instructions and Python planning utilities. It is designed to turn fragmented language study into a coherent learning cycle, not to replace teachers, licensed textbooks or official examination assessment.
 
@@ -150,6 +150,8 @@ print(plan)
 The result contains the six-category allocation, provisional textbook candidates, reserved and remaining grammar minutes, and an empty textbook assignment list. Actual assignment activation is a separate reviewed step.
 
 ## 8. Development roadmap
+
+**Current execution gate:** S13 Advanced RAG is the only active milestone. Do not advance S14–S18 until S13 technical, chunking, retrieval, provenance, integration and evaluation gates are satisfied and the user explicitly authorizes proceeding. Later-stage code and notes already present in this repository are not authorization to continue those milestones.
 
 | Sprint | Purpose | State |
 | --- | --- | --- |

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from rag_chunking import CHUNKING_VERSION, split_section
 
@@ -18,6 +19,7 @@ class Chunk:
     parent_id: str
     document: str
     source_field: str
+    source_fields: tuple
     section: str
     section_label: str
     locator: str
@@ -42,6 +44,9 @@ class Chunk:
     retrieval_hint_status: str = "not_applied"
     language: str = "de"
     access: str = "public"
+    rights_status: str = "license_unasserted"
+    indexing_basis: str = "repository_local_allowlist"
+    redistribution_allowed: bool = False
     origin: str = "repository_original"
     review_status: str = "prototype"
 
@@ -71,7 +76,9 @@ def _read(root, path):
 def _validate_hints(data, expected):
     if not isinstance(data, dict):
         raise ValueError("retrieval hint document")
-    if data.get("schema_version") != 1 or data.get("authorship") != "assistant_authored":
+    if (set(data) != {"schema_version", "authorship", "review_status", "usage", "topics"}
+            or data.get("schema_version") != 1
+            or data.get("authorship") != "assistant_authored"):
         raise ValueError("retrieval hint metadata")
     if data.get("review_status") != "needs_human_review":
         raise ValueError("retrieval hint review status")
@@ -82,6 +89,8 @@ def _validate_hints(data, expected):
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError("retrieval topic object")
+        if set(row) != {"id", "de", "en"}:
+            raise ValueError("unexpected retrieval hint fields")
         ident = row.get("id")
         if not isinstance(ident, str) or ident in by_id:
             raise ValueError("duplicate or invalid retrieval topic")
@@ -100,7 +109,9 @@ def _validate_hints(data, expected):
 
 
 def _validate_cards(data, grammar_topics):
-    if not isinstance(data, dict) or data.get("schema_version") != 1:
+    if (not isinstance(data, dict)
+            or set(data) != {"schema_version", "authorship", "review_status", "target_band", "source_policy", "cards"}
+            or data.get("schema_version") != 1):
         raise ValueError("concept card document")
     if (data.get("authorship") != "assistant_authored"
             or data.get("review_status") != "needs_human_review"):
@@ -112,6 +123,8 @@ def _validate_cards(data, grammar_topics):
     for card in cards:
         if not isinstance(card, dict):
             raise ValueError("concept card object")
+        if set(card) != {"id", "topic", "title", "explanation", "distinction", "examples", "common_errors", "source_refs"}:
+            raise ValueError("unexpected concept card fields")
         ident = card.get("id")
         topic = card.get("topic")
         if (not isinstance(ident, str) or ident in result
@@ -129,8 +142,12 @@ def _validate_cards(data, grammar_topics):
                 raise ValueError("concept card supporting text")
         if len(card["examples"]) < 2 or len(card["common_errors"]) < 1:
             raise ValueError("concept card pedagogical depth")
-        if any(not u.startswith("https://grammis.ids-mannheim.de/") for u in card["source_refs"]):
-            raise ValueError("concept card source allowlist")
+        for source_url in card["source_refs"]:
+            parsed = urlsplit(source_url)
+            if (parsed.scheme != "https" or parsed.hostname != "grammis.ids-mannheim.de"
+                    or parsed.username is not None or parsed.password is not None
+                    or parsed.port not in (None, 443)):
+                raise ValueError("concept card source allowlist")
         if any(k in card for k in ("prompt", "answer", "solution", "answer_key")):
             raise ValueError("exercise material is not indexable")
         result[ident] = card
@@ -209,8 +226,10 @@ def load_corpus():
             seen.add(ident)
             result.append(Chunk(
                 id=ident, parent_id=ident, document=path,
-                source_field="topic_record", section="core", section_label="Kernwissen",
-                locator="id=" + topic + ";fields=" + ",".join(fields),
+                source_field="topic_record",
+                source_fields=tuple(fields + (("error",) if domain == "grammar" else ())),
+                section="core", section_label="Kernwissen",
+                locator="id=" + topic + ";fields=" + ",".join(fields + (("error",) if domain == "grammar" else ())),
                 revision=_revision(revision_sources), title=values[0], text=text,
                 topic=topic, domain=domain, retrieval_text="\n".join(retrieval_parts),
                 chunk_index=1, chunk_count=1, section_index=1, section_count=1,
@@ -283,7 +302,8 @@ def load_corpus():
             supplemental = (grammar_path, hints_path) if has_hints else (grammar_path,)
             result.append(Chunk(
                 id=chunk_id, parent_id=ident, document=cards_path,
-                source_field=field, section=field, section_label=part["label"],
+                source_field=field, source_fields=(field,),
+                section=field, section_label=part["label"],
                 locator=f"id={ident};field={field};part={segment.part_index}/{segment.part_count}",
                 revision=part["revision"], title=card["title"], text=segment.text,
                 topic=topic, domain="grammar", retrieval_text=part["retrieval_text"],
