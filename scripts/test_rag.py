@@ -13,6 +13,14 @@ class RagTests(unittest.TestCase):
         self.assertEqual(len({c.id for c in chunks}),81)
         for c in chunks:
             self.assertEqual(c.access,"public")
+            self.assertEqual(c.rights_status,"license_unasserted")
+            self.assertEqual(c.indexing_basis,"repository_local_allowlist")
+            self.assertIs(c.redistribution_allowed,False)
+            self.assertTrue(c.source_fields)
+            if c.source_field == "topic_record":
+                self.assertIn("rule" if c.domain == "grammar" else "example",c.source_fields)
+            else:
+                self.assertEqual(c.source_fields,(c.source_field,))
             self.assertEqual(c.chunking_version,CHUNKING_VERSION)
             self.assertEqual(c.char_count,len(c.text))
             self.assertEqual(c.word_count,len(c.text.split()))
@@ -81,7 +89,7 @@ class RagTests(unittest.TestCase):
         self.assertTrue(citation_gate(hits,["grammar:G12"]))
         self.assertFalse(citation_gate(hits,["vocabulary:V01"]))
         self.assertFalse(citation_gate(hits,[]))
-        for field in ("text","revision","access","locator","retrieval_hint_status","parent_id","source_field","section","chunk_index","chunk_count","chunking_version","source_refs"):
+        for field in ("text","revision","access","locator","retrieval_hint_status","parent_id","source_field","section","chunk_index","chunk_count","chunking_version","source_refs","source_fields","rights_status","indexing_basis","redistribution_allowed"):
             with self.assertRaises(ValueError):
                 citation_gate([dict(hits[0],**{field:"altered"})],["grammar:G12"])
 
