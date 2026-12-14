@@ -75,6 +75,27 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result["negative_abstention"],1.0)
         self.assertEqual(result["failure_counts"],{"complete_hit":1,"unsupported_abstained":1})
 
+    def test_experimental_corroboration(self):
+        a,b=self.a,self.b
+        p=Policy(.8,.5,0)
+        prepared=[("p","positive",(a["id"],),[dict(a,score=2)],
+                   [dict(a,score=.91),dict(b,score=.90)],[]),
+                  ("n","unsupported",(),[dict(a,score=2)],
+                   [dict(b,score=.90)],[])]
+        baseline=metrics(prepared,p)
+        trial=metrics(prepared,p,require_corroboration=True)
+        self.assertEqual(baseline["negative_abstention"],0)
+        self.assertEqual(trial["negative_abstention"],1)
+        self.assertEqual(trial["recall"],1)
+        self.assertEqual(trial["cases"][0]["retrieved_topics"],["G02"])
+        # Agreement can still falsely accept unsupported requests.
+        agreed=[prepared[0],("n","unsupported",(),[dict(b,score=2)],
+                            [dict(b,score=.90)],[])]
+        self.assertEqual(metrics(agreed,p,require_corroboration=True)["negative_abstention"],0)
+        # A valid semantic paraphrase without lexical overlap can be lost.
+        absent=[("p","positive",(a["id"],),[],[dict(a,score=.91)],[]),prepared[1]]
+        self.assertEqual(metrics(absent,p,require_corroboration=True)["recall"],0)
+
     def test_failure_classification(self):
         gold=("grammar:G02",)
         a,b=self.a,self.b

@@ -96,10 +96,18 @@ def failure_class(gold, scored, ranked, dense, lex):
     return "candidate_missing"
 
 
-def metrics(prepared,policy):
+def corroborated_hits(ranked, lexical):
+    """Experimental candidate-level corroboration, not entailment."""
+    topics={h["topic"] for h in lexical}
+    return [h for h in ranked if h["topic"] in topics]
+
+
+def metrics(prepared,policy,*,require_corroboration=False):
     rows=[]
     for ident,query,gold,lex,dense,raw in prepared:
         ranked=rank(lex,dense,policy,k=20)
+        if require_corroboration:
+            ranked=corroborated_hits(ranked,lex)
         scored=score_topics(ranked,gold,k=5)
         ids=[h["id"] for h in scored["hits"]]
         candidate_topics={h["topic"] for h in raw}
@@ -165,10 +173,15 @@ def run(model_dir):
     policy,calibration_score=selected
     challenge_v1=metrics(prepare(idx,CASES),policy)
     transfer_v1=metrics(prepare(idx,TRANSFER),policy)
-    challenge_v2=metrics(prepare(idx,CHALLENGE_V2),policy)
+    v2_prepared=prepare(idx,CHALLENGE_V2)
+    challenge_v2=metrics(v2_prepared,policy)
+    corroboration=dict(calibration=metrics(calibration,policy,require_corroboration=True),
+        challenge_v2_diagnostic=metrics(v2_prepared,policy,require_corroboration=True),
+        production_ready=False,brain_default_enabled=False)
     gate=policy_gate(calibration_score)
     return dict(**gate,policy=asdict(policy),calibration=calibration_score,
         challenge_v1=challenge_v1,transfer_v1_diagnostic=transfer_v1,challenge_v2=challenge_v2,
+        corroboration_experiment=corroboration,
         evaluation_note="challenge-v2 has been inspected and is diagnostic only; no blind holdout or independent educational validation is available")
 
 if __name__=="__main__":
