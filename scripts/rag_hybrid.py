@@ -10,6 +10,18 @@ MAX_SEQUENCE_TOKENS = 512
 ENCODE_BATCH_SIZE = 32
 
 
+def validate_e5_prefixes(texts):
+    """Require the documented E5 task prefix before any tokenizer/model call."""
+    if not isinstance(texts, (list, tuple)) or not texts:
+        raise ValueError("non-empty text sequence required")
+    if any(not isinstance(text, str)
+           or not any(text.startswith(prefix) and text[len(prefix):].strip()
+                      for prefix in ("query: ", "passage: "))
+           for text in texts):
+        raise ValueError("E5 inputs must include a non-empty query: or passage: prefix")
+    return texts
+
+
 def token_lengths(tokenizer, texts, *, max_tokens=MAX_SEQUENCE_TOKENS):
     if not isinstance(texts, (list, tuple)) or not texts:
         raise ValueError("non-empty text sequence required")
@@ -49,11 +61,13 @@ class E5Encoder:
             raise ValueError("expected 384-dimensional E5-small model")
 
     def token_counts(self, texts):
+        validate_e5_prefixes(texts)
         return token_lengths(self.tokenizer, texts)
 
     def encode(self, texts):
         if not isinstance(texts, (list, tuple)) or not texts:
             raise ValueError("non-empty text sequence required")
+        validate_e5_prefixes(texts)
         torch = self.torch
         vectors = []
         with torch.inference_mode():
