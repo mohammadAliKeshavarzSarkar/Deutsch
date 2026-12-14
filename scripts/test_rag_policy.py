@@ -1,5 +1,6 @@
 import unittest
 from rag_policy import Policy,rank,search
+from rag_calibrate import MIXED_CASES
 from rag_calibrate import CALIBRATION,TRANSFER,metrics,select,policy_gate,prepare,failure_class,best_chunk_per_topic,topic_balanced_rank,expanded_dense_candidates
 from rag_challenge_v2 import CASES as CHALLENGE_V2
 from rag_challenge import CASES
@@ -171,6 +172,17 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(prepared),2)
         self.assertEqual(prepared[0][0],CHALLENGE_V2[0]["id"])
         self.assertEqual(prepared[0][2],tuple(CHALLENGE_V2[0]["gold"]))
+
+    def test_mixed_diagnostic_is_separate(self):
+        self.assertEqual(len(MIXED_CASES),8)
+        self.assertEqual(sum(bool(x[2]) for x in MIXED_CASES),4)
+        legacy=[r[0] for group in (CALIBRATION,TRANSFER,CASES) for r in group]
+        legacy.extend(r["id"] for r in CHALLENGE_V2)
+        self.assertFalse(set(legacy)&{r[0] for r in MIXED_CASES})
+        prepared=prepare(HybridIndex(FixtureEncoder()),MIXED_CASES)
+        result=metrics(prepared,Policy(.8,.5,0))
+        self.assertEqual(len(result["cases"]),8)
+        self.assertFalse(policy_gate(result)["production_ready"])
 
     def test_selection(self):
         prepared=[("p","positive",(self.a["id"],),[],[dict(self.a,score=.89)],[dict(self.a,score=.89)]),
