@@ -36,8 +36,10 @@ def _validate_pack(pack):
 
 def _copy_chunk(hit):
     fields=("id","title","text","document","locator","revision","origin",
-            "review_status","retrieval_hint_status","language","access")
+            "review_status","retrieval_hint_status","language","access",
+            "rights_status","indexing_basis","redistribution_allowed")
     result={field:hit[field] for field in fields}
+    result["source_fields"]=list(hit["source_fields"])
     result["source_refs"]=list(hit.get("source_refs",()))
     result["supplemental_documents"]=list(hit.get("supplemental_documents",()))
     result["evidence_role"]="reference_data_only"
