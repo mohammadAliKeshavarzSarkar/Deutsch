@@ -138,7 +138,11 @@
         "retrieval_hint_status",
         "language",
         "access",
-        "evidence_role"
+        "evidence_role",
+        "rights_status",
+        "indexing_basis",
+        "redistribution_allowed",
+        "source_fields"
       ],
       "properties": {
         "id": {
@@ -213,6 +217,23 @@
         },
         "evidence_role": {
           "const": "reference_data_only"
+        },
+        "rights_status": {
+          "const": "license_unasserted"
+        },
+        "indexing_basis": {
+          "const": "repository_local_allowlist"
+        },
+        "redistribution_allowed": {
+          "const": false
+        },
+        "source_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },

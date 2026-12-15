@@ -31,6 +31,27 @@ class TutorContextTests(unittest.TestCase):
         self.assertTrue(all(chunk["evidence_role"]=="reference_data_only"
                             for chunk in group["chunks"]))
 
+    def assert_rights_preserved(self, pack):
+        index=Index()
+        self.assertTrue(pack["references"])
+        for group in pack["references"]:
+            topic=group["topic"]
+            raw={h["id"]:h for h in index.search(topic,k=20,topic=topic)}
+            for chunk in group["chunks"]:
+                for field in ("rights_status","indexing_basis","redistribution_allowed"):
+                    self.assertEqual(chunk[field],raw[chunk["id"]][field])
+                self.assertEqual(chunk["source_fields"],list(raw[chunk["id"]]["source_fields"]))
+                self.assertIs(chunk["redistribution_allowed"],False)
+
+    def test_explanation_rights_preserved_at_brain_boundary(self):
+        result=grounded_decision({"intent":"explain","objective":"G02"})
+        self.assert_rights_preserved(result["lesson_context"])
+        self.assertEqual(result["references"],[c for g in result["lesson_context"]["references"] for c in g["chunks"]])
+
+    def test_correction_rights_preserved(self):
+        self.assert_rights_preserved(build_correction_context({"feedback":[
+            {"status":"error","confirmed":True,"topic":"Rektion"}]}))
+
     def test_search_aliases_never_appear_as_evidence(self):
         pack=build_explanation_context("German adjective endings")
         serialized=json.dumps(pack,ensure_ascii=False)
