@@ -170,3 +170,73 @@ All pages below were opened on 2026-12-16. The locators above identify the relev
 - G08: [366](https://grammis.ids-mannheim.de/systematische-grammatik/366); [2109](https://grammis.ids-mannheim.de/systematische-grammatik/2109); [2602](https://grammis.ids-mannheim.de/systematische-grammatik/2602); [1279](https://grammis.ids-mannheim.de/systematische-grammatik/1279); [1202](https://grammis.ids-mannheim.de/systematische-grammatik/1202); [trotz](https://grammis.ids-mannheim.de/praepositionen/299304); [trotzDEM](https://grammis.ids-mannheim.de/konnektoren/406917).
 - G14: [909](https://grammis.ids-mannheim.de/terminologie/909); [6852](https://grammis.ids-mannheim.de/progr%40mm/6852); [3655](https://grammis.ids-mannheim.de/kontrastive-grammatik/3655); [anstatt](https://grammis.ids-mannheim.de/praepositionen/299330).
 - G15: [514](https://grammis.ids-mannheim.de/systematische-grammatik/514); [nehmen](https://grammis.ids-mannheim.de/verbvalenz/400800); [beeinflussen](https://grammis.ids-mannheim.de/verbs/view/400355).
+
+
+---
+
+## Follow-up source-gap investigation — 2026-12-16
+
+Base reviewed: `main` `a75be6a24215c730caf4e9914e645333cf2a657a`.  
+Card source: `knowledge/grammar/concept-cards.json`, blob `711cdad003d41051d6f633c0a10e4068bb9f1afb`.  
+Scope: only the unresolved G08, G14 and G15 source gaps identified in the first audit. The original four-card audit is not repeated. The live cards and production corpus remain unchanged.
+
+### G08 — the simplified `aber / denn` versus `weil / obwohl` contrast
+
+**Reviewed card claim:** “Aber und denn verbinden Hauptsätze, während weil und obwohl Nebensätze einleiten.”
+
+**New primary IDS evidence**
+
+- IDS, *Konnektoren als funktionale Klasse*, https://grammis.ids-mannheim.de/systematische-grammatik/366, section “Syntaktische Eigenschaften und Subklassen”, especially the table “Nicht-integrierbare Konnektoren” and rows “Subjunktoren” (the list includes `obwohl` and `weil`); the same page describes the two broad syntactic classes and their clause formats. Section “Semantische Eigenschaften und Subklassen” lists `aber` as adversative and `denn` as causal/negative-restrictive depending on use.
+- IDS, *Anmerkungen zur Liste der Konjunktoren*, https://grammis.ids-mannheim.de/systematische-grammatik/2565, sections “aber, allein” and “denn”, paragraphs 41–69. IDS classifies `aber` as a non-Vorfeld-capable adverb connector, despite its ability to link two non-subordinated clauses. IDS treats the causal `denn` as a syntactic singleton: its relation is paratactic rather than ordinary syntactic coordination, and it cannot freely form an embedded complex sentence in the same way as `und`/`oder`.
+
+**Assessment: Partial — the learner-facing contrast is directionally useful but the class labels are over-simplified.** The source directly supports `weil` and `obwohl` as Subjunktoren and the verb-final subordinate-clause pattern. It does not support teaching `aber` and `denn` as one shared syntactic class. In IDS's analysis, `aber` and `denn` differ from each other as well as from canonical Konjunktoren. “Hauptsatz” alone also hides the distinction between syntactic integration, parataxis and word order.
+
+**Candidate wording for qualified human review**
+
+“`Weil` und `obwohl` leiten typischerweise einen Verbletztsatz ein. `Aber` kann zwei nicht-subordinierte Sätze verbinden und wird in der IDS-Analyse als nicht vorfeldfähiger Adverbkonnektor behandelt. Begründungs-`denn` verknüpft ebenfalls nicht-subordinierte Sätze, bildet mit ihnen aber ein parataktisches Verhältnis und wird bei IDS als syntaktischer Einzelgänger beschrieben.”
+
+Keep this as a candidate, not an approved card correction. For a B2–C1 learner card, a shorter pedagogical presentation may be preferable, provided it does not falsely classify `aber` and `denn` as a single syntactic type.
+
+### G14 — separate the semantics of `ohne ... zu` and `anstatt ... zu`
+
+**Reviewed card claim:** “Ohne ... zu und anstatt ... zu markieren unter anderem eine begleitende oder alternative Handlung.”
+
+**New primary IDS evidence**
+
+- IDS, *Infinitivkonstruktion*, https://grammis.ids-mannheim.de/terms/view/909, definition and example heading “Infinitivkonstruktionen mit um ... zu, ohne ... zu, anstatt ... zu” (paragraphs 88–100). The page confirms that these are infinitive-construction patterns and that the subject position remains open; the examples under the heading are images, so the page's text alone does not provide a complete semantic explanation of each pattern.
+- IDS, *ohne*, https://grammis.ids-mannheim.de/praepositionen/299313, sections “Phrasenbildung” and “Bedeutung” (paragraphs 74–102). It explicitly licenses `ohne + Infinitivphrase` and gives the general relation `X ohne Y`: the X-described situation holds while the Y-described situation is not present.
+- IDS, *Kontrafaktische Konsekutivsätze*, https://grammis.ids-mannheim.de/systematische-grammatik/999, paragraph 74. In discussing `ohne ... zu`, IDS says the positive counterpart of the event described by the `ohne`-construction is generally understood as an expected accompanying circumstance or expected consequence of the matrix event.
+- IDS, *anstatt*, https://grammis.ids-mannheim.de/praepositionen/299330, sections “Phrasenbildung” and “Bedeutung” (paragraphs 74–108). It licenses `anstatt + Infinitivphrase` (example: `anstatt zu kommen`); its semantic definition for following NPs concerns an object/event whose occurrence would have been more expected or more norm-conforming.
+- IDS, *Konnektoren als funktionale Klasse*, https://grammis.ids-mannheim.de/systematische-grammatik/366, semantic-class list (paragraphs 131–139), classifies `anstatt` / `anstatt dass` as substitutive.
+
+**Assessment: Partial — the card's combined wording obscures two distinct relations.** For `ohne ... zu`, the evidence supports absence/non-occurrence of an expected accompanying event, not an action that actually accompanies the matrix event. For `anstatt ... zu`, the source supports an infinitive phrase after `anstatt` and a substitutive semantic class; the exact infinitival construction is not given a full prose definition in the inspected entry. The more precise paraphrase is an event presented as a substitute for an expected or more appropriate event, with context determining the exact contrast.
+
+**Candidate wording for qualified human review**
+
+“`Ohne ... zu` bezeichnet, dass das im Infinitiv genannte Ereignis nicht stattfindet, obwohl es als begleitender Umstand erwartet werden könnte. `Anstatt ... zu` stellt das Infinitivereignis als Ersatz zu einem erwarteten oder naheliegenden Ereignis dar.”
+
+The first sentence has direct support across the IDS `ohne` and system-grammar pages. The second combines the IDS infinitive-phrase evidence with the general substitutive classification; retain a “partial / human review” status until a qualified reviewer approves the construction-specific paraphrase.
+
+### G15 — exact support for `eine Entscheidung treffen`
+
+**Reviewed card claim:** “Eine Entscheidung treffen entspricht in vielen Kontexten dem einfachen Verb entscheiden, ist aber eine feste Nomen-Verb-Verbindung.” Example: “Die Kommission trifft eine Entscheidung.”
+
+**New source checks**
+
+- IDS, *Nominalisierungsverb und Funktionsverb*, https://grammis.ids-mannheim.de/systematische-grammatik/514, paragraphs 63–79. This page directly lists `eine Vereinbarung treffen`, `eine Frage stellen`, `zur Kenntnis nehmen`, etc. as examples of nominalization-verb combinations, and distinguishes Funktionsverbgefüge as a subclass. A text search of the opened page did **not** find the exact phrase `eine Entscheidung treffen`.
+- IDS, *nehmen*, https://grammis.ids-mannheim.de/verbvalenz/400800, general notes (paragraphs 109–112), explicitly documents `auf jemanden Einfluss nehmen` among Funktionsverbgefüge examples; it does not establish `eine Entscheidung treffen`.
+- Duden, *Entscheidung*, https://www.duden.de/rechtschreibung/Entscheidung, section “Bedeutungen” (example under meaning 1) explicitly lists `eine Entscheidung treffen`; its section “Typische Verbindungen” identifies `treffen` as a very frequent verb with `Entscheidung`.
+
+**Assessment: Supported as a conventional collocation by Duden; not directly established by the IDS pages cited in this card.** The current card correctly calls it a fixed noun–verb connection rather than explicitly labelling this exact example a Funktionsverbgefüge. Do not silently upgrade it to an FVG on the basis of the IDS page's general definition. If the card's source policy requires IDS-only support, replace the example with an IDS-listed phrase such as `eine Vereinbarung treffen`; otherwise add Duden as a clearly identified supplementary lexical reference. The card's broader “fachsprachlich” register claim remains only partially supported by the first audit: IDS page 514 directly supports written and administrative/official contexts, not technical language as a generalization.
+
+### Follow-up disposition
+
+| Claim | Updated evidence status | Recommended action |
+|---|---|---|
+| G08 `aber / denn` versus `weil / obwohl` | Partial; class distinction needs nuance | Revise candidate wording; qualified review |
+| G14 `ohne ... zu` | Supported for absence of expected accompaniment | Clarify that the accompanying event does not occur |
+| G14 `anstatt ... zu` | Partial; substitutive interpretation is supported in combination, not fully defined in a dedicated infinitive entry | Keep cautious wording and human review |
+| G15 `eine Entscheidung treffen` | Supported by Duden; exact IDS support not found in inspected IDS pages | Add Duden as supplementary source or replace with IDS-listed example |
+| G15 “fachsprachlich” register | Not established by cited IDS passage | Narrow to written/administrative contexts or add direct evidence |
+
+All four cards remain `needs_human_review`. This follow-up adds source evidence and candidate wording only. It does not edit `knowledge/grammar/concept-cards.json`, the production corpus, retrieval policy, Brain, or any learner-facing material. No qualified independent German-language reviewer or learner evidence was added. Public availability of a source does not establish redistribution permission.
