@@ -94,7 +94,10 @@ class BrainLexicalDiagnosticsTests(unittest.TestCase):
                 "redistribution_allowed",
                 "source_fields",
             ):
-                self.assertEqual(chunk[field], raw[ident][field])
+                expected = raw[ident][field]
+                if field == "source_fields":
+                    expected = list(expected)
+                self.assertEqual(chunk[field], expected)
             self.assertIs(chunk["redistribution_allowed"], False)
 
 
