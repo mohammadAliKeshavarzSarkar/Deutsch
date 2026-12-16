@@ -8,7 +8,12 @@ Scope: independent code/evaluation-workstream review of the test design and exac
 
 ## Review conclusion
 
-**Not yet ready for merge.** The PR adds useful live-path diagnostics, but the last available exact-head CI results belong to the preceding commit and failed. The latest commit corrects both identified test-fixture problems, but a new workflow result for `e829503003b1e4968cc05fff15aa6330dc1526df` was not yet visible when this review record was written. Do not treat the latest patch as passing until Ubuntu and Windows both complete successfully on that exact SHA.
+**The diagnostics pass exact-head regression CI and are acceptable as a scoped S13 test-only contribution.** This is not a claim that mixed-intent handling or negative-query reliability is solved, and it is not permission to merge. The owner must still review/authorize the PR.
+
+Exact-head run [49781923519](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781923519) on `e829503003b1e4968cc05fff15aa6330dc1526df` completed successfully:
+- Ubuntu job `153367072838`: 190 tests passed; repository validation passed.
+- Windows job `153367072345`: 190 tests passed; repository validation passed.
+- No failures or skipped validation steps were reported in either job.
 
 ## What the tests exercise
 
@@ -39,7 +44,7 @@ The query â€œWelche Eigenschaften haben supraleitende Qubits bei QuantenverschrÃ
 
 - Run [49781245500](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781245500), head `7fe2a5cee9461cf3cb0eb29f4767b44259251a82`: Ubuntu and Windows failed. The source-fields type mismatch and no-match fixture failure were present.
 - Run [49781340452](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781340452), head `4aca85e4abd7aac07bf84bdcb1b0a6c0ea4787d4`: Ubuntu and Windows failed. The remaining failures were the unfiltered Brain result vs topic-filtered raw comparison, and the same no-match fixture issue.
-- The latest reviewed head is `e829503003b1e4968cc05fff15aa6330dc1526df`. No workflow run for this exact head was visible at the time of this record.
+- The latest reviewed head is `e829503003b1e4968cc05fff15aa6330dc1526df`. Exact-head regression run [49781923519](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781923519) passed on Ubuntu and Windows (190 tests each) and both repository validation steps passed.
 
 ## Interpretation limits
 
@@ -49,12 +54,11 @@ The query â€œWelche Eigenschaften haben supraleitende Qubits bei QuantenverschrÃ
 4. **Provenance:** exact equality of rights fields and source_fields at the final context boundary is a useful contract test. It is not a legal review or claim-level citation entailment test.
 5. The CI log still reports the existing assistant-authored challenge benchmark's lexical negative-abstention metric as 0.5. This PR does not change that policy or result. A single no-match fixture cannot substitute for broader negative-query evaluation.
 
-## Required next checks
+## Final evaluation disposition
 
-- Confirm the exact PR head is `e829503003b1e4968cc05fff15aa6330dc1526df`.
-- Wait for a new `Deutsch regression` run on that exact head.
-- Require both Ubuntu and Windows unit suites to pass, then confirm repository validation is not skipped.
-- If the mango query still returns a candidate, inspect its exact hits and select a genuinely zero-overlap fixture; do not loosen the no-match assertion.
-- Keep the lexical production default unchanged and do not merge without explicit owner approval.
+- Exact PR head confirmed: `e829503003b1e4968cc05fff15aa6330dc1526df`.
+- Exact-head Ubuntu and Windows regression suites passed (190 tests each); repository validation passed on both.
+- The replacement mango query now satisfies the no-match assertion in the exact-head CI run.
+- Keep the lexical production default unchanged. The PR is technically suitable as a diagnostic-only test contribution, but do not merge without explicit owner approval.
 
 This review is evaluation-workstream output, not independent linguistic review and not authorization to merge or advance beyond S13.
