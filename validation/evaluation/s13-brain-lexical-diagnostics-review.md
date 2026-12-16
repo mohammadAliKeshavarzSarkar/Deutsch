@@ -3,7 +3,8 @@
 Date: 2026-12-16  
 Reviewed PR: [#12 â€” S13: add live Brain lexical regression diagnostics](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/pull/12)  
 Base main SHA: `a75be6a24215c730caf4e9914e645333cf2a657a`  
-Latest reviewed head at this checkpoint: `e829503003b1e4968cc05fff15aa6330dc1526df`  
+Latest PR head: `83b0eeb498a512cd00fed530cec2b6f747234c6c`  
+Exact tested code head: `e829503003b1e4968cc05fff15aa6330dc1526df`  
 Scope: independent code/evaluation-workstream review of the test design and exact-head CI evidence. No runtime code, retrieval policy, threshold, corpus or test file was modified by this evaluation branch.
 
 ## Review conclusion
@@ -44,7 +45,7 @@ The query â€œWelche Eigenschaften haben supraleitende Qubits bei QuantenverschrÃ
 
 - Run [49781245500](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781245500), head `7fe2a5cee9461cf3cb0eb29f4767b44259251a82`: Ubuntu and Windows failed. The source-fields type mismatch and no-match fixture failure were present.
 - Run [49781340452](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781340452), head `4aca85e4abd7aac07bf84bdcb1b0a6c0ea4787d4`: Ubuntu and Windows failed. The remaining failures were the unfiltered Brain result vs topic-filtered raw comparison, and the same no-match fixture issue.
-- The latest reviewed head is `e829503003b1e4968cc05fff15aa6330dc1526df`. Exact-head regression run [49781923519](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781923519) passed on Ubuntu and Windows (190 tests each) and both repository validation steps passed.
+- The final PR head is `83b0eeb498a512cd00fed530cec2b6f747234c6c`. A commit comparison confirms its only change after the tested code head is the added `validation/engineering/s13-brain-lexical-diagnostics.md` record; the test file and runtime code are unchanged. Exact code-head regression run [49781923519](https://github.com/mohammadAliKeshavarzSarkar/Deutsch/actions/runs/49781923519) passed on Ubuntu and Windows (190 tests each) and both repository validation steps passed. No new workflow run was associated with the documentation-only follow-up.
 
 ## Interpretation limits
 
@@ -56,7 +57,7 @@ The query â€œWelche Eigenschaften haben supraleitende Qubits bei QuantenverschrÃ
 
 ## Final evaluation disposition
 
-- Exact PR head confirmed: `e829503003b1e4968cc05fff15aa6330dc1526df`.
+- Final PR head confirmed: `83b0eeb498a512cd00fed530cec2b6f747234c6c`; exact tested code head: `e829503003b1e4968cc05fff15aa6330dc1526df` (only a documentation file was added afterward).
 - Exact-head Ubuntu and Windows regression suites passed (190 tests each); repository validation passed on both.
 - The replacement mango query now satisfies the no-match assertion in the exact-head CI run.
 - Keep the lexical production default unchanged. The PR is technically suitable as a diagnostic-only test contribution, but do not merge without explicit owner approval.
