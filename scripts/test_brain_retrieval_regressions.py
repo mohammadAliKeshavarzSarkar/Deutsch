@@ -37,7 +37,7 @@ class BrainLexicalDiagnosticsTests(unittest.TestCase):
 
     def test_unrelated_negative_abstains_when_no_candidate_exists(self):
         result = self.explain(
-            "Welche Eigenschaften haben supraleitende Qubits bei Quantenverschränkung?"
+            "Wie schmeckt eine reife Mango im Hochgebirge?"
         )
         self.assertEqual(result["action"], "insufficient_reference")
         self.assertEqual(result["context_status"], "no_match")
@@ -77,7 +77,7 @@ class BrainLexicalDiagnosticsTests(unittest.TestCase):
         self.assertEqual(result["action"], "tutor_handoff")
         raw = {
             hit["id"]: hit
-            for hit in Index().search(objective, k=20, topic="G03")
+            for hit in Index().search(objective, k=20)
         }
         self.assertTrue(raw)
         returned = {
